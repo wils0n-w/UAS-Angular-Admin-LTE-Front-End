@@ -1,0 +1,125 @@
+﻿<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><i class="bi bi-water"></i></div>
+      <div><strong>LautKita</strong><span>RENTAL ADMIN</span></div>
+    </div>
+
+    <div class="user-card">
+      <div class="avatar">WK</div>
+      <div><strong>Will Kartika</strong><small>Administrator</small></div>
+      <i class="bi bi-three-dots-vertical"></i>
+    </div>
+
+    <nav class="navigation">
+      <div class="nav-label">MAIN MENU</div>
+      <a class="nav-item active" href="javascript:void(0)"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span></a>
+      <a class="nav-item" href="#inventory"><i class="bi bi-box-seam"></i><span>Inventory</span><span class="nav-count">{{ tools.length }}</span></a>
+      <a class="nav-item" href="javascript:void(0)"><i class="bi bi-receipt"></i><span>Sales orders</span></a>
+      <a class="nav-item" href="javascript:void(0)"><i class="bi bi-people"></i><span>Customers</span></a>
+      <div class="nav-label">MANAGEMENT</div>
+      <a class="nav-item" href="javascript:void(0)"><i class="bi bi-bar-chart-line"></i><span>Reports</span></a>
+      <a class="nav-item" href="javascript:void(0)"><i class="bi bi-gear"></i><span>Settings</span></a>
+    </nav>
+
+    <div class="sidebar-help">
+      <div class="help-icon"><i class="bi bi-headset"></i></div>
+      <strong>Need some help?</strong>
+      <span>Contact our support team</span>
+      <button type="button">Get support <i class="bi bi-arrow-up-right"></i></button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="mobile-menu" type="button" aria-label="Open menu"><i class="bi bi-list"></i></button>
+      <div class="breadcrumbs"><span>Workspace</span><i class="bi bi-chevron-right"></i><strong>Dashboard</strong></div>
+      <div class="topbar-actions">
+        <button class="icon-button" type="button" aria-label="Notifications"><i class="bi bi-bell"></i><span class="notification-dot"></span></button>
+        <div class="topbar-divider"></div>
+        <div class="mini-avatar">WK</div>
+        <span class="topbar-name">Will Kartika</span>
+        <i class="bi bi-chevron-down chevron"></i>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">MONDAY, 12 AUGUST 2024</p>
+          <h1>Good morning, Will <span>👋</span></h1>
+          <p class="subtitle">Here's what's happening with your fishing tools today.</p>
+        </div>
+        <button class="primary-button" type="button" (click)="openCreateModal()"><i class="bi bi-plus-lg"></i> Add fishing tool</button>
+      </section>
+
+      <div *ngIf="errorMessage" class="alert-message"><i class="bi bi-exclamation-circle"></i>{{ errorMessage }}</div>
+
+      <section class="stats-grid">
+        <article class="stat-card blue">
+          <div class="stat-top"><span>Total products</span><div class="stat-icon"><i class="bi bi-box-seam"></i></div></div>
+          <strong>{{ tools.length }}</strong>
+          <div class="stat-foot"><span class="positive"><i class="bi bi-arrow-up-right"></i> 12.5%</span><span>from last month</span></div>
+        </article>
+        <article class="stat-card green">
+          <div class="stat-top"><span>Active products</span><div class="stat-icon"><i class="bi bi-check2-circle"></i></div></div>
+          <strong>{{ activeTools }}</strong>
+          <div class="stat-foot"><span class="positive"><i class="bi bi-arrow-up-right"></i> 8.2%</span><span>from last month</span></div>
+        </article>
+        <article class="stat-card orange">
+          <div class="stat-top"><span>Total stock units</span><div class="stat-icon"><i class="bi bi-stack"></i></div></div>
+          <strong>{{ totalStock | number }}</strong>
+          <div class="stat-foot"><span class="positive"><i class="bi bi-arrow-up-right"></i> 4.7%</span><span>from last month</span></div>
+        </article>
+        <article class="stat-card purple">
+          <div class="stat-top"><span>Low stock alert</span><div class="stat-icon"><i class="bi bi-exclamation-triangle"></i></div></div>
+          <strong>{{ lowStockCount }}</strong>
+          <div class="stat-foot"><span class="warning-text"><i class="bi bi-dash"></i> Needs attention</span></div>
+        </article>
+      </section>
+
+      <section class="inventory-card" id="inventory">
+        <div class="card-heading">
+          <div><h2>Fishing tools inventory</h2><p>Manage products available for sale and rental.</p></div>
+          <button type="button" class="more-button" aria-label="More options"><i class="bi bi-three-dots"></i></button>
+        </div>
+        <div class="toolbar">
+          <label class="search-box"><i class="bi bi-search"></i><input type="search" [(ngModel)]="searchTerm" placeholder="Search products..." aria-label="Search products"></label>
+          <div class="toolbar-actions"><button class="filter-button" type="button"><i class="bi bi-funnel"></i> Filter <span>0</span></button><button class="export-button" type="button"><i class="bi bi-download"></i> Export</button></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>PRICE</th><th>STOCK</th><th>SUPPLIER</th><th>STATUS</th><th></th></tr></thead>
+            <tbody>
+              <tr *ngIf="isLoading"><td colspan="7" class="empty-state"><i class="bi bi-arrow-repeat spin"></i> Loading inventory...</td></tr>
+              <tr *ngIf="!isLoading && filteredTools.length === 0"><td colspan="7" class="empty-state"><i class="bi bi-inbox"></i> No fishing tools found.</td></tr>
+              <tr *ngFor="let tool of filteredTools">
+                <td><div class="product-cell"><div class="product-icon"><i class="bi bi-water"></i></div><div><strong>{{ tool.name }}</strong><small>SKU-{{ tool.id.toString().padStart(4, '0') }}</small></div></div></td>
+                <td><span class="category-text">{{ tool.category }}</span></td>
+                <td><strong class="price">{{ tool.price | currency:'USD':'symbol':'1.2-2' }}</strong></td>
+                <td><div class="stock-cell"><strong [class.stock-low]="tool.stock < 10">{{ tool.stock }}</strong><div class="stock-bar"><span [style.width.%]="Math.min(tool.stock * 4, 100)" [class.low]="tool.stock < 10"></span></div></div></td>
+                <td><span class="supplier">{{ tool.supplier }}</span></td>
+                <td><span class="status" [class.inactive]="!tool.isActive"><span></span>{{ tool.isActive ? 'Active' : 'Inactive' }}</span></td>
+                <td><div class="row-actions"><button type="button" (click)="openEditModal(tool)" aria-label="Edit tool"><i class="bi bi-pencil"></i></button><button type="button" (click)="askToDelete(tool)" aria-label="Delete tool"><i class="bi bi-trash3"></i></button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer"><span>Showing <strong>{{ filteredTools.length }}</strong> of <strong>{{ tools.length }}</strong> products</span><div class="pagination"><button type="button" disabled><i class="bi bi-chevron-left"></i></button><button class="current" type="button">1</button><button type="button" disabled><i class="bi bi-chevron-right"></i></button></div></div>
+      </section>
+      <footer>© 2024 LautKita Rental Admin <span>•</span> Built for better fishing experiences.</footer>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" *ngIf="isModalOpen" (click)="closeModal()">
+    <section class="modal-card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading"><div><p class="eyebrow">INVENTORY MANAGEMENT</p><h2 id="modal-title">{{ editingTool ? 'Edit fishing tool' : 'Add fishing tool' }}</h2></div><button type="button" class="close-button" (click)="closeModal()" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
+      <form [formGroup]="toolForm" (ngSubmit)="saveTool()">
+        <div class="form-grid"><label>Tool name<input formControlName="name" placeholder="e.g. Carbon Pro Rod"><small *ngIf="toolForm.controls.name.invalid && toolForm.controls.name.touched">A tool name is required.</small></label><label>Category<select formControlName="category"><option value="">Select category</option><option>Fishing Rod</option><option>Fishing Reel</option><option>Fishing Line</option><option>Accessories</option><option>Safety Gear</option></select><small *ngIf="toolForm.controls.category.invalid && toolForm.controls.category.touched">Select a category.</small></label><label>Price (USD)<input type="number" min="0.01" step="0.01" formControlName="price"></label><label>Stock units<input type="number" min="0" formControlName="stock"></label><label class="wide">Supplier<input formControlName="supplier" placeholder="Supplier name"></label><label class="checkbox-label wide"><input type="checkbox" formControlName="isActive"><span>Available for sale and rental</span></label></div>
+        <div class="modal-actions"><button type="button" class="secondary-button" (click)="closeModal()">Cancel</button><button type="submit" class="primary-button" [disabled]="isSaving"><i class="bi" [class.bi-check-lg]="!isSaving" [class.bi-arrow-repeat]="isSaving" [class.spin]="isSaving"></i>{{ isSaving ? 'Saving...' : (editingTool ? 'Save changes' : 'Add product') }}</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="deleteCandidate" (click)="cancelDelete()"><section class="confirm-card" (click)="$event.stopPropagation()"><div class="confirm-icon"><i class="bi bi-trash3"></i></div><h2>Delete product?</h2><p>Are you sure you want to remove <strong>{{ deleteCandidate.name }}</strong>? This action cannot be undone.</p><div class="modal-actions"><button type="button" class="secondary-button" (click)="cancelDelete()">Cancel</button><button type="button" class="danger-button" (click)="confirmDelete()">Delete product</button></div></section></div>
+</div>

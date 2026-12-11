@@ -1,0 +1,145 @@
+﻿import { CommonModule } from '@angular/common';
+import { Component, OnInit, inject } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { finalize } from 'rxjs';
+import { FishingTool, FishingToolPayload, FishingToolService } from './fishing-tool.service';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.css'
+})
+export class AppComponent implements OnInit {
+  private readonly toolService = inject(FishingToolService);
+  private readonly formBuilder = inject(FormBuilder);
+
+  tools: FishingTool[] = [];
+  searchTerm = '';
+  isLoading = true;
+  isSaving = false;
+  errorMessage = '';
+  isModalOpen = false;
+  editingTool: FishingTool | null = null;
+  deleteCandidate: FishingTool | null = null;
+
+  readonly toolForm = this.formBuilder.nonNullable.group({
+    name: ['', [Validators.required, Validators.maxLength(120)]],
+    category: ['', [Validators.required, Validators.maxLength(60)]],
+    price: [0, [Validators.required, Validators.min(0.01)]],
+    stock: [0, [Validators.required, Validators.min(0)]],
+    supplier: ['', [Validators.required, Validators.maxLength(120)]],
+    isActive: [true]
+  });
+
+  ngOnInit(): void {
+    this.loadTools();
+  }
+
+  get filteredTools(): FishingTool[] {
+    const term = this.searchTerm.trim().toLowerCase();
+    if (!term) {
+      return this.tools;
+    }
+
+    return this.tools.filter(tool => [tool.name, tool.category, tool.supplier]
+      .some(value => value.toLowerCase().includes(term)));
+  }
+
+  get totalStock(): number {
+    return this.tools.reduce((total, tool) => total + tool.stock, 0);
+  }
+
+  get activeTools(): number {
+    return this.tools.filter(tool => tool.isActive).length;
+  }
+
+  get lowStockCount(): number {
+    return this.tools.filter(tool => tool.stock > 0 && tool.stock < 10).length;
+  }
+
+  loadTools(): void {
+    this.isLoading = true;
+    this.errorMessage = '';
+    this.toolService.getAll()
+      .pipe(finalize(() => this.isLoading = false))
+      .subscribe({
+        next: tools => this.tools = tools,
+        error: () => this.errorMessage = 'Unable to load the fishing tool inventory.'
+      });
+  }
+
+  openCreateModal(): void {
+    this.editingTool = null;
+    this.toolForm.reset({ name: '', category: '', price: 0, stock: 0, supplier: '', isActive: true });
+    this.isModalOpen = true;
+  }
+
+  openEditModal(tool: FishingTool): void {
+    this.editingTool = tool;
+    this.toolForm.reset({
+      name: tool.name,
+      category: tool.category,
+      price: tool.price,
+      stock: tool.stock,
+      supplier: tool.supplier,
+      isActive: tool.isActive
+    });
+    this.isModalOpen = true;
+  }
+
+  closeModal(): void {
+    if (!this.isSaving) {
+      this.isModalOpen = false;
+    }
+  }
+
+  saveTool(): void {
+    if (this.toolForm.invalid) {
+      this.toolForm.markAllAsTouched();
+      return;
+    }
+
+    this.isSaving = true;
+    this.errorMessage = '';
+    const payload: FishingToolPayload = this.toolForm.getRawValue();
+    const request = this.editingTool
+      ? this.toolService.update(this.editingTool.id, payload)
+      : this.toolService.create(payload);
+
+    request.pipe(finalize(() => this.isSaving = false)).subscribe({
+      next: () => {
+        this.isModalOpen = false;
+        this.loadTools();
+      },
+      error: () => this.errorMessage = 'The fishing tool could not be saved. Please check the form and try again.'
+    });
+  }
+
+  askToDelete(tool: FishingTool): void {
+    this.deleteCandidate = tool;
+  }
+
+  cancelDelete(): void {
+    this.deleteCandidate = null;
+  }
+
+  confirmDelete(): void {
+    if (!this.deleteCandidate) {
+      return;
+    }
+
+    const id = this.deleteCandidate.id;
+    this.toolService.delete(id).subscribe({
+      next: () => {
+        this.deleteCandidate = null;
+        this.loadTools();
+      },
+      error: () => {
+        this.deleteCandidate = null;
+        this.errorMessage = 'The fishing tool could not be deleted.';
+      }
+    });
+  }
+}

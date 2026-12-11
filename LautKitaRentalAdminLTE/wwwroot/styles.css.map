@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/styles.css"],
+  "sourcesContent": ["@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');\r\n\r\n:root { --ink: #17243b; --muted: #8a94a6; --line: #e8ecf3; --blue: #287cf5; --sidebar: #101a2d; }\r\n* { box-sizing: border-box; }\r\nbody { margin: 0; background: #f7f9fc; color: var(--ink); font-family: 'Inter', sans-serif; font-size: 13px; }\r\nbutton, input, select { font: inherit; }\r\nbutton { cursor: pointer; }\r\n"],
+  "mappings": ";;;AAEA;AAAQ,SAAO;AAAS,WAAS;AAAS,UAAQ;AAAS,UAAQ;AAAS,aAAW;AAAS;AAChG;AAAI,cAAY;AAAY;AAC5B;AAAO,UAAQ;AAAG,cAAY;AAAS,SAAO,IAAI;AAAQ,eAAa,OAAO,EAAE;AAAY,aAAW;AAAM;AAC7G;AAAQ;AAAO;AAAS,QAAM;AAAS;AACvC;AAAS,UAAQ;AAAS;",
+  "names": []
+}

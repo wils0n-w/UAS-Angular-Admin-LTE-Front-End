@@ -1,0 +1,273 @@
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><i class="bi bi-water"></i></div>
+      <div><strong>LautKita</strong><span>RENTAL ADMIN</span></div>
+    </div>
+
+    <div class="user-card">
+      <div class="avatar">WK</div>
+      <div><strong>Will Kartika</strong><small>Administrator</small></div>
+      <i class="bi bi-three-dots-vertical"></i>
+    </div>
+
+    <nav class="navigation">
+      <div class="nav-label">MAIN MENU</div>
+      <a class="nav-item" [class.active]="currentPage === 'dashboard'" href="javascript:void(0)" (click)="showPage('dashboard')"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span></a>
+      <a class="nav-item" [class.active]="currentPage === 'inventory'" href="javascript:void(0)" (click)="showPage('inventory')"><i class="bi bi-box-seam"></i><span>Inventory</span><span class="nav-count">{{ tools.length }}</span></a>
+      <a class="nav-item" [class.active]="currentPage === 'orders'" href="javascript:void(0)" (click)="showPage('orders')"><i class="bi bi-receipt"></i><span>Sales orders</span></a>
+      <a class="nav-item" [class.active]="currentPage === 'customers'" href="javascript:void(0)" (click)="showPage('customers')"><i class="bi bi-people"></i><span>Customers</span></a>
+      <div class="nav-label">MANAGEMENT</div>
+      <a class="nav-item" [class.active]="currentPage === 'reports'" href="javascript:void(0)" (click)="showPage('reports')"><i class="bi bi-bar-chart-line"></i><span>Reports</span></a>
+      <a class="nav-item" [class.active]="currentPage === 'settings'" href="javascript:void(0)" (click)="showPage('settings')"><i class="bi bi-gear"></i><span>Settings</span></a>
+    </nav>
+
+    <div class="sidebar-help">
+      <div class="help-icon"><i class="bi bi-headset"></i></div>
+      <strong>Need some help?</strong>
+      <span>Contact our support team</span>
+      <button type="button">Get support <i class="bi bi-arrow-up-right"></i></button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="mobile-menu" type="button" aria-label="Open menu"><i class="bi bi-list"></i></button>
+      <div class="breadcrumbs"><span>Workspace</span><i class="bi bi-chevron-right"></i><strong>{{ pageTitle }}</strong></div>
+      <div class="topbar-actions">
+        <button class="icon-button" type="button" aria-label="Notifications"><i class="bi bi-bell"></i><span class="notification-dot"></span></button>
+        <div class="topbar-divider"></div>
+        <div class="mini-avatar">WK</div>
+        <span class="topbar-name">Will Kartika</span>
+        <i class="bi bi-chevron-down chevron"></i>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <section class="management-view" *ngIf="currentPage !== 'dashboard' && currentPage !== 'inventory'">
+        <div class="page-heading compact-heading"><div><p class="eyebrow">LAUTKITA WORKSPACE</p><h1>{{ pageTitle }}</h1><p class="subtitle">Keep your fishing business organized and moving forward.</p></div></div>
+
+        <ng-container [ngSwitch]="currentPage">
+          <div *ngSwitchCase="'orders'" class="transaction-page">
+            <div class="stats-grid">
+              <article class="stat-card blue">
+                <div class="stat-top"><span>Transactions</span><div class="stat-icon"><i class="bi bi-receipt"></i></div></div>
+                <strong>{{ transactions.length }}</strong>
+              </article>
+              <article class="stat-card green">
+                <div class="stat-top"><span>Sales (before PPN)</span><div class="stat-icon"><i class="bi bi-cash-stack"></i></div></div>
+                <strong>{{ totalSubtotal | currency:'USD':'symbol':'1.2-2' }}</strong>
+              </article>
+              <article class="stat-card orange">
+                <div class="stat-top"><span>PPN collected ({{ ppnPercent }}%)</span><div class="stat-icon"><i class="bi bi-percent"></i></div></div>
+                <strong>{{ totalPpn | currency:'USD':'symbol':'1.2-2' }}</strong>
+              </article>
+              <article class="stat-card purple">
+                <div class="stat-top"><span>Grand total</span><div class="stat-icon"><i class="bi bi-wallet2"></i></div></div>
+                <strong>{{ totalGrand | currency:'USD':'symbol':'1.2-2' }}</strong>
+              </article>
+            </div>
+
+            <div class="alert-message" *ngIf="transactionError"><i class="bi bi-exclamation-circle"></i>{{ transactionError }}</div>
+
+            <section class="inventory-card" id="transactions">
+              <div class="card-heading">
+                <div><h2>Sales transactions</h2><p>Record sales. PPN {{ ppnPercent }}% is calculated automatically on every transaction.</p></div>
+                <button class="primary-button" type="button" (click)="openCreateTransaction()"><i class="bi bi-plus-lg"></i> New transaction</button>
+              </div>
+              <div class="toolbar">
+                <label class="search-box"><i class="bi bi-search"></i><input type="search" [(ngModel)]="transactionSearch" placeholder="Search code, customer, product..." aria-label="Search transactions"></label>
+                <div class="toolbar-actions">
+                  <select class="filter-select" [(ngModel)]="transactionCategoryFilter" aria-label="Filter transactions by category">
+                    <option value="">All categories</option>
+                    <option *ngFor="let category of productCategories" [ngValue]="category">{{ category }}</option>
+                  </select>
+                </div>
+              </div>
+              <div class="bulk-bar" *ngIf="selectedTransactionIds.size > 0">
+                <span><strong>{{ selectedTransactionIds.size }}</strong> transaction(s) selected</span>
+                <div class="bulk-actions">
+                  <button class="secondary-button" type="button" (click)="clearTransactionSelection()">Clear selection</button>
+                  <button class="danger-button" type="button" (click)="askBulkDelete('transactions')"><i class="bi bi-trash3"></i> Delete selected</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr>
+                    <th class="check-col"><input type="checkbox" [checked]="allTransactionsSelected" (change)="toggleAllTransactions()" aria-label="Select all transactions"></th>
+                    <th><button class="sort-button" type="button" (click)="sortTransactions('transactionCode')">CODE <i class="bi" [ngClass]="sortIcon(transactionSort, 'transactionCode')"></i></button></th>
+                    <th><button class="sort-button" type="button" (click)="sortTransactions('customerName')">CUSTOMER <i class="bi" [ngClass]="sortIcon(transactionSort, 'customerName')"></i></button></th>
+                    <th><button class="sort-button" type="button" (click)="sortTransactions('toolName')">PRODUCT <i class="bi" [ngClass]="sortIcon(transactionSort, 'toolName')"></i></button></th>
+                    <th><button class="sort-button" type="button" (click)="sortTransactions('category')">CATEGORY <i class="bi" [ngClass]="sortIcon(transactionSort, 'category')"></i></button></th>
+                    <th><button class="sort-button" type="button" (click)="sortTransactions('quantity')">QTY <i class="bi" [ngClass]="sortIcon(transactionSort, 'quantity')"></i></button></th>
+                    <th><button class="sort-button" type="button" (click)="sortTransactions('subtotal')">SUBTOTAL <i class="bi" [ngClass]="sortIcon(transactionSort, 'subtotal')"></i></button></th>
+                    <th><button class="sort-button" type="button" (click)="sortTransactions('ppnAmount')">PPN {{ ppnPercent }}% <i class="bi" [ngClass]="sortIcon(transactionSort, 'ppnAmount')"></i></button></th>
+                    <th><button class="sort-button" type="button" (click)="sortTransactions('grandTotal')">TOTAL <i class="bi" [ngClass]="sortIcon(transactionSort, 'grandTotal')"></i></button></th>
+                    <th><button class="sort-button" type="button" (click)="sortTransactions('transactionDate')">DATE <i class="bi" [ngClass]="sortIcon(transactionSort, 'transactionDate')"></i></button></th>
+                    <th></th>
+                  </tr></thead>
+                  <tbody>
+                    <tr *ngIf="isTransactionLoading"><td colspan="11" class="empty-state"><i class="bi bi-arrow-repeat spin"></i> Loading transactions...</td></tr>
+                    <tr *ngIf="!isTransactionLoading && filteredTransactions.length === 0"><td colspan="11" class="empty-state"><i class="bi bi-inbox"></i> No transactions found.</td></tr>
+                    <tr *ngFor="let item of filteredTransactions" [class.selected-row]="selectedTransactionIds.has(item.id)">
+                      <td class="check-col"><input type="checkbox" [checked]="selectedTransactionIds.has(item.id)" (change)="toggleTransaction(item.id)" [attr.aria-label]="'Select ' + item.transactionCode"></td>
+                      <td><span class="order-number">{{ item.transactionCode }}</span></td>
+                      <td><strong class="price">{{ item.customerName }}</strong></td>
+                      <td><span class="category-text">{{ item.toolName }}</span></td>
+                      <td><span class="category-text">{{ item.category }}</span></td>
+                      <td>{{ item.quantity }}</td>
+                      <td>{{ item.subtotal | currency:'USD':'symbol':'1.2-2' }}</td>
+                      <td>{{ item.ppnAmount | currency:'USD':'symbol':'1.2-2' }}</td>
+                      <td><strong class="price">{{ item.grandTotal | currency:'USD':'symbol':'1.2-2' }}</strong></td>
+                      <td>{{ item.transactionDate | date:'dd MMM yyyy' }}</td>
+                      <td><div class="row-actions"><button type="button" (click)="openEditTransaction(item)" aria-label="Edit transaction"><i class="bi bi-pencil"></i></button><button type="button" (click)="askDeleteTransaction(item)" aria-label="Delete transaction"><i class="bi bi-trash3"></i></button></div></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-footer"><span>Showing <strong>{{ filteredTransactions.length }}</strong> of <strong>{{ transactions.length }}</strong> transactions</span></div>
+            </section>
+          </div>
+          <div *ngSwitchCase="'customers'" class="management-grid two-columns"><article class="management-card"><div class="card-heading"><div><h2>Customer directory</h2><p>Your most recent customers and renters.</p></div><i class="bi bi-people card-watermark"></i></div><div class="customer-list"><div><div class="customer-avatar blue-avatar">AR</div><span><strong>Andi Rahman</strong><small>5 orders · Last active today</small></span><b>12 orders</b></div><div><div class="customer-avatar green-avatar">SP</div><span><strong>Sari Putri</strong><small>3 orders · Last active yesterday</small></span><b>8 orders</b></div><div><div class="customer-avatar orange-avatar">BW</div><span><strong>Budi Wijaya</strong><small>2 orders · Last active 3 days ago</small></span><b>5 orders</b></div></div></article><article class="management-card highlight-card"><i class="bi bi-person-plus"></i><h2>Grow your customer base</h2><p>Keep customer information organized for better service and repeat sales.</p><button class="secondary-button" type="button">View customer report</button></article></div>
+          <div *ngSwitchCase="'reports'" class="management-grid two-columns"><article class="management-card"><div class="card-heading"><div><h2>Sales overview</h2><p>Performance for the last 30 days.</p></div><button class="filter-button" type="button">Last 30 days <i class="bi bi-chevron-down"></i></button></div><div class="report-total">$18,420 <span><i class="bi bi-arrow-up-right"></i> 14.8%</span></div><div class="bar-chart"><span style="height: 45%"></span><span style="height: 62%"></span><span style="height: 48%"></span><span style="height: 76%"></span><span style="height: 58%"></span><span style="height: 88%"></span><span style="height: 72%"></span><span style="height: 96%"></span><span style="height: 80%"></span><span style="height: 100%"></span></div><div class="chart-labels"><span>1 Aug</span><span>8 Aug</span><span>15 Aug</span><span>22 Aug</span><span>30 Aug</span></div></article><article class="management-card"><div class="card-heading"><div><h2>Top categories</h2><p>Sales by product category.</p></div></div><div class="category-report"><div><span><i class="dot blue-dot"></i>Fishing rods</span><strong>42%</strong></div><div><span><i class="dot green-dot"></i>Fishing reels</span><strong>28%</strong></div><div><span><i class="dot orange-dot"></i>Accessories</span><strong>18%</strong></div><div><span><i class="dot purple-dot"></i>Fishing line</span><strong>12%</strong></div></div></article></div>
+          <div *ngSwitchCase="'settings'" class="management-grid"><article class="management-card settings-card"><div class="card-heading"><div><h2>Workspace settings</h2><p>Manage preferences for your LautKita admin workspace.</p></div><i class="bi bi-gear card-watermark"></i></div><div class="settings-form"><label>Business name<input value="LautKita Rental"></label><label>Currency<select><option>USD — US Dollar</option><option>IDR — Indonesian Rupiah</option></select></label><label class="wide">Notification email<input type="email" value="admin@lautkita.example"></label><label class="toggle-label wide"><input type="checkbox" checked><span>Send me a daily inventory summary</span></label></div><div class="modal-actions"><span class="saved-message" *ngIf="settingsSaved"><i class="bi bi-check-circle"></i> Settings saved</span><button class="primary-button" type="button" (click)="saveSettings()"><i class="bi bi-check-lg"></i> Save settings</button></div></article></div>
+        </ng-container>
+      </section>
+      <section class="page-heading" *ngIf="currentPage === 'dashboard' || currentPage === 'inventory'">
+        <div>
+          <p class="eyebrow">MONDAY, 12 AUGUST 2024</p>
+          <h1>Good morning, Will <span>👋</span></h1>
+          <p class="subtitle">Here's what's happening with your fishing tools today.</p>
+        </div>
+        <button class="primary-button" type="button" (click)="openCreateModal()"><i class="bi bi-plus-lg"></i> Add fishing tool</button>
+      </section>
+
+      <div *ngIf="errorMessage && (currentPage === 'dashboard' || currentPage === 'inventory')" class="alert-message"><i class="bi bi-exclamation-circle"></i>{{ errorMessage }}</div>
+
+      <section class="stats-grid" *ngIf="currentPage === 'dashboard'">
+        <article class="stat-card blue">
+          <div class="stat-top"><span>Total products</span><div class="stat-icon"><i class="bi bi-box-seam"></i></div></div>
+          <strong>{{ tools.length }}</strong>
+          <div class="stat-foot"><span class="positive"><i class="bi bi-arrow-up-right"></i> 12.5%</span><span>from last month</span></div>
+        </article>
+        <article class="stat-card green">
+          <div class="stat-top"><span>Active products</span><div class="stat-icon"><i class="bi bi-check2-circle"></i></div></div>
+          <strong>{{ activeTools }}</strong>
+          <div class="stat-foot"><span class="positive"><i class="bi bi-arrow-up-right"></i> 8.2%</span><span>from last month</span></div>
+        </article>
+        <article class="stat-card orange">
+          <div class="stat-top"><span>Total stock units</span><div class="stat-icon"><i class="bi bi-stack"></i></div></div>
+          <strong>{{ totalStock | number }}</strong>
+          <div class="stat-foot"><span class="positive"><i class="bi bi-arrow-up-right"></i> 4.7%</span><span>from last month</span></div>
+        </article>
+        <article class="stat-card purple">
+          <div class="stat-top"><span>Low stock alert</span><div class="stat-icon"><i class="bi bi-exclamation-triangle"></i></div></div>
+          <strong>{{ lowStockCount }}</strong>
+          <div class="stat-foot"><span class="warning-text"><i class="bi bi-dash"></i> Needs attention</span></div>
+        </article>
+      </section>
+
+      <section class="inventory-card" id="inventory" *ngIf="currentPage === 'dashboard' || currentPage === 'inventory'">
+        <div class="card-heading">
+          <div><h2>Fishing tools inventory</h2><p>Manage products available for sale and rental.</p></div>
+          <button type="button" class="more-button" aria-label="More options"><i class="bi bi-three-dots"></i></button>
+        </div>
+        <div class="toolbar">
+          <label class="search-box"><i class="bi bi-search"></i><input type="search" [(ngModel)]="searchTerm" placeholder="Search products..." aria-label="Search products"></label>
+          <div class="toolbar-actions">
+            <select class="filter-select" [(ngModel)]="toolCategoryFilter" aria-label="Filter by category">
+              <option value="">All categories</option>
+              <option *ngFor="let category of productCategories" [ngValue]="category">{{ category }}</option>
+            </select>
+            <select class="filter-select" [(ngModel)]="toolStatusFilter" aria-label="Filter by status">
+              <option value="all">All status</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+            <button class="export-button" type="button"><i class="bi bi-download"></i> Export</button>
+          </div>
+        </div>
+        <div class="bulk-bar" *ngIf="selectedToolIds.size > 0">
+          <span><strong>{{ selectedToolIds.size }}</strong> product(s) selected</span>
+          <div class="bulk-actions">
+            <button class="secondary-button" type="button" (click)="selectedToolIds.clear()">Clear selection</button>
+            <button class="danger-button" type="button" (click)="askBulkDelete('tools')"><i class="bi bi-trash3"></i> Delete selected</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th class="check-col"><input type="checkbox" [checked]="allToolsSelected" (change)="toggleAllTools()" aria-label="Select all products"></th>
+              <th><button class="sort-button" type="button" (click)="sortTools('name')">PRODUCT <i class="bi" [ngClass]="sortIcon(toolSort, 'name')"></i></button></th>
+              <th><button class="sort-button" type="button" (click)="sortTools('category')">CATEGORY <i class="bi" [ngClass]="sortIcon(toolSort, 'category')"></i></button></th>
+              <th><button class="sort-button" type="button" (click)="sortTools('price')">PRICE <i class="bi" [ngClass]="sortIcon(toolSort, 'price')"></i></button></th>
+              <th><button class="sort-button" type="button" (click)="sortTools('stock')">STOCK <i class="bi" [ngClass]="sortIcon(toolSort, 'stock')"></i></button></th>
+              <th><button class="sort-button" type="button" (click)="sortTools('supplier')">SUPPLIER <i class="bi" [ngClass]="sortIcon(toolSort, 'supplier')"></i></button></th>
+              <th><button class="sort-button" type="button" (click)="sortTools('isActive')">STATUS <i class="bi" [ngClass]="sortIcon(toolSort, 'isActive')"></i></button></th>
+              <th></th>
+            </tr></thead>
+            <tbody>
+              <tr *ngIf="isLoading"><td colspan="8" class="empty-state"><i class="bi bi-arrow-repeat spin"></i> Loading inventory...</td></tr>
+              <tr *ngIf="!isLoading && filteredTools.length === 0"><td colspan="8" class="empty-state"><i class="bi bi-inbox"></i> No fishing tools found.</td></tr>
+              <tr *ngFor="let tool of filteredTools" [class.selected-row]="selectedToolIds.has(tool.id)">
+                <td class="check-col"><input type="checkbox" [checked]="selectedToolIds.has(tool.id)" (change)="toggleTool(tool.id)" [attr.aria-label]="'Select ' + tool.name"></td>
+                <td><div class="product-cell"><div class="product-icon"><i class="bi bi-water"></i></div><div><strong>{{ tool.name }}</strong><small>SKU-{{ tool.id.toString().padStart(4, '0') }}</small></div></div></td>
+                <td><span class="category-text">{{ tool.category }}</span></td>
+                <td><strong class="price">{{ tool.price | currency:'USD':'symbol':'1.2-2' }}</strong></td>
+                <td><div class="stock-cell"><strong [class.stock-low]="tool.stock < 10">{{ tool.stock }}</strong><div class="stock-bar"><span [style.width.%]="Math.min(tool.stock * 4, 100)" [class.low]="tool.stock < 10"></span></div></div></td>
+                <td><span class="supplier">{{ tool.supplier }}</span></td>
+                <td><span class="status" [class.inactive]="!tool.isActive"><span></span>{{ tool.isActive ? 'Active' : 'Inactive' }}</span></td>
+                <td><div class="row-actions"><button type="button" (click)="openEditModal(tool)" aria-label="Edit tool"><i class="bi bi-pencil"></i></button><button type="button" (click)="askToDelete(tool)" aria-label="Delete tool"><i class="bi bi-trash3"></i></button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer"><span>Showing <strong>{{ filteredTools.length }}</strong> of <strong>{{ tools.length }}</strong> products</span><div class="pagination"><button type="button" disabled><i class="bi bi-chevron-left"></i></button><button class="current" type="button">1</button><button type="button" disabled><i class="bi bi-chevron-right"></i></button></div></div>
+      </section>
+      <footer *ngIf="currentPage === 'dashboard' || currentPage === 'inventory'">© 2024 LautKita Rental Admin <span>•</span> Built for better fishing experiences.</footer>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" *ngIf="isModalOpen" (click)="closeModal()">
+    <section class="modal-card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading"><div><p class="eyebrow">INVENTORY MANAGEMENT</p><h2 id="modal-title">{{ editingTool ? 'Edit fishing tool' : 'Add fishing tool' }}</h2></div><button type="button" class="close-button" (click)="closeModal()" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
+      <form [formGroup]="toolForm" (ngSubmit)="saveTool()">
+        <div class="form-grid"><label>Tool name<input formControlName="name" placeholder="e.g. Carbon Pro Rod"><small *ngIf="toolForm.controls.name.invalid && toolForm.controls.name.touched">A tool name is required.</small></label><label>Category<select formControlName="category"><option value="">Select category</option><option>Fishing Rod</option><option>Fishing Reel</option><option>Fishing Line</option><option>Accessories</option><option>Safety Gear</option></select><small *ngIf="toolForm.controls.category.invalid && toolForm.controls.category.touched">Select a category.</small></label><label>Price (USD)<input type="number" min="0.01" step="0.01" formControlName="price"></label><label>Stock units<input type="number" min="0" formControlName="stock"></label><label class="wide">Supplier<input formControlName="supplier" placeholder="Supplier name"></label><label class="checkbox-label wide"><input type="checkbox" formControlName="isActive"><span>Available for sale and rental</span></label></div>
+        <div class="modal-actions"><button type="button" class="secondary-button" (click)="closeModal()">Cancel</button><button type="submit" class="primary-button" [disabled]="isSaving"><i class="bi" [class.bi-check-lg]="!isSaving" [class.bi-arrow-repeat]="isSaving" [class.spin]="isSaving"></i>{{ isSaving ? 'Saving...' : (editingTool ? 'Save changes' : 'Add product') }}</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="deleteCandidate" (click)="cancelDelete()"><section class="confirm-card" (click)="$event.stopPropagation()"><div class="confirm-icon"><i class="bi bi-trash3"></i></div><h2>Delete product?</h2><p>Are you sure you want to remove <strong>{{ deleteCandidate.name }}</strong>? This action cannot be undone.</p><div class="modal-actions"><button type="button" class="secondary-button" (click)="cancelDelete()">Cancel</button><button type="button" class="danger-button" (click)="confirmDelete()">Delete product</button></div></section></div>
+
+  <div class="modal-backdrop" *ngIf="isTransactionModalOpen" (click)="closeTransactionModal()">
+    <section class="modal-card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="transaction-modal-title">
+      <div class="modal-heading"><div><p class="eyebrow">SALES TRANSACTION</p><h2 id="transaction-modal-title">{{ editingTransaction ? 'Edit transaction' : 'New transaction' }}</h2></div><button type="button" class="close-button" (click)="closeTransactionModal()" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
+      <form [formGroup]="transactionForm" (ngSubmit)="saveTransaction()">
+        <div class="form-grid">
+          <label class="wide">Customer name<input formControlName="customerName" placeholder="Customer name"><small *ngIf="transactionForm.controls.customerName.invalid && transactionForm.controls.customerName.touched">A customer name is required.</small></label>
+          <label>Category<select formControlName="category">
+            <option [ngValue]="''">Select category</option>
+            <option *ngFor="let category of productCategories" [ngValue]="category">{{ category }}</option>
+          </select><small *ngIf="transactionForm.controls.category.invalid && transactionForm.controls.category.touched">Select a category.</small></label>
+          <label>Product<select formControlName="toolId">
+            <option [ngValue]="0" disabled>{{ transactionForm.controls.category.value ? 'Select product' : 'Select a category first' }}</option>
+            <option *ngFor="let product of productsForSelectedCategory" [ngValue]="product.id">{{ product.name }} ({{ product.price | currency:'USD':'symbol':'1.2-2' }})</option>
+          </select><small *ngIf="transactionForm.controls.toolId.invalid && transactionForm.controls.toolId.touched">Select a product.</small></label>
+          <label>Unit price (USD)<input [value]="transactionPreview.unitPrice | number:'1.2-2'" readonly></label>
+          <label>Quantity<input type="number" min="1" formControlName="quantity"><small *ngIf="transactionForm.controls.quantity.invalid && transactionForm.controls.quantity.touched">Quantity must be at least 1.</small></label>
+          <div class="preview-box wide">
+            <div><span>Subtotal</span><strong>{{ transactionPreview.subtotal | currency:'USD':'symbol':'1.2-2' }}</strong></div>
+            <div><span>PPN {{ ppnPercent }}%</span><strong>{{ transactionPreview.ppn | currency:'USD':'symbol':'1.2-2' }}</strong></div>
+            <div><span>Total</span><strong>{{ transactionPreview.total | currency:'USD':'symbol':'1.2-2' }}</strong></div>
+          </div>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button" (click)="closeTransactionModal()">Cancel</button><button type="submit" class="primary-button" [disabled]="isTransactionSaving"><i class="bi" [class.bi-check-lg]="!isTransactionSaving" [class.bi-arrow-repeat]="isTransactionSaving" [class.spin]="isTransactionSaving"></i>{{ isTransactionSaving ? 'Saving...' : (editingTransaction ? 'Save changes' : 'Create transaction') }}</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="transactionDeleteCandidate" (click)="cancelDeleteTransaction()"><section class="confirm-card" (click)="$event.stopPropagation()"><div class="confirm-icon"><i class="bi bi-trash3"></i></div><h2>Delete transaction?</h2><p>Are you sure you want to delete <strong>{{ transactionDeleteCandidate.transactionCode }}</strong> for {{ transactionDeleteCandidate.customerName }}? This action cannot be undone.</p><div class="modal-actions"><button type="button" class="secondary-button" (click)="cancelDeleteTransaction()">Cancel</button><button type="button" class="danger-button" (click)="confirmDeleteTransaction()">Delete transaction</button></div></section></div>
+
+  <div class="modal-backdrop" *ngIf="pendingBulkDelete" (click)="cancelBulkDelete()"><section class="confirm-card" (click)="$event.stopPropagation()"><div class="confirm-icon"><i class="bi bi-trash3"></i></div><h2>Delete {{ pendingBulkCount }} selected {{ pendingBulkDelete === 'tools' ? 'products' : 'transactions' }}?</h2><p>The selected records will be removed in a single operation. This action cannot be undone.</p><div class="modal-actions"><button type="button" class="secondary-button" (click)="cancelBulkDelete()" [disabled]="isBulkDeleting">Cancel</button><button type="button" class="danger-button" (click)="confirmBulkDelete()" [disabled]="isBulkDeleting">{{ isBulkDeleting ? 'Deleting...' : 'Delete selected' }}</button></div></section></div>
+</div>

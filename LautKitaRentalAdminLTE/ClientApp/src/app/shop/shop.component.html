@@ -1,0 +1,132 @@
+<div class="shop">
+  <header class="shop-header">
+    <div class="shop-container header-inner">
+      <a class="shop-brand" href="/"><span class="brand-badge"><i class="bi bi-water"></i></span><span>LautKita<small>Rental &amp; Shop</small></span></a>
+      <nav class="shop-nav">
+        <a href="#catalog">Katalog</a>
+        <a href="#cart" class="cart-link"><i class="bi bi-bag"></i> Keranjang <span class="cart-count" *ngIf="cartCount > 0">{{ cartCount }}</span></a>
+        <a routerLink="/admin" class="admin-link"><i class="bi bi-speedometer2"></i> Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" *ngIf="!placedOrders">
+    <div class="shop-container">
+      <p class="eyebrow">PERLENGKAPAN MEMANCING TERPERCAYA</p>
+      <h1>Siap melaut? Pesan perlengkapan pancing pilihanmu.</h1>
+      <p class="hero-sub">Joran, reel, senar, dan aksesori berkualitas dari supplier terpercaya. Pesan sekarang, ambil sesuai jadwal.</p>
+      <a class="hero-button" href="#catalog"><i class="bi bi-arrow-down-circle"></i> Lihat katalog</a>
+    </div>
+  </section>
+
+  <!-- Konfirmasi pesanan -->
+  <section class="shop-container confirmation" *ngIf="placedOrders as orders">
+    <div class="confirm-panel">
+      <div class="success-icon"><i class="bi bi-check2-circle"></i></div>
+      <h2>Pesanan kamu berhasil dibuat</h2>
+      <p>Terima kasih! Simpan kode pesanan berikut untuk referensi.</p>
+      <table class="order-table">
+        <thead><tr><th>KODE</th><th>PRODUK</th><th>QTY</th><th class="num">TOTAL</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let order of orders">
+            <td><strong>{{ order.transactionCode }}</strong></td>
+            <td>{{ order.toolName }}</td>
+            <td>{{ order.quantity }}</td>
+            <td class="num">{{ order.grandTotal | currency:'USD':'symbol':'1.2-2' }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="confirm-total">Total dibayar (termasuk PPN {{ ppnPercent }}%): <strong>{{ placedTotal | currency:'USD':'symbol':'1.2-2' }}</strong></div>
+      <button type="button" class="cta-button" (click)="startNewOrder()"><i class="bi bi-cart-plus"></i> Pesan lagi</button>
+    </div>
+  </section>
+
+  <div class="shop-container shop-layout" *ngIf="!placedOrders">
+    <!-- Katalog -->
+    <section class="catalog" id="catalog">
+      <div class="catalog-toolbar">
+        <div>
+          <h2>Katalog produk</h2>
+          <p>{{ filteredProducts.length }} produk tersedia</p>
+        </div>
+        <label class="search">
+          <i class="bi bi-search"></i>
+          <input type="search" [(ngModel)]="searchTerm" placeholder="Cari produk..." aria-label="Cari produk">
+        </label>
+      </div>
+
+      <div class="chips">
+        <button type="button" [class.active]="selectedCategory === ''" (click)="selectedCategory = ''">Semua</button>
+        <button type="button" *ngFor="let category of categories" [class.active]="selectedCategory === category" (click)="selectedCategory = category">{{ category }}</button>
+      </div>
+
+      <div class="alert" *ngIf="loadError"><i class="bi bi-exclamation-circle"></i> {{ loadError }}</div>
+      <div class="empty" *ngIf="isLoading"><i class="bi bi-arrow-repeat spin"></i> Memuat katalog...</div>
+      <div class="empty" *ngIf="!isLoading && !loadError && filteredProducts.length === 0"><i class="bi bi-inbox"></i> Produk tidak ditemukan.</div>
+
+      <div class="product-grid">
+        <article class="product-card" *ngFor="let tool of filteredProducts">
+          <div class="product-visual"><i class="bi bi-water"></i></div>
+          <div class="product-body">
+            <span class="product-category">{{ tool.category }}</span>
+            <h3>{{ tool.name }}</h3>
+            <p class="supplier"><i class="bi bi-shop"></i> {{ tool.supplier }}</p>
+            <div class="product-foot">
+              <strong class="price">{{ tool.price | currency:'USD':'symbol':'1.2-2' }}</strong>
+              <span class="stock" [class.low]="tool.stock < 10">Stok {{ tool.stock }}</span>
+            </div>
+            <button type="button" class="add-button" (click)="addToCart(tool)"
+              [disabled]="quantityInCart(tool.id) >= tool.stock">
+              <i class="bi bi-cart-plus"></i>
+              {{ quantityInCart(tool.id) > 0 ? 'Tambah lagi (' + quantityInCart(tool.id) + ' di keranjang)' : 'Tambah ke keranjang' }}
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Keranjang & checkout -->
+    <aside class="cart" id="cart">
+      <div class="cart-heading"><h2><i class="bi bi-bag"></i> Keranjang</h2><span>{{ cartCount }} item</span></div>
+
+      <div class="empty small" *ngIf="cart.length === 0"><i class="bi bi-cart"></i> Keranjang masih kosong.</div>
+
+      <ul class="cart-lines" *ngIf="cart.length > 0">
+        <li *ngFor="let line of cart">
+          <div class="line-info">
+            <strong>{{ line.name }}</strong>
+            <small>{{ line.price | currency:'USD':'symbol':'1.2-2' }} / unit</small>
+          </div>
+          <div class="qty">
+            <button type="button" (click)="changeQuantity(line, -1)" [disabled]="line.quantity <= 1" aria-label="Kurangi"><i class="bi bi-dash"></i></button>
+            <span>{{ line.quantity }}</span>
+            <button type="button" (click)="changeQuantity(line, 1)" [disabled]="line.quantity >= line.stock" aria-label="Tambah"><i class="bi bi-plus"></i></button>
+          </div>
+          <div class="line-total">{{ line.price * line.quantity | currency:'USD':'symbol':'1.2-2' }}</div>
+          <button type="button" class="remove" (click)="removeLine(line)" aria-label="Hapus dari keranjang"><i class="bi bi-x-lg"></i></button>
+        </li>
+      </ul>
+
+      <div class="totals" *ngIf="cart.length > 0">
+        <div><span>Subtotal</span><strong>{{ subtotal | currency:'USD':'symbol':'1.2-2' }}</strong></div>
+        <div><span>PPN {{ ppnPercent }}%</span><strong>{{ ppn | currency:'USD':'symbol':'1.2-2' }}</strong></div>
+        <div class="grand"><span>Total</span><strong>{{ grandTotal | currency:'USD':'symbol':'1.2-2' }}</strong></div>
+      </div>
+
+      <form class="checkout" *ngIf="cart.length > 0" [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
+        <label>Nama pemesan
+          <input formControlName="customerName" placeholder="Nama lengkap">
+          <small *ngIf="checkoutForm.controls.customerName.invalid && checkoutForm.controls.customerName.touched">Nama pemesan wajib diisi.</small>
+        </label>
+        <div class="alert" *ngIf="checkoutError"><i class="bi bi-exclamation-circle"></i> {{ checkoutError }}</div>
+        <button type="submit" class="cta-button" [disabled]="isCheckingOut">
+          <i class="bi" [class.bi-bag-check]="!isCheckingOut" [class.bi-arrow-repeat]="isCheckingOut" [class.spin]="isCheckingOut"></i>
+          {{ isCheckingOut ? 'Memproses...' : 'Buat pesanan' }}
+        </button>
+        <button type="button" class="link-button" (click)="clearCart()" [disabled]="isCheckingOut">Kosongkan keranjang</button>
+      </form>
+    </aside>
+  </div>
+
+  <footer class="shop-footer">© LautKita Rental &amp; Shop <span>•</span> Harga sudah termasuk PPN {{ ppnPercent }}% pada setiap transaksi.</footer>
+</div>

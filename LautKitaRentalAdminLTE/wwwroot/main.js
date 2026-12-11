@@ -45390,7 +45390,7 @@ var LoginComponent = class _LoginComponent {
 // src/app/shop/shop.component.ts
 function ShopComponent_span_19_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "span", 21);
+    \u0275\u0275elementStart(0, "span", 26);
     \u0275\u0275text(1);
     \u0275\u0275elementEnd();
   }
@@ -45402,17 +45402,17 @@ function ShopComponent_span_19_Template(rf, ctx) {
 }
 function ShopComponent_section_23_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "section", 22)(1, "div", 23)(2, "p", 24);
+    \u0275\u0275elementStart(0, "section", 27)(1, "div", 28)(2, "p", 29);
     \u0275\u0275text(3, "PERLENGKAPAN MEMANCING TERPERCAYA");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(4, "h1");
     \u0275\u0275text(5, "Siap melaut? Pesan perlengkapan pancing pilihanmu.");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(6, "p", 25);
+    \u0275\u0275elementStart(6, "p", 30);
     \u0275\u0275text(7, "Joran, reel, senar, dan aksesori berkualitas dari supplier terpercaya. Daftar akun, lalu pesan sekarang.");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(8, "a", 26);
-    \u0275\u0275element(9, "i", 27);
+    \u0275\u0275elementStart(8, "a", 31);
+    \u0275\u0275element(9, "i", 32);
     \u0275\u0275text(10, " Lihat katalog");
     \u0275\u0275elementEnd()()();
   }
@@ -45428,7 +45428,7 @@ function ShopComponent_section_24_tr_20_Template(rf, ctx) {
     \u0275\u0275elementStart(6, "td");
     \u0275\u0275text(7);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(8, "td", 33);
+    \u0275\u0275elementStart(8, "td", 38);
     \u0275\u0275text(9);
     \u0275\u0275pipe(10, "currency");
     \u0275\u0275elementEnd()();
@@ -45448,8 +45448,8 @@ function ShopComponent_section_24_tr_20_Template(rf, ctx) {
 function ShopComponent_section_24_Template(rf, ctx) {
   if (rf & 1) {
     const _r2 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "section", 28)(1, "div", 29)(2, "div", 30);
-    \u0275\u0275element(3, "i", 31);
+    \u0275\u0275elementStart(0, "section", 33)(1, "div", 34)(2, "div", 35);
+    \u0275\u0275element(3, "i", 36);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(4, "h2");
     \u0275\u0275text(5, "Pesanan kamu berhasil dibuat");
@@ -45457,7 +45457,7 @@ function ShopComponent_section_24_Template(rf, ctx) {
     \u0275\u0275elementStart(6, "p");
     \u0275\u0275text(7, "Terima kasih! Pesanan juga tersimpan di Riwayat Pesanan pada Akun Saya.");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(8, "table", 32)(9, "thead")(10, "tr")(11, "th");
+    \u0275\u0275elementStart(8, "table", 37)(9, "thead")(10, "tr")(11, "th");
     \u0275\u0275text(12, "KODE");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(13, "th");
@@ -45466,28 +45466,28 @@ function ShopComponent_section_24_Template(rf, ctx) {
     \u0275\u0275elementStart(15, "th");
     \u0275\u0275text(16, "QTY");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(17, "th", 33);
+    \u0275\u0275elementStart(17, "th", 38);
     \u0275\u0275text(18, "TOTAL");
     \u0275\u0275elementEnd()()();
     \u0275\u0275elementStart(19, "tbody");
-    \u0275\u0275template(20, ShopComponent_section_24_tr_20_Template, 11, 9, "tr", 34);
+    \u0275\u0275template(20, ShopComponent_section_24_tr_20_Template, 11, 9, "tr", 39);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(21, "div", 35);
+    \u0275\u0275elementStart(21, "div", 40);
     \u0275\u0275text(22);
     \u0275\u0275elementStart(23, "strong");
     \u0275\u0275text(24);
     \u0275\u0275pipe(25, "currency");
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(26, "div", 36)(27, "button", 37);
+    \u0275\u0275elementStart(26, "div", 41)(27, "button", 42);
     \u0275\u0275listener("click", function ShopComponent_section_24_Template_button_click_27_listener() {
       \u0275\u0275restoreView(_r2);
       const ctx_r0 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r0.startNewOrder());
     });
-    \u0275\u0275element(28, "i", 38);
+    \u0275\u0275element(28, "i", 43);
     \u0275\u0275text(29, " Pesan lagi");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(30, "a", 39);
+    \u0275\u0275elementStart(30, "a", 44);
     \u0275\u0275text(31, "Lihat riwayat pesanan");
     \u0275\u0275elementEnd()()()();
   }
@@ -45505,7 +45505,7 @@ function ShopComponent_section_24_Template(rf, ctx) {
 function ShopComponent_div_25_button_14_Template(rf, ctx) {
   if (rf & 1) {
     const _r6 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 47);
+    \u0275\u0275elementStart(0, "button", 52);
     \u0275\u0275listener("click", function ShopComponent_div_25_button_14_Template_button_click_0_listener() {
       const category_r7 = \u0275\u0275restoreView(_r6).$implicit;
       const ctx_r0 = \u0275\u0275nextContext(2);
@@ -45524,8 +45524,8 @@ function ShopComponent_div_25_button_14_Template(rf, ctx) {
 }
 function ShopComponent_div_25_div_15_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 59);
-    \u0275\u0275element(1, "i", 60);
+    \u0275\u0275elementStart(0, "div", 63);
+    \u0275\u0275element(1, "i", 64);
     \u0275\u0275text(2);
     \u0275\u0275elementEnd();
   }
@@ -45537,16 +45537,16 @@ function ShopComponent_div_25_div_15_Template(rf, ctx) {
 }
 function ShopComponent_div_25_div_16_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 61);
-    \u0275\u0275element(1, "i", 62);
+    \u0275\u0275elementStart(0, "div", 65);
+    \u0275\u0275element(1, "i", 66);
     \u0275\u0275text(2, " Memuat katalog...");
     \u0275\u0275elementEnd();
   }
 }
 function ShopComponent_div_25_div_17_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 61);
-    \u0275\u0275element(1, "i", 63);
+    \u0275\u0275elementStart(0, "div", 65);
+    \u0275\u0275element(1, "i", 67);
     \u0275\u0275text(2, " Produk tidak ditemukan.");
     \u0275\u0275elementEnd();
   }
@@ -45554,33 +45554,33 @@ function ShopComponent_div_25_div_17_Template(rf, ctx) {
 function ShopComponent_div_25_article_19_Template(rf, ctx) {
   if (rf & 1) {
     const _r8 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "article", 64)(1, "div", 65);
+    \u0275\u0275elementStart(0, "article", 68)(1, "div", 69);
     \u0275\u0275element(2, "i", 6);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(3, "div", 66)(4, "span", 67);
+    \u0275\u0275elementStart(3, "div", 70)(4, "span", 71);
     \u0275\u0275text(5);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(6, "h3");
     \u0275\u0275text(7);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(8, "p", 68);
-    \u0275\u0275element(9, "i", 69);
+    \u0275\u0275elementStart(8, "p", 72);
+    \u0275\u0275element(9, "i", 73);
     \u0275\u0275text(10);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(11, "div", 70)(12, "strong", 71);
+    \u0275\u0275elementStart(11, "div", 74)(12, "strong", 75);
     \u0275\u0275text(13);
     \u0275\u0275pipe(14, "currency");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(15, "span", 72);
+    \u0275\u0275elementStart(15, "span", 76);
     \u0275\u0275text(16);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(17, "button", 73);
+    \u0275\u0275elementStart(17, "button", 77);
     \u0275\u0275listener("click", function ShopComponent_div_25_article_19_Template_button_click_17_listener() {
       const tool_r9 = \u0275\u0275restoreView(_r8).$implicit;
       const ctx_r0 = \u0275\u0275nextContext(2);
       return \u0275\u0275resetView(ctx_r0.addToCart(tool_r9));
     });
-    \u0275\u0275element(18, "i", 38);
+    \u0275\u0275element(18, "i", 43);
     \u0275\u0275text(19);
     \u0275\u0275elementEnd()()();
   }
@@ -45607,8 +45607,8 @@ function ShopComponent_div_25_article_19_Template(rf, ctx) {
 }
 function ShopComponent_div_25_div_27_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 74);
-    \u0275\u0275element(1, "i", 75);
+    \u0275\u0275elementStart(0, "div", 78);
+    \u0275\u0275element(1, "i", 79);
     \u0275\u0275text(2, " Keranjang masih kosong.");
     \u0275\u0275elementEnd();
   }
@@ -45616,43 +45616,43 @@ function ShopComponent_div_25_div_27_Template(rf, ctx) {
 function ShopComponent_div_25_ul_28_li_1_Template(rf, ctx) {
   if (rf & 1) {
     const _r10 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "li")(1, "div", 77)(2, "strong");
+    \u0275\u0275elementStart(0, "li")(1, "div", 81)(2, "strong");
     \u0275\u0275text(3);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(4, "small");
     \u0275\u0275text(5);
     \u0275\u0275pipe(6, "currency");
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(7, "div", 78)(8, "button", 79);
+    \u0275\u0275elementStart(7, "div", 82)(8, "button", 83);
     \u0275\u0275listener("click", function ShopComponent_div_25_ul_28_li_1_Template_button_click_8_listener() {
       const line_r11 = \u0275\u0275restoreView(_r10).$implicit;
       const ctx_r0 = \u0275\u0275nextContext(3);
       return \u0275\u0275resetView(ctx_r0.changeQuantity(line_r11, -1));
     });
-    \u0275\u0275element(9, "i", 80);
+    \u0275\u0275element(9, "i", 84);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(10, "span");
     \u0275\u0275text(11);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(12, "button", 81);
+    \u0275\u0275elementStart(12, "button", 85);
     \u0275\u0275listener("click", function ShopComponent_div_25_ul_28_li_1_Template_button_click_12_listener() {
       const line_r11 = \u0275\u0275restoreView(_r10).$implicit;
       const ctx_r0 = \u0275\u0275nextContext(3);
       return \u0275\u0275resetView(ctx_r0.changeQuantity(line_r11, 1));
     });
-    \u0275\u0275element(13, "i", 82);
+    \u0275\u0275element(13, "i", 86);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(14, "div", 83);
+    \u0275\u0275elementStart(14, "div", 87);
     \u0275\u0275text(15);
     \u0275\u0275pipe(16, "currency");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(17, "button", 84);
+    \u0275\u0275elementStart(17, "button", 88);
     \u0275\u0275listener("click", function ShopComponent_div_25_ul_28_li_1_Template_button_click_17_listener() {
       const line_r11 = \u0275\u0275restoreView(_r10).$implicit;
       const ctx_r0 = \u0275\u0275nextContext(3);
       return \u0275\u0275resetView(ctx_r0.removeLine(line_r11));
     });
-    \u0275\u0275element(18, "i", 85);
+    \u0275\u0275element(18, "i", 89);
     \u0275\u0275elementEnd()();
   }
   if (rf & 2) {
@@ -45673,8 +45673,8 @@ function ShopComponent_div_25_ul_28_li_1_Template(rf, ctx) {
 }
 function ShopComponent_div_25_ul_28_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "ul", 76);
-    \u0275\u0275template(1, ShopComponent_div_25_ul_28_li_1_Template, 19, 16, "li", 34);
+    \u0275\u0275elementStart(0, "ul", 80);
+    \u0275\u0275template(1, ShopComponent_div_25_ul_28_li_1_Template, 19, 16, "li", 39);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
@@ -45685,7 +45685,7 @@ function ShopComponent_div_25_ul_28_Template(rf, ctx) {
 }
 function ShopComponent_div_25_div_29_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 86)(1, "div")(2, "span");
+    \u0275\u0275elementStart(0, "div", 90)(1, "div")(2, "span");
     \u0275\u0275text(3, "Subtotal");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(4, "strong");
@@ -45699,7 +45699,7 @@ function ShopComponent_div_25_div_29_Template(rf, ctx) {
     \u0275\u0275text(11);
     \u0275\u0275pipe(12, "currency");
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(13, "div", 87)(14, "span");
+    \u0275\u0275elementStart(13, "div", 91)(14, "span");
     \u0275\u0275text(15, "Total");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(16, "strong");
@@ -45721,8 +45721,8 @@ function ShopComponent_div_25_div_29_Template(rf, ctx) {
 }
 function ShopComponent_div_25_div_30_ng_container_1_div_6_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 59);
-    \u0275\u0275element(1, "i", 60);
+    \u0275\u0275elementStart(0, "div", 63);
+    \u0275\u0275element(1, "i", 64);
     \u0275\u0275text(2);
     \u0275\u0275elementEnd();
   }
@@ -45736,20 +45736,20 @@ function ShopComponent_div_25_div_30_ng_container_1_Template(rf, ctx) {
   if (rf & 1) {
     const _r13 = \u0275\u0275getCurrentView();
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275elementStart(1, "p", 91);
-    \u0275\u0275element(2, "i", 92);
+    \u0275\u0275elementStart(1, "p", 95);
+    \u0275\u0275element(2, "i", 96);
     \u0275\u0275text(3, " Memesan sebagai ");
     \u0275\u0275elementStart(4, "strong");
     \u0275\u0275text(5);
     \u0275\u0275elementEnd()();
-    \u0275\u0275template(6, ShopComponent_div_25_div_30_ng_container_1_div_6_Template, 3, 1, "div", 49);
-    \u0275\u0275elementStart(7, "button", 93);
+    \u0275\u0275template(6, ShopComponent_div_25_div_30_ng_container_1_div_6_Template, 3, 1, "div", 22);
+    \u0275\u0275elementStart(7, "button", 97);
     \u0275\u0275listener("click", function ShopComponent_div_25_div_30_ng_container_1_Template_button_click_7_listener() {
       \u0275\u0275restoreView(_r13);
       const ctx_r0 = \u0275\u0275nextContext(3);
       return \u0275\u0275resetView(ctx_r0.placeOrder());
     });
-    \u0275\u0275element(8, "i", 94);
+    \u0275\u0275element(8, "i", 98);
     \u0275\u0275text(9);
     \u0275\u0275elementEnd();
     \u0275\u0275elementContainerEnd();
@@ -45770,12 +45770,12 @@ function ShopComponent_div_25_div_30_ng_container_1_Template(rf, ctx) {
 }
 function ShopComponent_div_25_div_30_ng_template_2_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 95);
-    \u0275\u0275element(1, "i", 96);
+    \u0275\u0275elementStart(0, "div", 99);
+    \u0275\u0275element(1, "i", 100);
     \u0275\u0275elementStart(2, "p");
     \u0275\u0275text(3, "Masuk atau daftar akun terlebih dahulu untuk membuat pesanan.");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(4, "a", 97);
+    \u0275\u0275elementStart(4, "a", 101);
     \u0275\u0275text(5, "Ke Akun Saya");
     \u0275\u0275elementEnd()();
   }
@@ -45783,9 +45783,9 @@ function ShopComponent_div_25_div_30_ng_template_2_Template(rf, ctx) {
 function ShopComponent_div_25_div_30_Template(rf, ctx) {
   if (rf & 1) {
     const _r12 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "div", 88);
-    \u0275\u0275template(1, ShopComponent_div_25_div_30_ng_container_1_Template, 10, 10, "ng-container", 89)(2, ShopComponent_div_25_div_30_ng_template_2_Template, 6, 0, "ng-template", null, 0, \u0275\u0275templateRefExtractor);
-    \u0275\u0275elementStart(4, "button", 90);
+    \u0275\u0275elementStart(0, "div", 92);
+    \u0275\u0275template(1, ShopComponent_div_25_div_30_ng_container_1_Template, 10, 10, "ng-container", 93)(2, ShopComponent_div_25_div_30_ng_template_2_Template, 6, 0, "ng-template", null, 0, \u0275\u0275templateRefExtractor);
+    \u0275\u0275elementStart(4, "button", 94);
     \u0275\u0275listener("click", function ShopComponent_div_25_div_30_Template_button_click_4_listener() {
       \u0275\u0275restoreView(_r12);
       const ctx_r0 = \u0275\u0275nextContext(2);
@@ -45806,15 +45806,15 @@ function ShopComponent_div_25_div_30_Template(rf, ctx) {
 function ShopComponent_div_25_Template(rf, ctx) {
   if (rf & 1) {
     const _r5 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "div", 40)(1, "section", 41)(2, "div", 42)(3, "div")(4, "h2");
+    \u0275\u0275elementStart(0, "div", 45)(1, "section", 46)(2, "div", 47)(3, "div")(4, "h2");
     \u0275\u0275text(5, "Katalog produk");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(6, "p");
     \u0275\u0275text(7);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(8, "label", 43);
-    \u0275\u0275element(9, "i", 44);
-    \u0275\u0275elementStart(10, "input", 45);
+    \u0275\u0275elementStart(8, "label", 48);
+    \u0275\u0275element(9, "i", 49);
+    \u0275\u0275elementStart(10, "input", 50);
     \u0275\u0275twoWayListener("ngModelChange", function ShopComponent_div_25_Template_input_ngModelChange_10_listener($event) {
       \u0275\u0275restoreView(_r5);
       const ctx_r0 = \u0275\u0275nextContext();
@@ -45822,7 +45822,7 @@ function ShopComponent_div_25_Template(rf, ctx) {
       return \u0275\u0275resetView($event);
     });
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(11, "div", 46)(12, "button", 47);
+    \u0275\u0275elementStart(11, "div", 51)(12, "button", 52);
     \u0275\u0275listener("click", function ShopComponent_div_25_Template_button_click_12_listener() {
       \u0275\u0275restoreView(_r5);
       const ctx_r0 = \u0275\u0275nextContext();
@@ -45830,20 +45830,20 @@ function ShopComponent_div_25_Template(rf, ctx) {
     });
     \u0275\u0275text(13, "Semua");
     \u0275\u0275elementEnd();
-    \u0275\u0275template(14, ShopComponent_div_25_button_14_Template, 2, 3, "button", 48);
+    \u0275\u0275template(14, ShopComponent_div_25_button_14_Template, 2, 3, "button", 53);
     \u0275\u0275elementEnd();
-    \u0275\u0275template(15, ShopComponent_div_25_div_15_Template, 3, 1, "div", 49)(16, ShopComponent_div_25_div_16_Template, 3, 0, "div", 50)(17, ShopComponent_div_25_div_17_Template, 3, 0, "div", 50);
-    \u0275\u0275elementStart(18, "div", 51);
-    \u0275\u0275template(19, ShopComponent_div_25_article_19_Template, 20, 14, "article", 52);
+    \u0275\u0275template(15, ShopComponent_div_25_div_15_Template, 3, 1, "div", 22)(16, ShopComponent_div_25_div_16_Template, 3, 0, "div", 54)(17, ShopComponent_div_25_div_17_Template, 3, 0, "div", 54);
+    \u0275\u0275elementStart(18, "div", 55);
+    \u0275\u0275template(19, ShopComponent_div_25_article_19_Template, 20, 14, "article", 56);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(20, "aside", 53)(21, "div", 54)(22, "h2");
+    \u0275\u0275elementStart(20, "aside", 57)(21, "div", 58)(22, "h2");
     \u0275\u0275element(23, "i", 12);
     \u0275\u0275text(24, " Keranjang");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(25, "span");
     \u0275\u0275text(26);
     \u0275\u0275elementEnd()();
-    \u0275\u0275template(27, ShopComponent_div_25_div_27_Template, 3, 0, "div", 55)(28, ShopComponent_div_25_ul_28_Template, 2, 1, "ul", 56)(29, ShopComponent_div_25_div_29_Template, 19, 19, "div", 57)(30, ShopComponent_div_25_div_30_Template, 6, 3, "div", 58);
+    \u0275\u0275template(27, ShopComponent_div_25_div_27_Template, 3, 0, "div", 59)(28, ShopComponent_div_25_ul_28_Template, 2, 1, "ul", 60)(29, ShopComponent_div_25_div_29_Template, 19, 19, "div", 61)(30, ShopComponent_div_25_div_30_Template, 6, 3, "div", 62);
     \u0275\u0275elementEnd()();
   }
   if (rf & 2) {
@@ -45876,107 +45876,107 @@ function ShopComponent_div_25_Template(rf, ctx) {
     \u0275\u0275property("ngIf", ctx_r0.cart.length > 0);
   }
 }
-function ShopComponent_section_26_div_6_Template(rf, ctx) {
+function ShopComponent_div_32_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 103);
-    \u0275\u0275element(1, "i", 104);
+    \u0275\u0275elementStart(0, "div", 102);
+    \u0275\u0275element(1, "i", 103);
     \u0275\u0275text(2);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const ctx_r0 = \u0275\u0275nextContext(2);
+    const ctx_r0 = \u0275\u0275nextContext();
     \u0275\u0275advance(2);
     \u0275\u0275textInterpolate1(" ", ctx_r0.accountMessage);
   }
 }
-function ShopComponent_section_26_div_7_Template(rf, ctx) {
+function ShopComponent_div_33_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 59);
-    \u0275\u0275element(1, "i", 60);
+    \u0275\u0275elementStart(0, "div", 63);
+    \u0275\u0275element(1, "i", 64);
     \u0275\u0275text(2);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const ctx_r0 = \u0275\u0275nextContext(2);
+    const ctx_r0 = \u0275\u0275nextContext();
     \u0275\u0275advance(2);
     \u0275\u0275textInterpolate1(" ", ctx_r0.accountError);
   }
 }
-function ShopComponent_section_26_div_8_small_9_Template(rf, ctx) {
+function ShopComponent_div_34_small_9_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "small");
     \u0275\u0275text(1, "Nama wajib diisi.");
     \u0275\u0275elementEnd();
   }
 }
-function ShopComponent_section_26_div_8_small_13_Template(rf, ctx) {
+function ShopComponent_div_34_small_13_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "small");
     \u0275\u0275text(1, "Masukkan email yang valid.");
     \u0275\u0275elementEnd();
   }
 }
-function ShopComponent_section_26_div_8_small_27_Template(rf, ctx) {
+function ShopComponent_div_34_small_27_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "small");
     \u0275\u0275text(1, "Masukkan email yang valid.");
     \u0275\u0275elementEnd();
   }
 }
-function ShopComponent_section_26_div_8_Template(rf, ctx) {
+function ShopComponent_div_34_Template(rf, ctx) {
   if (rf & 1) {
     const _r15 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "div", 105)(1, "article", 106)(2, "h3");
-    \u0275\u0275element(3, "i", 107);
+    \u0275\u0275elementStart(0, "div", 104)(1, "article", 105)(2, "h3");
+    \u0275\u0275element(3, "i", 106);
     \u0275\u0275text(4, " Daftar akun baru");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(5, "form", 108);
-    \u0275\u0275listener("ngSubmit", function ShopComponent_section_26_div_8_Template_form_ngSubmit_5_listener() {
+    \u0275\u0275elementStart(5, "form", 107);
+    \u0275\u0275listener("ngSubmit", function ShopComponent_div_34_Template_form_ngSubmit_5_listener() {
       \u0275\u0275restoreView(_r15);
-      const ctx_r0 = \u0275\u0275nextContext(2);
+      const ctx_r0 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r0.register());
     });
     \u0275\u0275elementStart(6, "label");
     \u0275\u0275text(7, "Nama lengkap ");
-    \u0275\u0275element(8, "input", 109);
-    \u0275\u0275template(9, ShopComponent_section_26_div_8_small_9_Template, 2, 0, "small", 102);
+    \u0275\u0275element(8, "input", 108);
+    \u0275\u0275template(9, ShopComponent_div_34_small_9_Template, 2, 0, "small", 24);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(10, "label");
     \u0275\u0275text(11, "Email ");
-    \u0275\u0275element(12, "input", 110);
-    \u0275\u0275template(13, ShopComponent_section_26_div_8_small_13_Template, 2, 0, "small", 102);
+    \u0275\u0275element(12, "input", 109);
+    \u0275\u0275template(13, ShopComponent_div_34_small_13_Template, 2, 0, "small", 24);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(14, "label");
     \u0275\u0275text(15, "Nomor telepon (opsional) ");
-    \u0275\u0275element(16, "input", 111);
+    \u0275\u0275element(16, "input", 110);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(17, "button", 112);
+    \u0275\u0275elementStart(17, "button", 111);
     \u0275\u0275text(18);
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(19, "article", 106)(20, "h3");
-    \u0275\u0275element(21, "i", 113);
+    \u0275\u0275elementStart(19, "article", 105)(20, "h3");
+    \u0275\u0275element(21, "i", 112);
     \u0275\u0275text(22, " Sudah punya akun?");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(23, "form", 108);
-    \u0275\u0275listener("ngSubmit", function ShopComponent_section_26_div_8_Template_form_ngSubmit_23_listener() {
+    \u0275\u0275elementStart(23, "form", 107);
+    \u0275\u0275listener("ngSubmit", function ShopComponent_div_34_Template_form_ngSubmit_23_listener() {
       \u0275\u0275restoreView(_r15);
-      const ctx_r0 = \u0275\u0275nextContext(2);
+      const ctx_r0 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r0.login());
     });
     \u0275\u0275elementStart(24, "label");
     \u0275\u0275text(25, "Email terdaftar ");
-    \u0275\u0275element(26, "input", 110);
-    \u0275\u0275template(27, ShopComponent_section_26_div_8_small_27_Template, 2, 0, "small", 102);
+    \u0275\u0275element(26, "input", 109);
+    \u0275\u0275template(27, ShopComponent_div_34_small_27_Template, 2, 0, "small", 24);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(28, "button", 112);
+    \u0275\u0275elementStart(28, "button", 111);
     \u0275\u0275text(29);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(30, "p", 114);
+    \u0275\u0275elementStart(30, "p", 113);
     \u0275\u0275text(31, "Akun demo: andi.rahman@example.com");
     \u0275\u0275elementEnd()()();
   }
   if (rf & 2) {
-    const ctx_r0 = \u0275\u0275nextContext(2);
+    const ctx_r0 = \u0275\u0275nextContext();
     \u0275\u0275advance(5);
     \u0275\u0275property("formGroup", ctx_r0.registerForm);
     \u0275\u0275advance(4);
@@ -45997,20 +45997,20 @@ function ShopComponent_section_26_div_8_Template(rf, ctx) {
     \u0275\u0275textInterpolate1(" ", ctx_r0.isAccountBusy ? "Memeriksa..." : "Masuk", " ");
   }
 }
-function ShopComponent_section_26_div_9_span_10_Template(rf, ctx) {
+function ShopComponent_div_35_span_10_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "span");
-    \u0275\u0275element(1, "i", 125);
+    \u0275\u0275element(1, "i", 124);
     \u0275\u0275text(2);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const ctx_r0 = \u0275\u0275nextContext(3);
+    const ctx_r0 = \u0275\u0275nextContext(2);
     \u0275\u0275advance(2);
     \u0275\u0275textInterpolate1(" ", ctx_r0.customer.phone);
   }
 }
-function ShopComponent_section_26_div_9_span_19_Template(rf, ctx) {
+function ShopComponent_div_35_span_19_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "span");
     \u0275\u0275text(1);
@@ -46018,28 +46018,28 @@ function ShopComponent_section_26_div_9_span_19_Template(rf, ctx) {
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const ctx_r0 = \u0275\u0275nextContext(3);
+    const ctx_r0 = \u0275\u0275nextContext(2);
     \u0275\u0275advance();
     \u0275\u0275textInterpolate2("", ctx_r0.orders.length, " transaksi \xB7 Total ", \u0275\u0275pipeBind4(2, 2, ctx_r0.orderTotal, "USD", "symbol", "1.2-2"));
   }
 }
-function ShopComponent_section_26_div_9_div_20_Template(rf, ctx) {
+function ShopComponent_div_35_div_20_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 74);
-    \u0275\u0275element(1, "i", 62);
+    \u0275\u0275elementStart(0, "div", 78);
+    \u0275\u0275element(1, "i", 66);
     \u0275\u0275text(2, " Memuat riwayat...");
     \u0275\u0275elementEnd();
   }
 }
-function ShopComponent_section_26_div_9_div_21_Template(rf, ctx) {
+function ShopComponent_div_35_div_21_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 74);
-    \u0275\u0275element(1, "i", 63);
+    \u0275\u0275elementStart(0, "div", 78);
+    \u0275\u0275element(1, "i", 67);
     \u0275\u0275text(2, " Belum ada pesanan. Yuk, pilih perlengkapan di katalog.");
     \u0275\u0275elementEnd();
   }
 }
-function ShopComponent_section_26_div_9_div_22_tr_19_Template(rf, ctx) {
+function ShopComponent_div_35_div_22_tr_19_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "tr")(1, "td")(2, "strong");
     \u0275\u0275text(3);
@@ -46054,15 +46054,15 @@ function ShopComponent_section_26_div_9_div_22_tr_19_Template(rf, ctx) {
     \u0275\u0275elementStart(9, "td");
     \u0275\u0275text(10);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(11, "td", 33);
+    \u0275\u0275elementStart(11, "td", 38);
     \u0275\u0275text(12);
     \u0275\u0275pipe(13, "currency");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(14, "td", 33);
+    \u0275\u0275elementStart(14, "td", 38);
     \u0275\u0275text(15);
     \u0275\u0275pipe(16, "currency");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(17, "td", 33)(18, "strong");
+    \u0275\u0275elementStart(17, "td", 38)(18, "strong");
     \u0275\u0275text(19);
     \u0275\u0275pipe(20, "currency");
     \u0275\u0275elementEnd()()();
@@ -46085,9 +46085,9 @@ function ShopComponent_section_26_div_9_div_22_tr_19_Template(rf, ctx) {
     \u0275\u0275textInterpolate(\u0275\u0275pipeBind4(20, 20, order_r17.grandTotal, "USD", "symbol", "1.2-2"));
   }
 }
-function ShopComponent_section_26_div_9_div_22_Template(rf, ctx) {
+function ShopComponent_div_35_div_22_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 126)(1, "table", 32)(2, "thead")(3, "tr")(4, "th");
+    \u0275\u0275elementStart(0, "div", 125)(1, "table", 37)(2, "thead")(3, "tr")(4, "th");
     \u0275\u0275text(5, "KODE");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(6, "th");
@@ -46099,60 +46099,60 @@ function ShopComponent_section_26_div_9_div_22_Template(rf, ctx) {
     \u0275\u0275elementStart(10, "th");
     \u0275\u0275text(11, "QTY");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(12, "th", 33);
+    \u0275\u0275elementStart(12, "th", 38);
     \u0275\u0275text(13, "SUBTOTAL");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(14, "th", 33);
+    \u0275\u0275elementStart(14, "th", 38);
     \u0275\u0275text(15, "PPN");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(16, "th", 33);
+    \u0275\u0275elementStart(16, "th", 38);
     \u0275\u0275text(17, "TOTAL");
     \u0275\u0275elementEnd()()();
     \u0275\u0275elementStart(18, "tbody");
-    \u0275\u0275template(19, ShopComponent_section_26_div_9_div_22_tr_19_Template, 21, 25, "tr", 34);
+    \u0275\u0275template(19, ShopComponent_div_35_div_22_tr_19_Template, 21, 25, "tr", 39);
     \u0275\u0275elementEnd()()();
   }
   if (rf & 2) {
-    const ctx_r0 = \u0275\u0275nextContext(3);
+    const ctx_r0 = \u0275\u0275nextContext(2);
     \u0275\u0275advance(19);
     \u0275\u0275property("ngForOf", ctx_r0.orders);
   }
 }
-function ShopComponent_section_26_div_9_Template(rf, ctx) {
+function ShopComponent_div_35_Template(rf, ctx) {
   if (rf & 1) {
     const _r16 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "div")(1, "article", 115)(2, "div", 116);
+    \u0275\u0275elementStart(0, "div")(1, "article", 114)(2, "div", 115);
     \u0275\u0275text(3);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(4, "div", 117)(5, "strong");
+    \u0275\u0275elementStart(4, "div", 116)(5, "strong");
     \u0275\u0275text(6);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(7, "span");
-    \u0275\u0275element(8, "i", 118);
+    \u0275\u0275element(8, "i", 117);
     \u0275\u0275text(9);
     \u0275\u0275elementEnd();
-    \u0275\u0275template(10, ShopComponent_section_26_div_9_span_10_Template, 3, 1, "span", 102);
+    \u0275\u0275template(10, ShopComponent_div_35_span_10_Template, 3, 1, "span", 24);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(11, "button", 119);
-    \u0275\u0275listener("click", function ShopComponent_section_26_div_9_Template_button_click_11_listener() {
+    \u0275\u0275elementStart(11, "button", 118);
+    \u0275\u0275listener("click", function ShopComponent_div_35_Template_button_click_11_listener() {
       \u0275\u0275restoreView(_r16);
-      const ctx_r0 = \u0275\u0275nextContext(2);
+      const ctx_r0 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r0.logout());
     });
-    \u0275\u0275element(12, "i", 120);
+    \u0275\u0275element(12, "i", 119);
     \u0275\u0275text(13, " Keluar");
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(14, "article", 121)(15, "div", 122)(16, "h3");
-    \u0275\u0275element(17, "i", 123);
+    \u0275\u0275elementStart(14, "article", 120)(15, "div", 121)(16, "h3");
+    \u0275\u0275element(17, "i", 122);
     \u0275\u0275text(18, " Riwayat pesanan");
     \u0275\u0275elementEnd();
-    \u0275\u0275template(19, ShopComponent_section_26_div_9_span_19_Template, 3, 7, "span", 102);
+    \u0275\u0275template(19, ShopComponent_div_35_span_19_Template, 3, 7, "span", 24);
     \u0275\u0275elementEnd();
-    \u0275\u0275template(20, ShopComponent_section_26_div_9_div_20_Template, 3, 0, "div", 55)(21, ShopComponent_section_26_div_9_div_21_Template, 3, 0, "div", 55)(22, ShopComponent_section_26_div_9_div_22_Template, 20, 1, "div", 124);
+    \u0275\u0275template(20, ShopComponent_div_35_div_20_Template, 3, 0, "div", 59)(21, ShopComponent_div_35_div_21_Template, 3, 0, "div", 59)(22, ShopComponent_div_35_div_22_Template, 20, 1, "div", 123);
     \u0275\u0275elementEnd()();
   }
   if (rf & 2) {
-    const ctx_r0 = \u0275\u0275nextContext(2);
+    const ctx_r0 = \u0275\u0275nextContext();
     \u0275\u0275advance(3);
     \u0275\u0275textInterpolate(ctx_r0.customer.name.charAt(0));
     \u0275\u0275advance(3);
@@ -46169,29 +46169,6 @@ function ShopComponent_section_26_div_9_Template(rf, ctx) {
     \u0275\u0275property("ngIf", !ctx_r0.isOrdersLoading && ctx_r0.orders.length === 0);
     \u0275\u0275advance();
     \u0275\u0275property("ngIf", ctx_r0.orders.length > 0);
-  }
-}
-function ShopComponent_section_26_Template(rf, ctx) {
-  if (rf & 1) {
-    \u0275\u0275elementStart(0, "section", 98)(1, "div", 99)(2, "h2");
-    \u0275\u0275text(3, "Akun Saya");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(4, "p");
-    \u0275\u0275text(5, "Daftar atau masuk untuk memesan dan melihat riwayat pesanan.");
-    \u0275\u0275elementEnd()();
-    \u0275\u0275template(6, ShopComponent_section_26_div_6_Template, 3, 1, "div", 100)(7, ShopComponent_section_26_div_7_Template, 3, 1, "div", 49)(8, ShopComponent_section_26_div_8_Template, 32, 9, "div", 101)(9, ShopComponent_section_26_div_9_Template, 23, 8, "div", 102);
-    \u0275\u0275elementEnd();
-  }
-  if (rf & 2) {
-    const ctx_r0 = \u0275\u0275nextContext();
-    \u0275\u0275advance(6);
-    \u0275\u0275property("ngIf", ctx_r0.accountMessage);
-    \u0275\u0275advance();
-    \u0275\u0275property("ngIf", ctx_r0.accountError);
-    \u0275\u0275advance();
-    \u0275\u0275property("ngIf", !ctx_r0.customer);
-    \u0275\u0275advance();
-    \u0275\u0275property("ngIf", ctx_r0.customer);
   }
 }
 var CART_STORAGE_KEY = "lautkita-cart";
@@ -46432,7 +46409,7 @@ var ShopComponent = class _ShopComponent {
     };
   }
   static {
-    this.\u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _ShopComponent, selectors: [["app-shop"]], decls: 32, vars: 7, consts: [["loginPrompt", ""], [1, "shop"], [1, "shop-header"], [1, "shop-container", "header-inner"], ["href", "/", 1, "shop-brand"], [1, "brand-badge"], [1, "bi", "bi-water"], [1, "shop-nav"], ["href", "#catalog"], ["href", "#akun", 1, "account-link"], [1, "bi", "bi-person-circle"], ["href", "#cart", 1, "cart-link"], [1, "bi", "bi-bag"], ["class", "cart-count", 4, "ngIf"], ["routerLink", "/admin", 1, "admin-link"], [1, "bi", "bi-speedometer2"], ["class", "hero", 4, "ngIf"], ["class", "shop-container confirmation", 4, "ngIf"], ["class", "shop-container shop-layout", 4, "ngIf"], ["class", "account shop-container", "id", "akun", 4, "ngIf"], [1, "shop-footer"], [1, "cart-count"], [1, "hero"], [1, "shop-container"], [1, "eyebrow"], [1, "hero-sub"], ["href", "#catalog", 1, "hero-button"], [1, "bi", "bi-arrow-down-circle"], [1, "shop-container", "confirmation"], [1, "confirm-panel"], [1, "success-icon"], [1, "bi", "bi-check2-circle"], [1, "order-table"], [1, "num"], [4, "ngFor", "ngForOf"], [1, "confirm-total"], [1, "confirm-actions"], ["type", "button", 1, "cta-button", 3, "click"], [1, "bi", "bi-cart-plus"], ["href", "#akun", 1, "secondary-link"], [1, "shop-container", "shop-layout"], ["id", "catalog", 1, "catalog"], [1, "catalog-toolbar"], [1, "search"], [1, "bi", "bi-search"], ["type", "search", "placeholder", "Cari produk...", "aria-label", "Cari produk", 3, "ngModelChange", "ngModel"], [1, "chips"], ["type", "button", 3, "click"], ["type", "button", 3, "active", "click", 4, "ngFor", "ngForOf"], ["class", "alert", 4, "ngIf"], ["class", "empty", 4, "ngIf"], [1, "product-grid"], ["class", "product-card", 4, "ngFor", "ngForOf"], ["id", "cart", 1, "cart"], [1, "cart-heading"], ["class", "empty small", 4, "ngIf"], ["class", "cart-lines", 4, "ngIf"], ["class", "totals", 4, "ngIf"], ["class", "checkout", 4, "ngIf"], [1, "alert"], [1, "bi", "bi-exclamation-circle"], [1, "empty"], [1, "bi", "bi-arrow-repeat", "spin"], [1, "bi", "bi-inbox"], [1, "product-card"], [1, "product-visual"], [1, "product-body"], [1, "product-category"], [1, "supplier"], [1, "bi", "bi-shop"], [1, "product-foot"], [1, "price"], [1, "stock"], ["type", "button", 1, "add-button", 3, "click", "disabled"], [1, "empty", "small"], [1, "bi", "bi-cart"], [1, "cart-lines"], [1, "line-info"], [1, "qty"], ["type", "button", "aria-label", "Kurangi", 3, "click", "disabled"], [1, "bi", "bi-dash"], ["type", "button", "aria-label", "Tambah", 3, "click", "disabled"], [1, "bi", "bi-plus"], [1, "line-total"], ["type", "button", "aria-label", "Hapus dari keranjang", 1, "remove", 3, "click"], [1, "bi", "bi-x-lg"], [1, "totals"], [1, "grand"], [1, "checkout"], [4, "ngIf", "ngIfElse"], ["type", "button", 1, "link-button", 3, "click", "disabled"], [1, "ordering-as"], [1, "bi", "bi-person-check"], ["type", "button", 1, "cta-button", 3, "click", "disabled"], [1, "bi"], [1, "login-prompt"], [1, "bi", "bi-lock"], ["href", "#akun", 1, "cta-button", "as-link"], ["id", "akun", 1, "account", "shop-container"], [1, "section-title"], ["class", "alert success", 4, "ngIf"], ["class", "account-grid", 4, "ngIf"], [4, "ngIf"], [1, "alert", "success"], [1, "bi", "bi-check-circle"], [1, "account-grid"], [1, "auth-card"], [1, "bi", "bi-person-plus"], [1, "form-stack", 3, "ngSubmit", "formGroup"], ["formControlName", "name", "placeholder", "Nama lengkap"], ["type", "email", "formControlName", "email", "placeholder", "nama@email.com"], ["formControlName", "phone", "placeholder", "08xxxxxxxxxx"], ["type", "submit", 1, "cta-button", 3, "disabled"], [1, "bi", "bi-box-arrow-in-right"], [1, "auth-note"], [1, "auth-card", "profile-card"], [1, "profile-avatar"], [1, "profile-info"], [1, "bi", "bi-envelope"], ["type", "button", 1, "secondary-button", 3, "click"], [1, "bi", "bi-box-arrow-right"], [1, "auth-card", "history"], [1, "history-heading"], [1, "bi", "bi-receipt"], ["class", "table-scroll", 4, "ngIf"], [1, "bi", "bi-telephone"], [1, "table-scroll"]], template: function ShopComponent_Template(rf, ctx) {
+    this.\u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _ShopComponent, selectors: [["app-shop"]], decls: 41, vars: 10, consts: [["loginPrompt", ""], [1, "shop"], [1, "shop-header"], [1, "shop-container", "header-inner"], ["href", "/", 1, "shop-brand"], [1, "brand-badge"], [1, "bi", "bi-water"], [1, "shop-nav"], ["href", "#catalog"], ["href", "#akun", 1, "account-link"], [1, "bi", "bi-person-circle"], ["href", "#cart", 1, "cart-link"], [1, "bi", "bi-bag"], ["class", "cart-count", 4, "ngIf"], ["routerLink", "/admin", 1, "admin-link"], [1, "bi", "bi-speedometer2"], ["class", "hero", 4, "ngIf"], ["class", "shop-container confirmation", 4, "ngIf"], ["class", "shop-container shop-layout", 4, "ngIf"], ["id", "akun", 1, "account", "shop-container"], [1, "section-title"], ["class", "alert success", 4, "ngIf"], ["class", "alert", 4, "ngIf"], ["class", "account-grid", 4, "ngIf"], [4, "ngIf"], [1, "shop-footer"], [1, "cart-count"], [1, "hero"], [1, "shop-container"], [1, "eyebrow"], [1, "hero-sub"], ["href", "#catalog", 1, "hero-button"], [1, "bi", "bi-arrow-down-circle"], [1, "shop-container", "confirmation"], [1, "confirm-panel"], [1, "success-icon"], [1, "bi", "bi-check2-circle"], [1, "order-table"], [1, "num"], [4, "ngFor", "ngForOf"], [1, "confirm-total"], [1, "confirm-actions"], ["type", "button", 1, "cta-button", 3, "click"], [1, "bi", "bi-cart-plus"], ["href", "#akun", 1, "secondary-link"], [1, "shop-container", "shop-layout"], ["id", "catalog", 1, "catalog"], [1, "catalog-toolbar"], [1, "search"], [1, "bi", "bi-search"], ["type", "search", "placeholder", "Cari produk...", "aria-label", "Cari produk", 3, "ngModelChange", "ngModel"], [1, "chips"], ["type", "button", 3, "click"], ["type", "button", 3, "active", "click", 4, "ngFor", "ngForOf"], ["class", "empty", 4, "ngIf"], [1, "product-grid"], ["class", "product-card", 4, "ngFor", "ngForOf"], ["id", "cart", 1, "cart"], [1, "cart-heading"], ["class", "empty small", 4, "ngIf"], ["class", "cart-lines", 4, "ngIf"], ["class", "totals", 4, "ngIf"], ["class", "checkout", 4, "ngIf"], [1, "alert"], [1, "bi", "bi-exclamation-circle"], [1, "empty"], [1, "bi", "bi-arrow-repeat", "spin"], [1, "bi", "bi-inbox"], [1, "product-card"], [1, "product-visual"], [1, "product-body"], [1, "product-category"], [1, "supplier"], [1, "bi", "bi-shop"], [1, "product-foot"], [1, "price"], [1, "stock"], ["type", "button", 1, "add-button", 3, "click", "disabled"], [1, "empty", "small"], [1, "bi", "bi-cart"], [1, "cart-lines"], [1, "line-info"], [1, "qty"], ["type", "button", "aria-label", "Kurangi", 3, "click", "disabled"], [1, "bi", "bi-dash"], ["type", "button", "aria-label", "Tambah", 3, "click", "disabled"], [1, "bi", "bi-plus"], [1, "line-total"], ["type", "button", "aria-label", "Hapus dari keranjang", 1, "remove", 3, "click"], [1, "bi", "bi-x-lg"], [1, "totals"], [1, "grand"], [1, "checkout"], [4, "ngIf", "ngIfElse"], ["type", "button", 1, "link-button", 3, "click", "disabled"], [1, "ordering-as"], [1, "bi", "bi-person-check"], ["type", "button", 1, "cta-button", 3, "click", "disabled"], [1, "bi"], [1, "login-prompt"], [1, "bi", "bi-lock"], ["href", "#akun", 1, "cta-button", "as-link"], [1, "alert", "success"], [1, "bi", "bi-check-circle"], [1, "account-grid"], [1, "auth-card"], [1, "bi", "bi-person-plus"], [1, "form-stack", 3, "ngSubmit", "formGroup"], ["formControlName", "name", "placeholder", "Nama lengkap"], ["type", "email", "formControlName", "email", "placeholder", "nama@email.com"], ["formControlName", "phone", "placeholder", "08xxxxxxxxxx"], ["type", "submit", 1, "cta-button", 3, "disabled"], [1, "bi", "bi-box-arrow-in-right"], [1, "auth-note"], [1, "auth-card", "profile-card"], [1, "profile-avatar"], [1, "profile-info"], [1, "bi", "bi-envelope"], ["type", "button", 1, "secondary-button", 3, "click"], [1, "bi", "bi-box-arrow-right"], [1, "auth-card", "history"], [1, "history-heading"], [1, "bi", "bi-receipt"], ["class", "table-scroll", 4, "ngIf"], [1, "bi", "bi-telephone"], [1, "table-scroll"]], template: function ShopComponent_Template(rf, ctx) {
       if (rf & 1) {
         \u0275\u0275elementStart(0, "div", 1)(1, "header", 2)(2, "div", 3)(3, "a", 4)(4, "span", 5);
         \u0275\u0275element(5, "i", 6);
@@ -46458,13 +46435,21 @@ var ShopComponent = class _ShopComponent {
         \u0275\u0275element(21, "i", 15);
         \u0275\u0275text(22, " Admin");
         \u0275\u0275elementEnd()()()();
-        \u0275\u0275template(23, ShopComponent_section_23_Template, 11, 0, "section", 16)(24, ShopComponent_section_24_Template, 32, 8, "section", 17)(25, ShopComponent_div_25_Template, 31, 14, "div", 18)(26, ShopComponent_section_26_Template, 10, 4, "section", 19);
-        \u0275\u0275elementStart(27, "footer", 20);
-        \u0275\u0275text(28, "\xA9 LautKita Rental & Shop ");
-        \u0275\u0275elementStart(29, "span");
-        \u0275\u0275text(30, "\u2022");
+        \u0275\u0275template(23, ShopComponent_section_23_Template, 11, 0, "section", 16)(24, ShopComponent_section_24_Template, 32, 8, "section", 17)(25, ShopComponent_div_25_Template, 31, 14, "div", 18);
+        \u0275\u0275elementStart(26, "section", 19)(27, "div", 20)(28, "h2");
+        \u0275\u0275text(29, "Akun Saya");
         \u0275\u0275elementEnd();
-        \u0275\u0275text(31);
+        \u0275\u0275elementStart(30, "p");
+        \u0275\u0275text(31, "Daftar atau masuk untuk memesan dan melihat riwayat pesanan.");
+        \u0275\u0275elementEnd()();
+        \u0275\u0275template(32, ShopComponent_div_32_Template, 3, 1, "div", 21)(33, ShopComponent_div_33_Template, 3, 1, "div", 22)(34, ShopComponent_div_34_Template, 32, 9, "div", 23)(35, ShopComponent_div_35_Template, 23, 8, "div", 24);
+        \u0275\u0275elementEnd();
+        \u0275\u0275elementStart(36, "footer", 25);
+        \u0275\u0275text(37, "\xA9 LautKita Rental & Shop ");
+        \u0275\u0275elementStart(38, "span");
+        \u0275\u0275text(39, "\u2022");
+        \u0275\u0275elementEnd();
+        \u0275\u0275text(40);
         \u0275\u0275elementEnd()();
       }
       if (rf & 2) {
@@ -46478,8 +46463,14 @@ var ShopComponent = class _ShopComponent {
         \u0275\u0275property("ngIf", ctx.placedOrders);
         \u0275\u0275advance();
         \u0275\u0275property("ngIf", !ctx.placedOrders);
+        \u0275\u0275advance(7);
+        \u0275\u0275property("ngIf", ctx.accountMessage);
         \u0275\u0275advance();
-        \u0275\u0275property("ngIf", !ctx.placedOrders);
+        \u0275\u0275property("ngIf", ctx.accountError);
+        \u0275\u0275advance();
+        \u0275\u0275property("ngIf", !ctx.customer);
+        \u0275\u0275advance();
+        \u0275\u0275property("ngIf", ctx.customer);
         \u0275\u0275advance(5);
         \u0275\u0275textInterpolate1(" Harga sudah termasuk PPN ", ctx.ppnPercent, "% pada setiap transaksi.");
       }
@@ -46630,7 +46621,7 @@ var ShopComponent = class _ShopComponent {
   </div>
 
   <!-- Akun Saya -->
-  <section class="account shop-container" id="akun" *ngIf="!placedOrders">
+  <section class="account shop-container" id="akun">
     <div class="section-title">
       <h2>Akun Saya</h2>
       <p>Daftar atau masuk untuk memesan dan melihat riwayat pesanan.</p>

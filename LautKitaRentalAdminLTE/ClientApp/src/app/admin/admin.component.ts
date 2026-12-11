@@ -1,7 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { finalize, map } from 'rxjs';
+import { AuthService } from '../auth.service';
+import { ADMIN_MENU, PageKey } from './admin-menu';
 import { FishingTool, FishingToolPayload, FishingToolService } from '../fishing-tool.service';
 import {
   PPN_RATE,
@@ -10,7 +13,6 @@ import {
   SalesTransactionService
 } from '../sales-transaction.service';
 
-type PageKey = 'dashboard' | 'inventory' | 'orders' | 'customers' | 'reports' | 'settings';
 type SortDirection = 'asc' | 'desc';
 type StatusFilter = 'all' | 'active' | 'inactive';
 type BulkTarget = 'tools' | 'transactions';
@@ -61,7 +63,10 @@ export class AdminComponent implements OnInit {
   private readonly toolService = inject(FishingToolService);
   private readonly transactionService = inject(SalesTransactionService);
   private readonly formBuilder = inject(FormBuilder);
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
+  readonly menuGroups = ADMIN_MENU;
   readonly productCategories = PRODUCT_CATEGORIES;
   readonly ppnPercent = PPN_RATE * 100;
 
@@ -126,6 +131,15 @@ export class AdminComponent implements OnInit {
     this.transactionForm.controls.category.valueChanges.subscribe(() => {
       this.transactionForm.controls.toolId.setValue(0);
     });
+  }
+
+  get currentUser() {
+    return this.auth.currentUser;
+  }
+
+  logout(): void {
+    this.auth.logout();
+    this.router.navigateByUrl('/login');
   }
 
   showPage(page: PageKey): void {

@@ -7,19 +7,15 @@
 
     <div class="user-card">
       <div class="avatar">WK</div>
-      <div><strong>Will Kartika</strong><small>Administrator</small></div>
+      <div><strong>{{ currentUser?.fullName }}</strong><small>{{ currentUser?.role }}</small></div>
       <i class="bi bi-three-dots-vertical"></i>
     </div>
 
     <nav class="navigation">
-      <div class="nav-label">MAIN MENU</div>
-      <a class="nav-item" [class.active]="currentPage === 'dashboard'" href="javascript:void(0)" (click)="showPage('dashboard')"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span></a>
-      <a class="nav-item" [class.active]="currentPage === 'inventory'" href="javascript:void(0)" (click)="showPage('inventory')"><i class="bi bi-box-seam"></i><span>Inventory</span><span class="nav-count">{{ tools.length }}</span></a>
-      <a class="nav-item" [class.active]="currentPage === 'orders'" href="javascript:void(0)" (click)="showPage('orders')"><i class="bi bi-receipt"></i><span>Sales orders</span></a>
-      <a class="nav-item" [class.active]="currentPage === 'customers'" href="javascript:void(0)" (click)="showPage('customers')"><i class="bi bi-people"></i><span>Customers</span></a>
-      <div class="nav-label">MANAGEMENT</div>
-      <a class="nav-item" [class.active]="currentPage === 'reports'" href="javascript:void(0)" (click)="showPage('reports')"><i class="bi bi-bar-chart-line"></i><span>Reports</span></a>
-      <a class="nav-item" [class.active]="currentPage === 'settings'" href="javascript:void(0)" (click)="showPage('settings')"><i class="bi bi-gear"></i><span>Settings</span></a>
+      <ng-container *ngFor="let group of menuGroups">
+        <div class="nav-label">{{ group.label }}</div>
+        <a class="nav-item" *ngFor="let item of group.items" [class.active]="currentPage === item.page" href="javascript:void(0)" (click)="showPage(item.page)"><i class="bi" [ngClass]="item.icon"></i><span>{{ item.label }}</span><span class="nav-count" *ngIf="item.badge === 'inventory'">{{ tools.length }}</span></a>
+      </ng-container>
     </nav>
 
     <div class="sidebar-help">
@@ -38,8 +34,9 @@
         <button class="icon-button" type="button" aria-label="Notifications"><i class="bi bi-bell"></i><span class="notification-dot"></span></button>
         <div class="topbar-divider"></div>
         <div class="mini-avatar">WK</div>
-        <span class="topbar-name">Will Kartika</span>
+        <span class="topbar-name">{{ currentUser?.fullName }}</span>
         <i class="bi bi-chevron-down chevron"></i>
+        <button class="logout-button" type="button" (click)="logout()"><i class="bi bi-box-arrow-right"></i> Logout</button>
       </div>
     </header>
 

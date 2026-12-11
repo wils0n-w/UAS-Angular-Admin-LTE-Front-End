@@ -35,3 +35,7 @@
 .preview-box span { display: block; color: #8c97a8; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
 .preview-box strong { display: block; color: #25334b; font-family: 'Space Grotesk'; font-size: 15px; margin-top: 5px; }
 .form-grid input[readonly] { background: #f7f9fc; color: #5d6a80; }
+
+.logout-button { margin-left: 8px; border: 1px solid #dfe4ec; background: #fff; color: #526078; border-radius: 6px; padding: 7px 11px; font-size: 11px; font-weight: 600; }
+.logout-button:hover { color: #c74a56; border-color: #efb8bd; }
+.logout-button i { margin-right: 5px; }

@@ -1,0 +1,33 @@
+<div class="login-page">
+  <section class="login-card">
+    <div class="login-brand">
+      <div class="brand-mark"><i class="bi bi-water"></i></div>
+      <div><strong>LautKita</strong><span>RENTAL ADMIN</span></div>
+    </div>
+
+    <h1>Sign in</h1>
+    <p class="login-sub">Masuk untuk mengelola inventaris dan transaksi.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>Username
+        <input formControlName="username" autocomplete="username" placeholder="Masukkan username">
+        <small *ngIf="form.controls.username.invalid && form.controls.username.touched">Username wajib diisi.</small>
+      </label>
+
+      <label>Password
+        <input type="password" formControlName="password" autocomplete="current-password" placeholder="Masukkan password">
+        <small *ngIf="form.controls.password.invalid && form.controls.password.touched">Password wajib diisi.</small>
+      </label>
+
+      <div class="login-error" *ngIf="errorMessage"><i class="bi bi-exclamation-circle"></i> {{ errorMessage }}</div>
+
+      <button type="submit" class="login-button" [disabled]="isSubmitting">
+        <i class="bi" [class.bi-box-arrow-in-right]="!isSubmitting" [class.bi-arrow-repeat]="isSubmitting" [class.spin]="isSubmitting"></i>
+        {{ isSubmitting ? 'Signing in...' : 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="login-hint">Akun demo: <strong>admin</strong> / <strong>admin123</strong></p>
+    <a class="back-link" routerLink="/"><i class="bi bi-arrow-left"></i> Kembali ke halaman customer</a>
+  </section>
+</div>

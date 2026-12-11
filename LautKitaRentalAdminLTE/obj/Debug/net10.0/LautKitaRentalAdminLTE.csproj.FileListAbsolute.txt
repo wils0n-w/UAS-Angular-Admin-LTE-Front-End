@@ -41,11 +41,13 @@ C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Deb
 C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Debug\net10.0\compressed\rsvs3x1692-{0}-mw72xgynz1-mw72xgynz1.gz
 C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Debug\net10.0\compressed\7izjvgbepy-{0}-xycme4x614-xycme4x614.gz
 C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Debug\net10.0\compressed\bq514r395w-{0}-r1idacs9gm-r1idacs9gm.gz
-C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Debug\net10.0\compressed\11ktv6n6zs-{0}-pwe9srghjw-pwe9srghjw.gz
 C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Debug\net10.0\compressed\q28xskhqki-{0}-5ipweew5fc-5ipweew5fc.gz
 C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Debug\net10.0\compressed\cph66jqifr-{0}-6b338awcsd-6b338awcsd.gz
-C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Debug\net10.0\compressed\ym6y2yn7kf-{0}-6bp9ka4xzx-6bp9ka4xzx.gz
-C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Debug\net10.0\compressed\95pkw45oq0-{0}-opgj35y1k7-opgj35y1k7.gz
 C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Debug\net10.0\compressed\ock1tfd5v8-{0}-thtbbb0vbm-thtbbb0vbm.gz
 C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Debug\net10.0\compressed\aodnp8jqef-{0}-0exzyzch0h-0exzyzch0h.gz
 C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Debug\net10.0\compressed\utjrvhulo2-{0}-4hkn076bdf-4hkn076bdf.gz
+C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Debug\net10.0\LautKitaRentalAdminLTE.sourcelink.json
+C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Debug\net10.0\compressed\11ktv6n6zs-{0}-fo2nm388j7-fo2nm388j7.gz
+C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Debug\net10.0\compressed\45at964olg-{0}-vz09rynl5x-vz09rynl5x.gz
+C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Debug\net10.0\compressed\ym6y2yn7kf-{0}-dobpc85fjw-dobpc85fjw.gz
+C:\Users\Will\source\repos\LautKitaRentalAdminLTE\LautKitaRentalAdminLTE\obj\Debug\net10.0\compressed\95pkw45oq0-{0}-za3g35f4dd-za3g35f4dd.gz

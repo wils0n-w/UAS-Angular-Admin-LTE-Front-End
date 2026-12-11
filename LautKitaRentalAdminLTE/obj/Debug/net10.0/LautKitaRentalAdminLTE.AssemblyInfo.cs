@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LautKitaRentalAdminLTE")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e4e594acf307b10c8782383f7945a804412ca8c8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3b4cdb35d5030f8aa1d7b012b1be1b0e8f48935a")]
 [assembly: System.Reflection.AssemblyProductAttribute("LautKitaRentalAdminLTE")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LautKitaRentalAdminLTE")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -42552,6 +42552,65 @@ var AuthService = class _AuthService {
   }], null, null);
 })();
 
+// src/app/customer.service.ts
+var STORAGE_KEY2 = "lautkita-customer";
+var CustomerService = class _CustomerService {
+  constructor() {
+    this.http = inject2(HttpClient);
+    this.endpoint = "/api/customers";
+    this.session = this.readSession();
+  }
+  /** Pelanggan yang sedang masuk di storefront (null jika belum masuk). */
+  get currentCustomer() {
+    return this.session;
+  }
+  getAll() {
+    return this.http.get(this.endpoint);
+  }
+  register(payload) {
+    return this.http.post(this.endpoint, payload).pipe(tap((customer) => this.saveSession(customer)));
+  }
+  login(email) {
+    return this.http.post(`${this.endpoint}/login`, { email }).pipe(tap((customer) => this.saveSession(customer)));
+  }
+  update(id, payload) {
+    return this.http.put(`${this.endpoint}/${id}`, payload);
+  }
+  delete(id) {
+    return this.http.delete(`${this.endpoint}/${id}`);
+  }
+  logout() {
+    this.session = null;
+    localStorage.removeItem(STORAGE_KEY2);
+  }
+  saveSession(customer) {
+    this.session = customer;
+    localStorage.setItem(STORAGE_KEY2, JSON.stringify(customer));
+  }
+  readSession() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY2);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  static {
+    this.\u0275fac = function CustomerService_Factory(__ngFactoryType__) {
+      return new (__ngFactoryType__ || _CustomerService)();
+    };
+  }
+  static {
+    this.\u0275prov = /* @__PURE__ */ \u0275\u0275defineInjectable({ token: _CustomerService, factory: _CustomerService.\u0275fac, providedIn: "root" });
+  }
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(CustomerService, [{
+    type: Injectable,
+    args: [{ providedIn: "root" }]
+  }], null, null);
+})();
+
 // src/app/admin/admin-menu.ts
 var ADMIN_MENU = [
   {
@@ -43108,63 +43167,114 @@ function AdminComponent_section_55_div_10_Template(rf, ctx) {
     \u0275\u0275textInterpolate(ctx_r2.transactions.length);
   }
 }
+function AdminComponent_section_55_div_11_div_9_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 84);
+    \u0275\u0275element(1, "i", 85);
+    \u0275\u0275text(2);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r2 = \u0275\u0275nextContext(3);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate(ctx_r2.customersError);
+  }
+}
+function AdminComponent_section_55_div_11_div_10_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 111);
+    \u0275\u0275element(1, "i", 93);
+    \u0275\u0275text(2, " Loading customers...");
+    \u0275\u0275elementEnd();
+  }
+}
+function AdminComponent_section_55_div_11_div_12_ng_container_8_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementContainerStart(0);
+    \u0275\u0275text(1);
+    \u0275\u0275elementContainerEnd();
+  }
+  if (rf & 2) {
+    const customer_r10 = \u0275\u0275nextContext().$implicit;
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate1(" \xB7 ", customer_r10.phone);
+  }
+}
+function AdminComponent_section_55_div_11_div_12_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div")(1, "div", 112);
+    \u0275\u0275text(2);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(3, "span")(4, "strong");
+    \u0275\u0275text(5);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(6, "small");
+    \u0275\u0275text(7);
+    \u0275\u0275template(8, AdminComponent_section_55_div_11_div_12_ng_container_8_Template, 2, 1, "ng-container", 37);
+    \u0275\u0275elementEnd()();
+    \u0275\u0275elementStart(9, "b");
+    \u0275\u0275text(10);
+    \u0275\u0275elementEnd()();
+  }
+  if (rf & 2) {
+    const customer_r10 = ctx.$implicit;
+    const ctx_r2 = \u0275\u0275nextContext(3);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate(customer_r10.name.charAt(0));
+    \u0275\u0275advance(3);
+    \u0275\u0275textInterpolate(customer_r10.name);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate(customer_r10.email);
+    \u0275\u0275advance();
+    \u0275\u0275property("ngIf", customer_r10.phone);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate1("", ctx_r2.orderCountFor(customer_r10.id), " orders");
+  }
+}
+function AdminComponent_section_55_div_11_div_13_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 111);
+    \u0275\u0275element(1, "i", 94);
+    \u0275\u0275text(2, " Belum ada pelanggan.");
+    \u0275\u0275elementEnd();
+  }
+}
 function AdminComponent_section_55_div_11_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "div", 103)(1, "article", 104)(2, "div", 66)(3, "div")(4, "h2");
     \u0275\u0275text(5, "Customer directory");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(6, "p");
-    \u0275\u0275text(7, "Your most recent customers and renters.");
+    \u0275\u0275text(7, "Pelanggan yang terdaftar lewat halaman toko.");
     \u0275\u0275elementEnd()();
     \u0275\u0275element(8, "i", 105);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(9, "div", 106)(10, "div")(11, "div", 107);
-    \u0275\u0275text(12, "AR");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(13, "span")(14, "strong");
-    \u0275\u0275text(15, "Andi Rahman");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(16, "small");
-    \u0275\u0275text(17, "5 orders \xB7 Last active today");
+    \u0275\u0275template(9, AdminComponent_section_55_div_11_div_9_Template, 3, 1, "div", 34)(10, AdminComponent_section_55_div_11_div_10_Template, 3, 0, "div", 106);
+    \u0275\u0275elementStart(11, "div", 107);
+    \u0275\u0275template(12, AdminComponent_section_55_div_11_div_12_Template, 11, 5, "div", 9)(13, AdminComponent_section_55_div_11_div_13_Template, 3, 0, "div", 106);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(18, "b");
-    \u0275\u0275text(19, "12 orders");
-    \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(20, "div")(21, "div", 108);
-    \u0275\u0275text(22, "SP");
+    \u0275\u0275elementStart(14, "article", 108);
+    \u0275\u0275element(15, "i", 109);
+    \u0275\u0275elementStart(16, "h2");
+    \u0275\u0275text(17, "Grow your customer base");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(23, "span")(24, "strong");
-    \u0275\u0275text(25, "Sari Putri");
+    \u0275\u0275elementStart(18, "p");
+    \u0275\u0275text(19, "Keep customer information organized for better service and repeat sales.");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(26, "small");
-    \u0275\u0275text(27, "3 orders \xB7 Last active yesterday");
-    \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(28, "b");
-    \u0275\u0275text(29, "8 orders");
-    \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(30, "div")(31, "div", 109);
-    \u0275\u0275text(32, "BW");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(33, "span")(34, "strong");
-    \u0275\u0275text(35, "Budi Wijaya");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(36, "small");
-    \u0275\u0275text(37, "2 orders \xB7 Last active 3 days ago");
-    \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(38, "b");
-    \u0275\u0275text(39, "5 orders");
-    \u0275\u0275elementEnd()()()();
-    \u0275\u0275elementStart(40, "article", 110);
-    \u0275\u0275element(41, "i", 111);
-    \u0275\u0275elementStart(42, "h2");
-    \u0275\u0275text(43, "Grow your customer base");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(44, "p");
-    \u0275\u0275text(45, "Keep customer information organized for better service and repeat sales.");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(46, "button", 112);
-    \u0275\u0275text(47, "View customer report");
+    \u0275\u0275elementStart(20, "button", 110);
+    \u0275\u0275text(21, "View customer report");
     \u0275\u0275elementEnd()()();
+  }
+  if (rf & 2) {
+    const ctx_r2 = \u0275\u0275nextContext(2);
+    \u0275\u0275advance(9);
+    \u0275\u0275property("ngIf", ctx_r2.customersError);
+    \u0275\u0275advance();
+    \u0275\u0275property("ngIf", ctx_r2.isCustomersLoading);
+    \u0275\u0275advance(2);
+    \u0275\u0275property("ngForOf", ctx_r2.customers);
+    \u0275\u0275advance();
+    \u0275\u0275property("ngIf", !ctx_r2.isCustomersLoading && ctx_r2.customers.length === 0);
   }
 }
 function AdminComponent_section_55_div_12_Template(rf, ctx) {
@@ -43249,7 +43359,7 @@ function AdminComponent_section_55_div_13_span_28_Template(rf, ctx) {
 }
 function AdminComponent_section_55_div_13_Template(rf, ctx) {
   if (rf & 1) {
-    const _r10 = \u0275\u0275getCurrentView();
+    const _r11 = \u0275\u0275getCurrentView();
     \u0275\u0275elementStart(0, "div", 133)(1, "article", 134)(2, "div", 66)(3, "div")(4, "h2");
     \u0275\u0275text(5, "Workspace settings");
     \u0275\u0275elementEnd();
@@ -43283,7 +43393,7 @@ function AdminComponent_section_55_div_13_Template(rf, ctx) {
     \u0275\u0275template(28, AdminComponent_section_55_div_13_span_28_Template, 3, 0, "span", 143);
     \u0275\u0275elementStart(29, "button", 67);
     \u0275\u0275listener("click", function AdminComponent_section_55_div_13_Template_button_click_29_listener() {
-      \u0275\u0275restoreView(_r10);
+      \u0275\u0275restoreView(_r11);
       const ctx_r2 = \u0275\u0275nextContext(2);
       return \u0275\u0275resetView(ctx_r2.saveSettings());
     });
@@ -43309,7 +43419,7 @@ function AdminComponent_section_55_Template(rf, ctx) {
     \u0275\u0275text(8, "Keep your fishing business organized and moving forward.");
     \u0275\u0275elementEnd()()();
     \u0275\u0275elementContainerStart(9, 49);
-    \u0275\u0275template(10, AdminComponent_section_55_div_10_Template, 114, 42, "div", 50)(11, AdminComponent_section_55_div_11_Template, 48, 0, "div", 51)(12, AdminComponent_section_55_div_12_Template, 70, 0, "div", 51)(13, AdminComponent_section_55_div_13_Template, 32, 1, "div", 52);
+    \u0275\u0275template(10, AdminComponent_section_55_div_10_Template, 114, 42, "div", 50)(11, AdminComponent_section_55_div_11_Template, 22, 4, "div", 51)(12, AdminComponent_section_55_div_12_Template, 70, 0, "div", 51)(13, AdminComponent_section_55_div_13_Template, 32, 1, "div", 52);
     \u0275\u0275elementContainerEnd();
     \u0275\u0275elementEnd();
   }
@@ -43331,7 +43441,7 @@ function AdminComponent_section_55_Template(rf, ctx) {
 }
 function AdminComponent_section_56_Template(rf, ctx) {
   if (rf & 1) {
-    const _r11 = \u0275\u0275getCurrentView();
+    const _r12 = \u0275\u0275getCurrentView();
     \u0275\u0275elementStart(0, "section", 147)(1, "div")(2, "p", 47);
     \u0275\u0275text(3, "MONDAY, 12 AUGUST 2024");
     \u0275\u0275elementEnd();
@@ -43345,7 +43455,7 @@ function AdminComponent_section_56_Template(rf, ctx) {
     \u0275\u0275elementEnd()();
     \u0275\u0275elementStart(10, "button", 67);
     \u0275\u0275listener("click", function AdminComponent_section_56_Template_button_click_10_listener() {
-      \u0275\u0275restoreView(_r11);
+      \u0275\u0275restoreView(_r12);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.openCreateModal());
     });
@@ -43451,15 +43561,15 @@ function AdminComponent_section_59_option_17_Template(rf, ctx) {
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const category_r13 = ctx.$implicit;
-    \u0275\u0275property("ngValue", category_r13);
+    const category_r14 = ctx.$implicit;
+    \u0275\u0275property("ngValue", category_r14);
     \u0275\u0275advance();
-    \u0275\u0275textInterpolate(category_r13);
+    \u0275\u0275textInterpolate(category_r14);
   }
 }
 function AdminComponent_section_59_div_28_Template(rf, ctx) {
   if (rf & 1) {
-    const _r14 = \u0275\u0275getCurrentView();
+    const _r15 = \u0275\u0275getCurrentView();
     \u0275\u0275elementStart(0, "div", 87)(1, "span")(2, "strong");
     \u0275\u0275text(3);
     \u0275\u0275elementEnd();
@@ -43467,7 +43577,7 @@ function AdminComponent_section_59_div_28_Template(rf, ctx) {
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(5, "div", 88)(6, "button", 89);
     \u0275\u0275listener("click", function AdminComponent_section_59_div_28_Template_button_click_6_listener() {
-      \u0275\u0275restoreView(_r14);
+      \u0275\u0275restoreView(_r15);
       const ctx_r2 = \u0275\u0275nextContext(2);
       return \u0275\u0275resetView(ctx_r2.selectedToolIds.clear());
     });
@@ -43475,7 +43585,7 @@ function AdminComponent_section_59_div_28_Template(rf, ctx) {
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(8, "button", 90);
     \u0275\u0275listener("click", function AdminComponent_section_59_div_28_Template_button_click_8_listener() {
-      \u0275\u0275restoreView(_r14);
+      \u0275\u0275restoreView(_r15);
       const ctx_r2 = \u0275\u0275nextContext(2);
       return \u0275\u0275resetView(ctx_r2.askBulkDelete("tools"));
     });
@@ -43507,12 +43617,12 @@ function AdminComponent_section_59_tr_62_Template(rf, ctx) {
 }
 function AdminComponent_section_59_tr_63_Template(rf, ctx) {
   if (rf & 1) {
-    const _r15 = \u0275\u0275getCurrentView();
+    const _r16 = \u0275\u0275getCurrentView();
     \u0275\u0275elementStart(0, "tr")(1, "td", 79)(2, "input", 95);
     \u0275\u0275listener("change", function AdminComponent_section_59_tr_63_Template_input_change_2_listener() {
-      const tool_r16 = \u0275\u0275restoreView(_r15).$implicit;
+      const tool_r17 = \u0275\u0275restoreView(_r16).$implicit;
       const ctx_r2 = \u0275\u0275nextContext(2);
-      return \u0275\u0275resetView(ctx_r2.toggleTool(tool_r16.id));
+      return \u0275\u0275resetView(ctx_r2.toggleTool(tool_r17.id));
     });
     \u0275\u0275elementEnd()();
     \u0275\u0275elementStart(3, "td")(4, "div", 173)(5, "div", 174);
@@ -43546,54 +43656,54 @@ function AdminComponent_section_59_tr_63_Template(rf, ctx) {
     \u0275\u0275elementEnd()();
     \u0275\u0275elementStart(32, "td")(33, "div", 99)(34, "button", 179);
     \u0275\u0275listener("click", function AdminComponent_section_59_tr_63_Template_button_click_34_listener() {
-      const tool_r16 = \u0275\u0275restoreView(_r15).$implicit;
+      const tool_r17 = \u0275\u0275restoreView(_r16).$implicit;
       const ctx_r2 = \u0275\u0275nextContext(2);
-      return \u0275\u0275resetView(ctx_r2.openEditModal(tool_r16));
+      return \u0275\u0275resetView(ctx_r2.openEditModal(tool_r17));
     });
     \u0275\u0275element(35, "i", 101);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(36, "button", 180);
     \u0275\u0275listener("click", function AdminComponent_section_59_tr_63_Template_button_click_36_listener() {
-      const tool_r16 = \u0275\u0275restoreView(_r15).$implicit;
+      const tool_r17 = \u0275\u0275restoreView(_r16).$implicit;
       const ctx_r2 = \u0275\u0275nextContext(2);
-      return \u0275\u0275resetView(ctx_r2.askToDelete(tool_r16));
+      return \u0275\u0275resetView(ctx_r2.askToDelete(tool_r17));
     });
     \u0275\u0275element(37, "i", 91);
     \u0275\u0275elementEnd()()()();
   }
   if (rf & 2) {
-    const tool_r16 = ctx.$implicit;
+    const tool_r17 = ctx.$implicit;
     const ctx_r2 = \u0275\u0275nextContext(2);
-    \u0275\u0275classProp("selected-row", ctx_r2.selectedToolIds.has(tool_r16.id));
+    \u0275\u0275classProp("selected-row", ctx_r2.selectedToolIds.has(tool_r17.id));
     \u0275\u0275advance(2);
-    \u0275\u0275property("checked", ctx_r2.selectedToolIds.has(tool_r16.id));
-    \u0275\u0275attribute("aria-label", "Select " + tool_r16.name);
+    \u0275\u0275property("checked", ctx_r2.selectedToolIds.has(tool_r17.id));
+    \u0275\u0275attribute("aria-label", "Select " + tool_r17.name);
     \u0275\u0275advance(7);
-    \u0275\u0275textInterpolate(tool_r16.name);
+    \u0275\u0275textInterpolate(tool_r17.name);
     \u0275\u0275advance(2);
-    \u0275\u0275textInterpolate1("SKU-", tool_r16.id.toString().padStart(4, "0"));
+    \u0275\u0275textInterpolate1("SKU-", tool_r17.id.toString().padStart(4, "0"));
     \u0275\u0275advance(3);
-    \u0275\u0275textInterpolate(tool_r16.category);
+    \u0275\u0275textInterpolate(tool_r17.category);
     \u0275\u0275advance(3);
-    \u0275\u0275textInterpolate(\u0275\u0275pipeBind4(18, 19, tool_r16.price, "USD", "symbol", "1.2-2"));
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind4(18, 19, tool_r17.price, "USD", "symbol", "1.2-2"));
     \u0275\u0275advance(4);
-    \u0275\u0275classProp("stock-low", tool_r16.stock < 10);
+    \u0275\u0275classProp("stock-low", tool_r17.stock < 10);
     \u0275\u0275advance();
-    \u0275\u0275textInterpolate(tool_r16.stock);
+    \u0275\u0275textInterpolate(tool_r17.stock);
     \u0275\u0275advance(2);
-    \u0275\u0275styleProp("width", ctx_r2.Math.min(tool_r16.stock * 4, 100), "%");
-    \u0275\u0275classProp("low", tool_r16.stock < 10);
+    \u0275\u0275styleProp("width", ctx_r2.Math.min(tool_r17.stock * 4, 100), "%");
+    \u0275\u0275classProp("low", tool_r17.stock < 10);
     \u0275\u0275advance(3);
-    \u0275\u0275textInterpolate(tool_r16.supplier);
+    \u0275\u0275textInterpolate(tool_r17.supplier);
     \u0275\u0275advance(2);
-    \u0275\u0275classProp("inactive", !tool_r16.isActive);
+    \u0275\u0275classProp("inactive", !tool_r17.isActive);
     \u0275\u0275advance(2);
-    \u0275\u0275textInterpolate(tool_r16.isActive ? "Active" : "Inactive");
+    \u0275\u0275textInterpolate(tool_r17.isActive ? "Active" : "Inactive");
   }
 }
 function AdminComponent_section_59_Template(rf, ctx) {
   if (rf & 1) {
-    const _r12 = \u0275\u0275getCurrentView();
+    const _r13 = \u0275\u0275getCurrentView();
     \u0275\u0275elementStart(0, "section", 156)(1, "div", 66)(2, "div")(3, "h2");
     \u0275\u0275text(4, "Fishing tools inventory");
     \u0275\u0275elementEnd();
@@ -43607,7 +43717,7 @@ function AdminComponent_section_59_Template(rf, ctx) {
     \u0275\u0275element(11, "i", 71);
     \u0275\u0275elementStart(12, "input", 159);
     \u0275\u0275twoWayListener("ngModelChange", function AdminComponent_section_59_Template_input_ngModelChange_12_listener($event) {
-      \u0275\u0275restoreView(_r12);
+      \u0275\u0275restoreView(_r13);
       const ctx_r2 = \u0275\u0275nextContext();
       \u0275\u0275twoWayBindingSet(ctx_r2.searchTerm, $event) || (ctx_r2.searchTerm = $event);
       return \u0275\u0275resetView($event);
@@ -43615,7 +43725,7 @@ function AdminComponent_section_59_Template(rf, ctx) {
     \u0275\u0275elementEnd()();
     \u0275\u0275elementStart(13, "div", 73)(14, "select", 160);
     \u0275\u0275twoWayListener("ngModelChange", function AdminComponent_section_59_Template_select_ngModelChange_14_listener($event) {
-      \u0275\u0275restoreView(_r12);
+      \u0275\u0275restoreView(_r13);
       const ctx_r2 = \u0275\u0275nextContext();
       \u0275\u0275twoWayBindingSet(ctx_r2.toolCategoryFilter, $event) || (ctx_r2.toolCategoryFilter = $event);
       return \u0275\u0275resetView($event);
@@ -43627,7 +43737,7 @@ function AdminComponent_section_59_Template(rf, ctx) {
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(18, "select", 161);
     \u0275\u0275twoWayListener("ngModelChange", function AdminComponent_section_59_Template_select_ngModelChange_18_listener($event) {
-      \u0275\u0275restoreView(_r12);
+      \u0275\u0275restoreView(_r13);
       const ctx_r2 = \u0275\u0275nextContext();
       \u0275\u0275twoWayBindingSet(ctx_r2.toolStatusFilter, $event) || (ctx_r2.toolStatusFilter = $event);
       return \u0275\u0275resetView($event);
@@ -43648,14 +43758,14 @@ function AdminComponent_section_59_Template(rf, ctx) {
     \u0275\u0275template(28, AdminComponent_section_59_div_28_Template, 11, 1, "div", 77);
     \u0275\u0275elementStart(29, "div", 78)(30, "table")(31, "thead")(32, "tr")(33, "th", 79)(34, "input", 167);
     \u0275\u0275listener("change", function AdminComponent_section_59_Template_input_change_34_listener() {
-      \u0275\u0275restoreView(_r12);
+      \u0275\u0275restoreView(_r13);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.toggleAllTools());
     });
     \u0275\u0275elementEnd()();
     \u0275\u0275elementStart(35, "th")(36, "button", 81);
     \u0275\u0275listener("click", function AdminComponent_section_59_Template_button_click_36_listener() {
-      \u0275\u0275restoreView(_r12);
+      \u0275\u0275restoreView(_r13);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.sortTools("name"));
     });
@@ -43664,7 +43774,7 @@ function AdminComponent_section_59_Template(rf, ctx) {
     \u0275\u0275elementEnd()();
     \u0275\u0275elementStart(39, "th")(40, "button", 81);
     \u0275\u0275listener("click", function AdminComponent_section_59_Template_button_click_40_listener() {
-      \u0275\u0275restoreView(_r12);
+      \u0275\u0275restoreView(_r13);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.sortTools("category"));
     });
@@ -43673,7 +43783,7 @@ function AdminComponent_section_59_Template(rf, ctx) {
     \u0275\u0275elementEnd()();
     \u0275\u0275elementStart(43, "th")(44, "button", 81);
     \u0275\u0275listener("click", function AdminComponent_section_59_Template_button_click_44_listener() {
-      \u0275\u0275restoreView(_r12);
+      \u0275\u0275restoreView(_r13);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.sortTools("price"));
     });
@@ -43682,7 +43792,7 @@ function AdminComponent_section_59_Template(rf, ctx) {
     \u0275\u0275elementEnd()();
     \u0275\u0275elementStart(47, "th")(48, "button", 81);
     \u0275\u0275listener("click", function AdminComponent_section_59_Template_button_click_48_listener() {
-      \u0275\u0275restoreView(_r12);
+      \u0275\u0275restoreView(_r13);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.sortTools("stock"));
     });
@@ -43691,7 +43801,7 @@ function AdminComponent_section_59_Template(rf, ctx) {
     \u0275\u0275elementEnd()();
     \u0275\u0275elementStart(51, "th")(52, "button", 81);
     \u0275\u0275listener("click", function AdminComponent_section_59_Template_button_click_52_listener() {
-      \u0275\u0275restoreView(_r12);
+      \u0275\u0275restoreView(_r13);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.sortTools("supplier"));
     });
@@ -43700,7 +43810,7 @@ function AdminComponent_section_59_Template(rf, ctx) {
     \u0275\u0275elementEnd()();
     \u0275\u0275elementStart(55, "th")(56, "button", 81);
     \u0275\u0275listener("click", function AdminComponent_section_59_Template_button_click_56_listener() {
-      \u0275\u0275restoreView(_r12);
+      \u0275\u0275restoreView(_r13);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.sortTools("isActive"));
     });
@@ -43798,10 +43908,10 @@ function AdminComponent_div_61_small_31_Template(rf, ctx) {
 }
 function AdminComponent_div_61_Template(rf, ctx) {
   if (rf & 1) {
-    const _r17 = \u0275\u0275getCurrentView();
+    const _r18 = \u0275\u0275getCurrentView();
     \u0275\u0275elementStart(0, "div", 181);
     \u0275\u0275listener("click", function AdminComponent_div_61_Template_div_click_0_listener() {
-      \u0275\u0275restoreView(_r17);
+      \u0275\u0275restoreView(_r18);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.closeModal());
     });
@@ -43817,7 +43927,7 @@ function AdminComponent_div_61_Template(rf, ctx) {
     \u0275\u0275elementEnd()();
     \u0275\u0275elementStart(8, "button", 185);
     \u0275\u0275listener("click", function AdminComponent_div_61_Template_button_click_8_listener() {
-      \u0275\u0275restoreView(_r17);
+      \u0275\u0275restoreView(_r18);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.closeModal());
     });
@@ -43825,7 +43935,7 @@ function AdminComponent_div_61_Template(rf, ctx) {
     \u0275\u0275elementEnd()();
     \u0275\u0275elementStart(10, "form", 187);
     \u0275\u0275listener("ngSubmit", function AdminComponent_div_61_Template_form_ngSubmit_10_listener() {
-      \u0275\u0275restoreView(_r17);
+      \u0275\u0275restoreView(_r18);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.saveTool());
     });
@@ -43875,7 +43985,7 @@ function AdminComponent_div_61_Template(rf, ctx) {
     \u0275\u0275elementEnd()()();
     \u0275\u0275elementStart(45, "div", 142)(46, "button", 89);
     \u0275\u0275listener("click", function AdminComponent_div_61_Template_button_click_46_listener() {
-      \u0275\u0275restoreView(_r17);
+      \u0275\u0275restoreView(_r18);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.closeModal());
     });
@@ -43906,10 +44016,10 @@ function AdminComponent_div_61_Template(rf, ctx) {
 }
 function AdminComponent_div_62_Template(rf, ctx) {
   if (rf & 1) {
-    const _r18 = \u0275\u0275getCurrentView();
+    const _r19 = \u0275\u0275getCurrentView();
     \u0275\u0275elementStart(0, "div", 181);
     \u0275\u0275listener("click", function AdminComponent_div_62_Template_div_click_0_listener() {
-      \u0275\u0275restoreView(_r18);
+      \u0275\u0275restoreView(_r19);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.cancelDelete());
     });
@@ -43932,7 +44042,7 @@ function AdminComponent_div_62_Template(rf, ctx) {
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(11, "div", 142)(12, "button", 89);
     \u0275\u0275listener("click", function AdminComponent_div_62_Template_button_click_12_listener() {
-      \u0275\u0275restoreView(_r18);
+      \u0275\u0275restoreView(_r19);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.cancelDelete());
     });
@@ -43940,7 +44050,7 @@ function AdminComponent_div_62_Template(rf, ctx) {
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(14, "button", 90);
     \u0275\u0275listener("click", function AdminComponent_div_62_Template_button_click_14_listener() {
-      \u0275\u0275restoreView(_r18);
+      \u0275\u0275restoreView(_r19);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.confirmDelete());
     });
@@ -43967,10 +44077,10 @@ function AdminComponent_div_63_option_21_Template(rf, ctx) {
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const category_r20 = ctx.$implicit;
-    \u0275\u0275property("ngValue", category_r20);
+    const category_r21 = ctx.$implicit;
+    \u0275\u0275property("ngValue", category_r21);
     \u0275\u0275advance();
-    \u0275\u0275textInterpolate(category_r20);
+    \u0275\u0275textInterpolate(category_r21);
   }
 }
 function AdminComponent_div_63_small_22_Template(rf, ctx) {
@@ -43988,10 +44098,10 @@ function AdminComponent_div_63_option_28_Template(rf, ctx) {
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const product_r21 = ctx.$implicit;
-    \u0275\u0275property("ngValue", product_r21.id);
+    const product_r22 = ctx.$implicit;
+    \u0275\u0275property("ngValue", product_r22.id);
     \u0275\u0275advance();
-    \u0275\u0275textInterpolate2("", product_r21.name, " (", \u0275\u0275pipeBind4(2, 3, product_r21.price, "USD", "symbol", "1.2-2"), ")");
+    \u0275\u0275textInterpolate2("", product_r22.name, " (", \u0275\u0275pipeBind4(2, 3, product_r22.price, "USD", "symbol", "1.2-2"), ")");
   }
 }
 function AdminComponent_div_63_small_29_Template(rf, ctx) {
@@ -44010,10 +44120,10 @@ function AdminComponent_div_63_small_37_Template(rf, ctx) {
 }
 function AdminComponent_div_63_Template(rf, ctx) {
   if (rf & 1) {
-    const _r19 = \u0275\u0275getCurrentView();
+    const _r20 = \u0275\u0275getCurrentView();
     \u0275\u0275elementStart(0, "div", 181);
     \u0275\u0275listener("click", function AdminComponent_div_63_Template_div_click_0_listener() {
-      \u0275\u0275restoreView(_r19);
+      \u0275\u0275restoreView(_r20);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.closeTransactionModal());
     });
@@ -44029,7 +44139,7 @@ function AdminComponent_div_63_Template(rf, ctx) {
     \u0275\u0275elementEnd()();
     \u0275\u0275elementStart(8, "button", 185);
     \u0275\u0275listener("click", function AdminComponent_div_63_Template_button_click_8_listener() {
-      \u0275\u0275restoreView(_r19);
+      \u0275\u0275restoreView(_r20);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.closeTransactionModal());
     });
@@ -44037,7 +44147,7 @@ function AdminComponent_div_63_Template(rf, ctx) {
     \u0275\u0275elementEnd()();
     \u0275\u0275elementStart(10, "form", 187);
     \u0275\u0275listener("ngSubmit", function AdminComponent_div_63_Template_form_ngSubmit_10_listener() {
-      \u0275\u0275restoreView(_r19);
+      \u0275\u0275restoreView(_r20);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.saveTransaction());
     });
@@ -44097,7 +44207,7 @@ function AdminComponent_div_63_Template(rf, ctx) {
     \u0275\u0275elementEnd()()()();
     \u0275\u0275elementStart(57, "div", 142)(58, "button", 89);
     \u0275\u0275listener("click", function AdminComponent_div_63_Template_button_click_58_listener() {
-      \u0275\u0275restoreView(_r19);
+      \u0275\u0275restoreView(_r20);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.closeTransactionModal());
     });
@@ -44152,10 +44262,10 @@ function AdminComponent_div_63_Template(rf, ctx) {
 }
 function AdminComponent_div_64_Template(rf, ctx) {
   if (rf & 1) {
-    const _r22 = \u0275\u0275getCurrentView();
+    const _r23 = \u0275\u0275getCurrentView();
     \u0275\u0275elementStart(0, "div", 181);
     \u0275\u0275listener("click", function AdminComponent_div_64_Template_div_click_0_listener() {
-      \u0275\u0275restoreView(_r22);
+      \u0275\u0275restoreView(_r23);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.cancelDeleteTransaction());
     });
@@ -44178,7 +44288,7 @@ function AdminComponent_div_64_Template(rf, ctx) {
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(11, "div", 142)(12, "button", 89);
     \u0275\u0275listener("click", function AdminComponent_div_64_Template_button_click_12_listener() {
-      \u0275\u0275restoreView(_r22);
+      \u0275\u0275restoreView(_r23);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.cancelDeleteTransaction());
     });
@@ -44186,7 +44296,7 @@ function AdminComponent_div_64_Template(rf, ctx) {
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(14, "button", 90);
     \u0275\u0275listener("click", function AdminComponent_div_64_Template_button_click_14_listener() {
-      \u0275\u0275restoreView(_r22);
+      \u0275\u0275restoreView(_r23);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.confirmDeleteTransaction());
     });
@@ -44203,10 +44313,10 @@ function AdminComponent_div_64_Template(rf, ctx) {
 }
 function AdminComponent_div_65_Template(rf, ctx) {
   if (rf & 1) {
-    const _r23 = \u0275\u0275getCurrentView();
+    const _r24 = \u0275\u0275getCurrentView();
     \u0275\u0275elementStart(0, "div", 181);
     \u0275\u0275listener("click", function AdminComponent_div_65_Template_div_click_0_listener() {
-      \u0275\u0275restoreView(_r23);
+      \u0275\u0275restoreView(_r24);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.cancelBulkDelete());
     });
@@ -44225,7 +44335,7 @@ function AdminComponent_div_65_Template(rf, ctx) {
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(8, "div", 142)(9, "button", 208);
     \u0275\u0275listener("click", function AdminComponent_div_65_Template_button_click_9_listener() {
-      \u0275\u0275restoreView(_r23);
+      \u0275\u0275restoreView(_r24);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.cancelBulkDelete());
     });
@@ -44233,7 +44343,7 @@ function AdminComponent_div_65_Template(rf, ctx) {
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(11, "button", 209);
     \u0275\u0275listener("click", function AdminComponent_div_65_Template_button_click_11_listener() {
-      \u0275\u0275restoreView(_r23);
+      \u0275\u0275restoreView(_r24);
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.confirmBulkDelete());
     });
@@ -44279,6 +44389,10 @@ var AdminComponent = class _AdminComponent {
     this.transactionService = inject2(SalesTransactionService);
     this.formBuilder = inject2(FormBuilder);
     this.auth = inject2(AuthService);
+    this.customerService = inject2(CustomerService);
+    this.customers = [];
+    this.isCustomersLoading = true;
+    this.customersError = "";
     this.router = inject2(Router);
     this.menuGroups = ADMIN_MENU;
     this.productCategories = PRODUCT_CATEGORIES;
@@ -44330,9 +44444,27 @@ var AdminComponent = class _AdminComponent {
   ngOnInit() {
     this.loadTools();
     this.loadTransactions();
+    this.loadCustomers();
     this.transactionForm.controls.category.valueChanges.subscribe(() => {
       this.transactionForm.controls.toolId.setValue(0);
     });
+  }
+  loadCustomers() {
+    this.isCustomersLoading = true;
+    this.customersError = "";
+    this.customerService.getAll().pipe(finalize(() => this.isCustomersLoading = false)).subscribe({
+      next: (customers) => this.customers = customers,
+      error: () => this.customersError = "Data pelanggan belum dapat dimuat."
+    });
+  }
+  /** Jumlah transaksi per pelanggan (dihitung dari data transaksi yang sudah dimuat). */
+  orderCountFor(customerId) {
+    return this.transactions.filter((item) => item.customerId === customerId).length;
+  }
+  /** Transaksi yang nama pelanggannya cocok dengan akun terdaftar ikut tercatat di riwayat pelanggan. */
+  customerIdByName(name) {
+    const match2 = this.customers.find((item) => item.name.toLowerCase() === name.trim().toLowerCase());
+    return match2 ? match2.id : null;
   }
   get currentUser() {
     return this.auth.currentUser;
@@ -44641,6 +44773,7 @@ var AdminComponent = class _AdminComponent {
       return;
     }
     const payload = {
+      customerId: this.customerIdByName(raw.customerName),
       customerName: raw.customerName.trim(),
       category: product.category,
       toolId: product.id,
@@ -44687,7 +44820,7 @@ var AdminComponent = class _AdminComponent {
     };
   }
   static {
-    this.\u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _AdminComponent, selectors: [["app-admin"]], decls: 66, vars: 16, consts: [[1, "app-shell"], [1, "sidebar"], [1, "brand"], [1, "brand-mark"], [1, "bi", "bi-water"], [1, "user-card"], [1, "avatar"], [1, "bi", "bi-three-dots-vertical"], [1, "navigation"], [4, "ngFor", "ngForOf"], [1, "sidebar-help"], [1, "help-icon"], [1, "bi", "bi-headset"], ["type", "button"], [1, "bi", "bi-arrow-up-right"], [1, "main-content"], [1, "topbar"], ["type", "button", "aria-label", "Open menu", 1, "mobile-menu"], [1, "bi", "bi-list"], [1, "breadcrumbs"], [1, "bi", "bi-chevron-right"], [1, "topbar-actions"], ["type", "button", "aria-label", "Notifications", 1, "icon-button"], [1, "bi", "bi-bell"], [1, "notification-dot"], [1, "topbar-divider"], [1, "mini-avatar"], [1, "topbar-name"], [1, "bi", "bi-chevron-down", "chevron"], ["type", "button", 1, "logout-button", 3, "click"], [1, "bi", "bi-box-arrow-right"], [1, "page-content"], ["class", "management-view", 4, "ngIf"], ["class", "page-heading", 4, "ngIf"], ["class", "alert-message", 4, "ngIf"], ["class", "stats-grid", 4, "ngIf"], ["class", "inventory-card", "id", "inventory", 4, "ngIf"], [4, "ngIf"], ["class", "modal-backdrop", 3, "click", 4, "ngIf"], [1, "nav-label"], ["class", "nav-item", "href", "javascript:void(0)", 3, "active", "click", 4, "ngFor", "ngForOf"], ["href", "javascript:void(0)", 1, "nav-item", 3, "click"], [1, "bi", 3, "ngClass"], ["class", "nav-count", 4, "ngIf"], [1, "nav-count"], [1, "management-view"], [1, "page-heading", "compact-heading"], [1, "eyebrow"], [1, "subtitle"], [3, "ngSwitch"], ["class", "transaction-page", 4, "ngSwitchCase"], ["class", "management-grid two-columns", 4, "ngSwitchCase"], ["class", "management-grid", 4, "ngSwitchCase"], [1, "transaction-page"], [1, "stats-grid"], [1, "stat-card", "blue"], [1, "stat-top"], [1, "stat-icon"], [1, "bi", "bi-receipt"], [1, "stat-card", "green"], [1, "bi", "bi-cash-stack"], [1, "stat-card", "orange"], [1, "bi", "bi-percent"], [1, "stat-card", "purple"], [1, "bi", "bi-wallet2"], ["id", "transactions", 1, "inventory-card"], [1, "card-heading"], ["type", "button", 1, "primary-button", 3, "click"], [1, "bi", "bi-plus-lg"], [1, "toolbar"], [1, "search-box"], [1, "bi", "bi-search"], ["type", "search", "placeholder", "Search code, customer, product...", "aria-label", "Search transactions", 3, "ngModelChange", "ngModel"], [1, "toolbar-actions"], ["aria-label", "Filter transactions by category", 1, "filter-select", 3, "ngModelChange", "ngModel"], ["value", ""], [3, "ngValue", 4, "ngFor", "ngForOf"], ["class", "bulk-bar", 4, "ngIf"], [1, "table-wrap"], [1, "check-col"], ["type", "checkbox", "aria-label", "Select all transactions", 3, "change", "checked"], ["type", "button", 1, "sort-button", 3, "click"], [3, "selected-row", 4, "ngFor", "ngForOf"], [1, "table-footer"], [1, "alert-message"], [1, "bi", "bi-exclamation-circle"], [3, "ngValue"], [1, "bulk-bar"], [1, "bulk-actions"], ["type", "button", 1, "secondary-button", 3, "click"], ["type", "button", 1, "danger-button", 3, "click"], [1, "bi", "bi-trash3"], ["colspan", "11", 1, "empty-state"], [1, "bi", "bi-arrow-repeat", "spin"], [1, "bi", "bi-inbox"], ["type", "checkbox", 3, "change", "checked"], [1, "order-number"], [1, "price"], [1, "category-text"], [1, "row-actions"], ["type", "button", "aria-label", "Edit transaction", 3, "click"], [1, "bi", "bi-pencil"], ["type", "button", "aria-label", "Delete transaction", 3, "click"], [1, "management-grid", "two-columns"], [1, "management-card"], [1, "bi", "bi-people", "card-watermark"], [1, "customer-list"], [1, "customer-avatar", "blue-avatar"], [1, "customer-avatar", "green-avatar"], [1, "customer-avatar", "orange-avatar"], [1, "management-card", "highlight-card"], [1, "bi", "bi-person-plus"], ["type", "button", 1, "secondary-button"], ["type", "button", 1, "filter-button"], [1, "bi", "bi-chevron-down"], [1, "report-total"], [1, "bar-chart"], [2, "height", "45%"], [2, "height", "62%"], [2, "height", "48%"], [2, "height", "76%"], [2, "height", "58%"], [2, "height", "88%"], [2, "height", "72%"], [2, "height", "96%"], [2, "height", "80%"], [2, "height", "100%"], [1, "chart-labels"], [1, "category-report"], [1, "dot", "blue-dot"], [1, "dot", "green-dot"], [1, "dot", "orange-dot"], [1, "dot", "purple-dot"], [1, "management-grid"], [1, "management-card", "settings-card"], [1, "bi", "bi-gear", "card-watermark"], [1, "settings-form"], ["value", "LautKita Rental"], [1, "wide"], ["type", "email", "value", "admin@lautkita.example"], [1, "toggle-label", "wide"], ["type", "checkbox", "checked", ""], [1, "modal-actions"], ["class", "saved-message", 4, "ngIf"], [1, "bi", "bi-check-lg"], [1, "saved-message"], [1, "bi", "bi-check-circle"], [1, "page-heading"], [1, "bi", "bi-box-seam"], [1, "stat-foot"], [1, "positive"], [1, "bi", "bi-check2-circle"], [1, "bi", "bi-stack"], [1, "bi", "bi-exclamation-triangle"], [1, "warning-text"], [1, "bi", "bi-dash"], ["id", "inventory", 1, "inventory-card"], ["type", "button", "aria-label", "More options", 1, "more-button"], [1, "bi", "bi-three-dots"], ["type", "search", "placeholder", "Search products...", "aria-label", "Search products", 3, "ngModelChange", "ngModel"], ["aria-label", "Filter by category", 1, "filter-select", 3, "ngModelChange", "ngModel"], ["aria-label", "Filter by status", 1, "filter-select", 3, "ngModelChange", "ngModel"], ["value", "all"], ["value", "active"], ["value", "inactive"], ["type", "button", 1, "export-button"], [1, "bi", "bi-download"], ["type", "checkbox", "aria-label", "Select all products", 3, "change", "checked"], [1, "pagination"], ["type", "button", "disabled", ""], [1, "bi", "bi-chevron-left"], ["type", "button", 1, "current"], ["colspan", "8", 1, "empty-state"], [1, "product-cell"], [1, "product-icon"], [1, "stock-cell"], [1, "stock-bar"], [1, "supplier"], [1, "status"], ["type", "button", "aria-label", "Edit tool", 3, "click"], ["type", "button", "aria-label", "Delete tool", 3, "click"], [1, "modal-backdrop", 3, "click"], ["role", "dialog", "aria-modal", "true", "aria-labelledby", "modal-title", 1, "modal-card", 3, "click"], [1, "modal-heading"], ["id", "modal-title"], ["type", "button", "aria-label", "Close", 1, "close-button", 3, "click"], [1, "bi", "bi-x-lg"], [3, "ngSubmit", "formGroup"], [1, "form-grid"], ["formControlName", "name", "placeholder", "e.g. Carbon Pro Rod"], ["formControlName", "category"], ["type", "number", "min", "0.01", "step", "0.01", "formControlName", "price"], ["type", "number", "min", "0", "formControlName", "stock"], ["formControlName", "supplier", "placeholder", "Supplier name"], [1, "checkbox-label", "wide"], ["type", "checkbox", "formControlName", "isActive"], ["type", "submit", 1, "primary-button", 3, "disabled"], [1, "bi"], [1, "confirm-card", 3, "click"], [1, "confirm-icon"], ["role", "dialog", "aria-modal", "true", "aria-labelledby", "transaction-modal-title", 1, "modal-card", 3, "click"], ["id", "transaction-modal-title"], ["formControlName", "customerName", "placeholder", "Customer name"], ["formControlName", "toolId"], ["disabled", "", 3, "ngValue"], ["readonly", "", 3, "value"], ["type", "number", "min", "1", "formControlName", "quantity"], [1, "preview-box", "wide"], ["type", "button", 1, "secondary-button", 3, "click", "disabled"], ["type", "button", 1, "danger-button", 3, "click", "disabled"]], template: function AdminComponent_Template(rf, ctx) {
+    this.\u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _AdminComponent, selectors: [["app-admin"]], decls: 66, vars: 16, consts: [[1, "app-shell"], [1, "sidebar"], [1, "brand"], [1, "brand-mark"], [1, "bi", "bi-water"], [1, "user-card"], [1, "avatar"], [1, "bi", "bi-three-dots-vertical"], [1, "navigation"], [4, "ngFor", "ngForOf"], [1, "sidebar-help"], [1, "help-icon"], [1, "bi", "bi-headset"], ["type", "button"], [1, "bi", "bi-arrow-up-right"], [1, "main-content"], [1, "topbar"], ["type", "button", "aria-label", "Open menu", 1, "mobile-menu"], [1, "bi", "bi-list"], [1, "breadcrumbs"], [1, "bi", "bi-chevron-right"], [1, "topbar-actions"], ["type", "button", "aria-label", "Notifications", 1, "icon-button"], [1, "bi", "bi-bell"], [1, "notification-dot"], [1, "topbar-divider"], [1, "mini-avatar"], [1, "topbar-name"], [1, "bi", "bi-chevron-down", "chevron"], ["type", "button", 1, "logout-button", 3, "click"], [1, "bi", "bi-box-arrow-right"], [1, "page-content"], ["class", "management-view", 4, "ngIf"], ["class", "page-heading", 4, "ngIf"], ["class", "alert-message", 4, "ngIf"], ["class", "stats-grid", 4, "ngIf"], ["class", "inventory-card", "id", "inventory", 4, "ngIf"], [4, "ngIf"], ["class", "modal-backdrop", 3, "click", 4, "ngIf"], [1, "nav-label"], ["class", "nav-item", "href", "javascript:void(0)", 3, "active", "click", 4, "ngFor", "ngForOf"], ["href", "javascript:void(0)", 1, "nav-item", 3, "click"], [1, "bi", 3, "ngClass"], ["class", "nav-count", 4, "ngIf"], [1, "nav-count"], [1, "management-view"], [1, "page-heading", "compact-heading"], [1, "eyebrow"], [1, "subtitle"], [3, "ngSwitch"], ["class", "transaction-page", 4, "ngSwitchCase"], ["class", "management-grid two-columns", 4, "ngSwitchCase"], ["class", "management-grid", 4, "ngSwitchCase"], [1, "transaction-page"], [1, "stats-grid"], [1, "stat-card", "blue"], [1, "stat-top"], [1, "stat-icon"], [1, "bi", "bi-receipt"], [1, "stat-card", "green"], [1, "bi", "bi-cash-stack"], [1, "stat-card", "orange"], [1, "bi", "bi-percent"], [1, "stat-card", "purple"], [1, "bi", "bi-wallet2"], ["id", "transactions", 1, "inventory-card"], [1, "card-heading"], ["type", "button", 1, "primary-button", 3, "click"], [1, "bi", "bi-plus-lg"], [1, "toolbar"], [1, "search-box"], [1, "bi", "bi-search"], ["type", "search", "placeholder", "Search code, customer, product...", "aria-label", "Search transactions", 3, "ngModelChange", "ngModel"], [1, "toolbar-actions"], ["aria-label", "Filter transactions by category", 1, "filter-select", 3, "ngModelChange", "ngModel"], ["value", ""], [3, "ngValue", 4, "ngFor", "ngForOf"], ["class", "bulk-bar", 4, "ngIf"], [1, "table-wrap"], [1, "check-col"], ["type", "checkbox", "aria-label", "Select all transactions", 3, "change", "checked"], ["type", "button", 1, "sort-button", 3, "click"], [3, "selected-row", 4, "ngFor", "ngForOf"], [1, "table-footer"], [1, "alert-message"], [1, "bi", "bi-exclamation-circle"], [3, "ngValue"], [1, "bulk-bar"], [1, "bulk-actions"], ["type", "button", 1, "secondary-button", 3, "click"], ["type", "button", 1, "danger-button", 3, "click"], [1, "bi", "bi-trash3"], ["colspan", "11", 1, "empty-state"], [1, "bi", "bi-arrow-repeat", "spin"], [1, "bi", "bi-inbox"], ["type", "checkbox", 3, "change", "checked"], [1, "order-number"], [1, "price"], [1, "category-text"], [1, "row-actions"], ["type", "button", "aria-label", "Edit transaction", 3, "click"], [1, "bi", "bi-pencil"], ["type", "button", "aria-label", "Delete transaction", 3, "click"], [1, "management-grid", "two-columns"], [1, "management-card"], [1, "bi", "bi-people", "card-watermark"], ["class", "empty-state", 4, "ngIf"], [1, "customer-list"], [1, "management-card", "highlight-card"], [1, "bi", "bi-person-plus"], ["type", "button", 1, "secondary-button"], [1, "empty-state"], [1, "customer-avatar", "blue-avatar"], ["type", "button", 1, "filter-button"], [1, "bi", "bi-chevron-down"], [1, "report-total"], [1, "bar-chart"], [2, "height", "45%"], [2, "height", "62%"], [2, "height", "48%"], [2, "height", "76%"], [2, "height", "58%"], [2, "height", "88%"], [2, "height", "72%"], [2, "height", "96%"], [2, "height", "80%"], [2, "height", "100%"], [1, "chart-labels"], [1, "category-report"], [1, "dot", "blue-dot"], [1, "dot", "green-dot"], [1, "dot", "orange-dot"], [1, "dot", "purple-dot"], [1, "management-grid"], [1, "management-card", "settings-card"], [1, "bi", "bi-gear", "card-watermark"], [1, "settings-form"], ["value", "LautKita Rental"], [1, "wide"], ["type", "email", "value", "admin@lautkita.example"], [1, "toggle-label", "wide"], ["type", "checkbox", "checked", ""], [1, "modal-actions"], ["class", "saved-message", 4, "ngIf"], [1, "bi", "bi-check-lg"], [1, "saved-message"], [1, "bi", "bi-check-circle"], [1, "page-heading"], [1, "bi", "bi-box-seam"], [1, "stat-foot"], [1, "positive"], [1, "bi", "bi-check2-circle"], [1, "bi", "bi-stack"], [1, "bi", "bi-exclamation-triangle"], [1, "warning-text"], [1, "bi", "bi-dash"], ["id", "inventory", 1, "inventory-card"], ["type", "button", "aria-label", "More options", 1, "more-button"], [1, "bi", "bi-three-dots"], ["type", "search", "placeholder", "Search products...", "aria-label", "Search products", 3, "ngModelChange", "ngModel"], ["aria-label", "Filter by category", 1, "filter-select", 3, "ngModelChange", "ngModel"], ["aria-label", "Filter by status", 1, "filter-select", 3, "ngModelChange", "ngModel"], ["value", "all"], ["value", "active"], ["value", "inactive"], ["type", "button", 1, "export-button"], [1, "bi", "bi-download"], ["type", "checkbox", "aria-label", "Select all products", 3, "change", "checked"], [1, "pagination"], ["type", "button", "disabled", ""], [1, "bi", "bi-chevron-left"], ["type", "button", 1, "current"], ["colspan", "8", 1, "empty-state"], [1, "product-cell"], [1, "product-icon"], [1, "stock-cell"], [1, "stock-bar"], [1, "supplier"], [1, "status"], ["type", "button", "aria-label", "Edit tool", 3, "click"], ["type", "button", "aria-label", "Delete tool", 3, "click"], [1, "modal-backdrop", 3, "click"], ["role", "dialog", "aria-modal", "true", "aria-labelledby", "modal-title", 1, "modal-card", 3, "click"], [1, "modal-heading"], ["id", "modal-title"], ["type", "button", "aria-label", "Close", 1, "close-button", 3, "click"], [1, "bi", "bi-x-lg"], [3, "ngSubmit", "formGroup"], [1, "form-grid"], ["formControlName", "name", "placeholder", "e.g. Carbon Pro Rod"], ["formControlName", "category"], ["type", "number", "min", "0.01", "step", "0.01", "formControlName", "price"], ["type", "number", "min", "0", "formControlName", "stock"], ["formControlName", "supplier", "placeholder", "Supplier name"], [1, "checkbox-label", "wide"], ["type", "checkbox", "formControlName", "isActive"], ["type", "submit", 1, "primary-button", 3, "disabled"], [1, "bi"], [1, "confirm-card", 3, "click"], [1, "confirm-icon"], ["role", "dialog", "aria-modal", "true", "aria-labelledby", "transaction-modal-title", 1, "modal-card", 3, "click"], ["id", "transaction-modal-title"], ["formControlName", "customerName", "placeholder", "Customer name"], ["formControlName", "toolId"], ["disabled", "", 3, "ngValue"], ["readonly", "", 3, "value"], ["type", "number", "min", "1", "formControlName", "quantity"], [1, "preview-box", "wide"], ["type", "button", 1, "secondary-button", 3, "click", "disabled"], ["type", "button", 1, "danger-button", 3, "click", "disabled"]], template: function AdminComponent_Template(rf, ctx) {
       if (rf & 1) {
         \u0275\u0275elementStart(0, "div", 0)(1, "aside", 1)(2, "div", 2)(3, "div", 3);
         \u0275\u0275element(4, "i", 4);
@@ -44926,7 +45059,7 @@ var AdminComponent = class _AdminComponent {
               <div class="table-footer"><span>Showing <strong>{{ filteredTransactions.length }}</strong> of <strong>{{ transactions.length }}</strong> transactions</span></div>\r
             </section>\r
           </div>\r
-          <div *ngSwitchCase="'customers'" class="management-grid two-columns"><article class="management-card"><div class="card-heading"><div><h2>Customer directory</h2><p>Your most recent customers and renters.</p></div><i class="bi bi-people card-watermark"></i></div><div class="customer-list"><div><div class="customer-avatar blue-avatar">AR</div><span><strong>Andi Rahman</strong><small>5 orders \xB7 Last active today</small></span><b>12 orders</b></div><div><div class="customer-avatar green-avatar">SP</div><span><strong>Sari Putri</strong><small>3 orders \xB7 Last active yesterday</small></span><b>8 orders</b></div><div><div class="customer-avatar orange-avatar">BW</div><span><strong>Budi Wijaya</strong><small>2 orders \xB7 Last active 3 days ago</small></span><b>5 orders</b></div></div></article><article class="management-card highlight-card"><i class="bi bi-person-plus"></i><h2>Grow your customer base</h2><p>Keep customer information organized for better service and repeat sales.</p><button class="secondary-button" type="button">View customer report</button></article></div>\r
+          <div *ngSwitchCase="'customers'" class="management-grid two-columns"><article class="management-card"><div class="card-heading"><div><h2>Customer directory</h2><p>Pelanggan yang terdaftar lewat halaman toko.</p></div><i class="bi bi-people card-watermark"></i></div><div class="alert-message" *ngIf="customersError"><i class="bi bi-exclamation-circle"></i>{{ customersError }}</div><div class="empty-state" *ngIf="isCustomersLoading"><i class="bi bi-arrow-repeat spin"></i> Loading customers...</div><div class="customer-list"><div *ngFor="let customer of customers"><div class="customer-avatar blue-avatar">{{ customer.name.charAt(0) }}</div><span><strong>{{ customer.name }}</strong><small>{{ customer.email }}<ng-container *ngIf="customer.phone"> \xB7 {{ customer.phone }}</ng-container></small></span><b>{{ orderCountFor(customer.id) }} orders</b></div><div class="empty-state" *ngIf="!isCustomersLoading && customers.length === 0"><i class="bi bi-inbox"></i> Belum ada pelanggan.</div></div></article><article class="management-card highlight-card"><i class="bi bi-person-plus"></i><h2>Grow your customer base</h2><p>Keep customer information organized for better service and repeat sales.</p><button class="secondary-button" type="button">View customer report</button></article></div>\r
           <div *ngSwitchCase="'reports'" class="management-grid two-columns"><article class="management-card"><div class="card-heading"><div><h2>Sales overview</h2><p>Performance for the last 30 days.</p></div><button class="filter-button" type="button">Last 30 days <i class="bi bi-chevron-down"></i></button></div><div class="report-total">$18,420 <span><i class="bi bi-arrow-up-right"></i> 14.8%</span></div><div class="bar-chart"><span style="height: 45%"></span><span style="height: 62%"></span><span style="height: 48%"></span><span style="height: 76%"></span><span style="height: 58%"></span><span style="height: 88%"></span><span style="height: 72%"></span><span style="height: 96%"></span><span style="height: 80%"></span><span style="height: 100%"></span></div><div class="chart-labels"><span>1 Aug</span><span>8 Aug</span><span>15 Aug</span><span>22 Aug</span><span>30 Aug</span></div></article><article class="management-card"><div class="card-heading"><div><h2>Top categories</h2><p>Sales by product category.</p></div></div><div class="category-report"><div><span><i class="dot blue-dot"></i>Fishing rods</span><strong>42%</strong></div><div><span><i class="dot green-dot"></i>Fishing reels</span><strong>28%</strong></div><div><span><i class="dot orange-dot"></i>Accessories</span><strong>18%</strong></div><div><span><i class="dot purple-dot"></i>Fishing line</span><strong>12%</strong></div></div></article></div>\r
           <div *ngSwitchCase="'settings'" class="management-grid"><article class="management-card settings-card"><div class="card-heading"><div><h2>Workspace settings</h2><p>Manage preferences for your LautKita admin workspace.</p></div><i class="bi bi-gear card-watermark"></i></div><div class="settings-form"><label>Business name<input value="LautKita Rental"></label><label>Currency<select><option>USD \u2014 US Dollar</option><option>IDR \u2014 Indonesian Rupiah</option></select></label><label class="wide">Notification email<input type="email" value="admin@lautkita.example"></label><label class="toggle-label wide"><input type="checkbox" checked><span>Send me a daily inventory summary</span></label></div><div class="modal-actions"><span class="saved-message" *ngIf="settingsSaved"><i class="bi bi-check-circle"></i> Settings saved</span><button class="primary-button" type="button" (click)="saveSettings()"><i class="bi bi-check-lg"></i> Save settings</button></div></article></div>\r
         </ng-container>\r
@@ -45073,7 +45206,7 @@ var AdminComponent = class _AdminComponent {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(AdminComponent, { className: "AdminComponent", filePath: "src/app/admin/admin.component.ts", lineNumber: 62 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(AdminComponent, { className: "AdminComponent", filePath: "src/app/admin/admin.component.ts", lineNumber: 63 });
 })();
 
 // src/app/auth.guard.ts
@@ -45255,9 +45388,9 @@ var LoginComponent = class _LoginComponent {
 })();
 
 // src/app/shop/shop.component.ts
-function ShopComponent_span_16_Template(rf, ctx) {
+function ShopComponent_span_19_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "span", 17);
+    \u0275\u0275elementStart(0, "span", 21);
     \u0275\u0275text(1);
     \u0275\u0275elementEnd();
   }
@@ -45267,24 +45400,24 @@ function ShopComponent_span_16_Template(rf, ctx) {
     \u0275\u0275textInterpolate(ctx_r0.cartCount);
   }
 }
-function ShopComponent_section_20_Template(rf, ctx) {
+function ShopComponent_section_23_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "section", 18)(1, "div", 19)(2, "p", 20);
+    \u0275\u0275elementStart(0, "section", 22)(1, "div", 23)(2, "p", 24);
     \u0275\u0275text(3, "PERLENGKAPAN MEMANCING TERPERCAYA");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(4, "h1");
     \u0275\u0275text(5, "Siap melaut? Pesan perlengkapan pancing pilihanmu.");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(6, "p", 21);
-    \u0275\u0275text(7, "Joran, reel, senar, dan aksesori berkualitas dari supplier terpercaya. Pesan sekarang, ambil sesuai jadwal.");
+    \u0275\u0275elementStart(6, "p", 25);
+    \u0275\u0275text(7, "Joran, reel, senar, dan aksesori berkualitas dari supplier terpercaya. Daftar akun, lalu pesan sekarang.");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(8, "a", 22);
-    \u0275\u0275element(9, "i", 23);
+    \u0275\u0275elementStart(8, "a", 26);
+    \u0275\u0275element(9, "i", 27);
     \u0275\u0275text(10, " Lihat katalog");
     \u0275\u0275elementEnd()()();
   }
 }
-function ShopComponent_section_21_tr_20_Template(rf, ctx) {
+function ShopComponent_section_24_tr_20_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "tr")(1, "td")(2, "strong");
     \u0275\u0275text(3);
@@ -45295,7 +45428,7 @@ function ShopComponent_section_21_tr_20_Template(rf, ctx) {
     \u0275\u0275elementStart(6, "td");
     \u0275\u0275text(7);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(8, "td", 29);
+    \u0275\u0275elementStart(8, "td", 33);
     \u0275\u0275text(9);
     \u0275\u0275pipe(10, "currency");
     \u0275\u0275elementEnd()();
@@ -45312,19 +45445,19 @@ function ShopComponent_section_21_tr_20_Template(rf, ctx) {
     \u0275\u0275textInterpolate(\u0275\u0275pipeBind4(10, 4, order_r3.grandTotal, "USD", "symbol", "1.2-2"));
   }
 }
-function ShopComponent_section_21_Template(rf, ctx) {
+function ShopComponent_section_24_Template(rf, ctx) {
   if (rf & 1) {
     const _r2 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "section", 24)(1, "div", 25)(2, "div", 26);
-    \u0275\u0275element(3, "i", 27);
+    \u0275\u0275elementStart(0, "section", 28)(1, "div", 29)(2, "div", 30);
+    \u0275\u0275element(3, "i", 31);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(4, "h2");
     \u0275\u0275text(5, "Pesanan kamu berhasil dibuat");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(6, "p");
-    \u0275\u0275text(7, "Terima kasih! Simpan kode pesanan berikut untuk referensi.");
+    \u0275\u0275text(7, "Terima kasih! Pesanan juga tersimpan di Riwayat Pesanan pada Akun Saya.");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(8, "table", 28)(9, "thead")(10, "tr")(11, "th");
+    \u0275\u0275elementStart(8, "table", 32)(9, "thead")(10, "tr")(11, "th");
     \u0275\u0275text(12, "KODE");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(13, "th");
@@ -45333,27 +45466,30 @@ function ShopComponent_section_21_Template(rf, ctx) {
     \u0275\u0275elementStart(15, "th");
     \u0275\u0275text(16, "QTY");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(17, "th", 29);
+    \u0275\u0275elementStart(17, "th", 33);
     \u0275\u0275text(18, "TOTAL");
     \u0275\u0275elementEnd()()();
     \u0275\u0275elementStart(19, "tbody");
-    \u0275\u0275template(20, ShopComponent_section_21_tr_20_Template, 11, 9, "tr", 30);
+    \u0275\u0275template(20, ShopComponent_section_24_tr_20_Template, 11, 9, "tr", 34);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(21, "div", 31);
+    \u0275\u0275elementStart(21, "div", 35);
     \u0275\u0275text(22);
     \u0275\u0275elementStart(23, "strong");
     \u0275\u0275text(24);
     \u0275\u0275pipe(25, "currency");
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(26, "button", 32);
-    \u0275\u0275listener("click", function ShopComponent_section_21_Template_button_click_26_listener() {
+    \u0275\u0275elementStart(26, "div", 36)(27, "button", 37);
+    \u0275\u0275listener("click", function ShopComponent_section_24_Template_button_click_27_listener() {
       \u0275\u0275restoreView(_r2);
       const ctx_r0 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r0.startNewOrder());
     });
-    \u0275\u0275element(27, "i", 33);
-    \u0275\u0275text(28, " Pesan lagi");
-    \u0275\u0275elementEnd()()();
+    \u0275\u0275element(28, "i", 38);
+    \u0275\u0275text(29, " Pesan lagi");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(30, "a", 39);
+    \u0275\u0275text(31, "Lihat riwayat pesanan");
+    \u0275\u0275elementEnd()()()();
   }
   if (rf & 2) {
     const orders_r4 = ctx.ngIf;
@@ -45366,11 +45502,11 @@ function ShopComponent_section_21_Template(rf, ctx) {
     \u0275\u0275textInterpolate(\u0275\u0275pipeBind4(25, 3, ctx_r0.placedTotal, "USD", "symbol", "1.2-2"));
   }
 }
-function ShopComponent_div_22_button_14_Template(rf, ctx) {
+function ShopComponent_div_25_button_14_Template(rf, ctx) {
   if (rf & 1) {
     const _r6 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 41);
-    \u0275\u0275listener("click", function ShopComponent_div_22_button_14_Template_button_click_0_listener() {
+    \u0275\u0275elementStart(0, "button", 47);
+    \u0275\u0275listener("click", function ShopComponent_div_25_button_14_Template_button_click_0_listener() {
       const category_r7 = \u0275\u0275restoreView(_r6).$implicit;
       const ctx_r0 = \u0275\u0275nextContext(2);
       return \u0275\u0275resetView(ctx_r0.selectedCategory = category_r7);
@@ -45386,10 +45522,10 @@ function ShopComponent_div_22_button_14_Template(rf, ctx) {
     \u0275\u0275textInterpolate(category_r7);
   }
 }
-function ShopComponent_div_22_div_15_Template(rf, ctx) {
+function ShopComponent_div_25_div_15_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 53);
-    \u0275\u0275element(1, "i", 54);
+    \u0275\u0275elementStart(0, "div", 59);
+    \u0275\u0275element(1, "i", 60);
     \u0275\u0275text(2);
     \u0275\u0275elementEnd();
   }
@@ -45399,52 +45535,52 @@ function ShopComponent_div_22_div_15_Template(rf, ctx) {
     \u0275\u0275textInterpolate1(" ", ctx_r0.loadError);
   }
 }
-function ShopComponent_div_22_div_16_Template(rf, ctx) {
+function ShopComponent_div_25_div_16_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 55);
-    \u0275\u0275element(1, "i", 56);
+    \u0275\u0275elementStart(0, "div", 61);
+    \u0275\u0275element(1, "i", 62);
     \u0275\u0275text(2, " Memuat katalog...");
     \u0275\u0275elementEnd();
   }
 }
-function ShopComponent_div_22_div_17_Template(rf, ctx) {
+function ShopComponent_div_25_div_17_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 55);
-    \u0275\u0275element(1, "i", 57);
+    \u0275\u0275elementStart(0, "div", 61);
+    \u0275\u0275element(1, "i", 63);
     \u0275\u0275text(2, " Produk tidak ditemukan.");
     \u0275\u0275elementEnd();
   }
 }
-function ShopComponent_div_22_article_19_Template(rf, ctx) {
+function ShopComponent_div_25_article_19_Template(rf, ctx) {
   if (rf & 1) {
     const _r8 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "article", 58)(1, "div", 59);
-    \u0275\u0275element(2, "i", 5);
+    \u0275\u0275elementStart(0, "article", 64)(1, "div", 65);
+    \u0275\u0275element(2, "i", 6);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(3, "div", 60)(4, "span", 61);
+    \u0275\u0275elementStart(3, "div", 66)(4, "span", 67);
     \u0275\u0275text(5);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(6, "h3");
     \u0275\u0275text(7);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(8, "p", 62);
-    \u0275\u0275element(9, "i", 63);
+    \u0275\u0275elementStart(8, "p", 68);
+    \u0275\u0275element(9, "i", 69);
     \u0275\u0275text(10);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(11, "div", 64)(12, "strong", 65);
+    \u0275\u0275elementStart(11, "div", 70)(12, "strong", 71);
     \u0275\u0275text(13);
     \u0275\u0275pipe(14, "currency");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(15, "span", 66);
+    \u0275\u0275elementStart(15, "span", 72);
     \u0275\u0275text(16);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(17, "button", 67);
-    \u0275\u0275listener("click", function ShopComponent_div_22_article_19_Template_button_click_17_listener() {
+    \u0275\u0275elementStart(17, "button", 73);
+    \u0275\u0275listener("click", function ShopComponent_div_25_article_19_Template_button_click_17_listener() {
       const tool_r9 = \u0275\u0275restoreView(_r8).$implicit;
       const ctx_r0 = \u0275\u0275nextContext(2);
       return \u0275\u0275resetView(ctx_r0.addToCart(tool_r9));
     });
-    \u0275\u0275element(18, "i", 33);
+    \u0275\u0275element(18, "i", 38);
     \u0275\u0275text(19);
     \u0275\u0275elementEnd()()();
   }
@@ -45469,54 +45605,54 @@ function ShopComponent_div_22_article_19_Template(rf, ctx) {
     \u0275\u0275textInterpolate1(" ", ctx_r0.quantityInCart(tool_r9.id) > 0 ? "Tambah lagi (" + ctx_r0.quantityInCart(tool_r9.id) + " di keranjang)" : "Tambah ke keranjang", " ");
   }
 }
-function ShopComponent_div_22_div_27_Template(rf, ctx) {
+function ShopComponent_div_25_div_27_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 68);
-    \u0275\u0275element(1, "i", 69);
+    \u0275\u0275elementStart(0, "div", 74);
+    \u0275\u0275element(1, "i", 75);
     \u0275\u0275text(2, " Keranjang masih kosong.");
     \u0275\u0275elementEnd();
   }
 }
-function ShopComponent_div_22_ul_28_li_1_Template(rf, ctx) {
+function ShopComponent_div_25_ul_28_li_1_Template(rf, ctx) {
   if (rf & 1) {
     const _r10 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "li")(1, "div", 71)(2, "strong");
+    \u0275\u0275elementStart(0, "li")(1, "div", 77)(2, "strong");
     \u0275\u0275text(3);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(4, "small");
     \u0275\u0275text(5);
     \u0275\u0275pipe(6, "currency");
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(7, "div", 72)(8, "button", 73);
-    \u0275\u0275listener("click", function ShopComponent_div_22_ul_28_li_1_Template_button_click_8_listener() {
+    \u0275\u0275elementStart(7, "div", 78)(8, "button", 79);
+    \u0275\u0275listener("click", function ShopComponent_div_25_ul_28_li_1_Template_button_click_8_listener() {
       const line_r11 = \u0275\u0275restoreView(_r10).$implicit;
       const ctx_r0 = \u0275\u0275nextContext(3);
       return \u0275\u0275resetView(ctx_r0.changeQuantity(line_r11, -1));
     });
-    \u0275\u0275element(9, "i", 74);
+    \u0275\u0275element(9, "i", 80);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(10, "span");
     \u0275\u0275text(11);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(12, "button", 75);
-    \u0275\u0275listener("click", function ShopComponent_div_22_ul_28_li_1_Template_button_click_12_listener() {
+    \u0275\u0275elementStart(12, "button", 81);
+    \u0275\u0275listener("click", function ShopComponent_div_25_ul_28_li_1_Template_button_click_12_listener() {
       const line_r11 = \u0275\u0275restoreView(_r10).$implicit;
       const ctx_r0 = \u0275\u0275nextContext(3);
       return \u0275\u0275resetView(ctx_r0.changeQuantity(line_r11, 1));
     });
-    \u0275\u0275element(13, "i", 76);
+    \u0275\u0275element(13, "i", 82);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(14, "div", 77);
+    \u0275\u0275elementStart(14, "div", 83);
     \u0275\u0275text(15);
     \u0275\u0275pipe(16, "currency");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(17, "button", 78);
-    \u0275\u0275listener("click", function ShopComponent_div_22_ul_28_li_1_Template_button_click_17_listener() {
+    \u0275\u0275elementStart(17, "button", 84);
+    \u0275\u0275listener("click", function ShopComponent_div_25_ul_28_li_1_Template_button_click_17_listener() {
       const line_r11 = \u0275\u0275restoreView(_r10).$implicit;
       const ctx_r0 = \u0275\u0275nextContext(3);
       return \u0275\u0275resetView(ctx_r0.removeLine(line_r11));
     });
-    \u0275\u0275element(18, "i", 79);
+    \u0275\u0275element(18, "i", 85);
     \u0275\u0275elementEnd()();
   }
   if (rf & 2) {
@@ -45535,10 +45671,10 @@ function ShopComponent_div_22_ul_28_li_1_Template(rf, ctx) {
     \u0275\u0275textInterpolate(\u0275\u0275pipeBind4(16, 11, line_r11.price * line_r11.quantity, "USD", "symbol", "1.2-2"));
   }
 }
-function ShopComponent_div_22_ul_28_Template(rf, ctx) {
+function ShopComponent_div_25_ul_28_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "ul", 70);
-    \u0275\u0275template(1, ShopComponent_div_22_ul_28_li_1_Template, 19, 16, "li", 30);
+    \u0275\u0275elementStart(0, "ul", 76);
+    \u0275\u0275template(1, ShopComponent_div_25_ul_28_li_1_Template, 19, 16, "li", 34);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
@@ -45547,9 +45683,9 @@ function ShopComponent_div_22_ul_28_Template(rf, ctx) {
     \u0275\u0275property("ngForOf", ctx_r0.cart);
   }
 }
-function ShopComponent_div_22_div_29_Template(rf, ctx) {
+function ShopComponent_div_25_div_29_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 80)(1, "div")(2, "span");
+    \u0275\u0275elementStart(0, "div", 86)(1, "div")(2, "span");
     \u0275\u0275text(3, "Subtotal");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(4, "strong");
@@ -45563,7 +45699,7 @@ function ShopComponent_div_22_div_29_Template(rf, ctx) {
     \u0275\u0275text(11);
     \u0275\u0275pipe(12, "currency");
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(13, "div", 81)(14, "span");
+    \u0275\u0275elementStart(13, "div", 87)(14, "span");
     \u0275\u0275text(15, "Total");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(16, "strong");
@@ -45583,59 +45719,45 @@ function ShopComponent_div_22_div_29_Template(rf, ctx) {
     \u0275\u0275textInterpolate(\u0275\u0275pipeBind4(18, 14, ctx_r0.grandTotal, "USD", "symbol", "1.2-2"));
   }
 }
-function ShopComponent_div_22_form_30_small_4_Template(rf, ctx) {
+function ShopComponent_div_25_div_30_ng_container_1_div_6_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "small");
-    \u0275\u0275text(1, "Nama pemesan wajib diisi.");
-    \u0275\u0275elementEnd();
-  }
-}
-function ShopComponent_div_22_form_30_div_5_Template(rf, ctx) {
-  if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 53);
-    \u0275\u0275element(1, "i", 54);
+    \u0275\u0275elementStart(0, "div", 59);
+    \u0275\u0275element(1, "i", 60);
     \u0275\u0275text(2);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const ctx_r0 = \u0275\u0275nextContext(3);
+    const ctx_r0 = \u0275\u0275nextContext(4);
     \u0275\u0275advance(2);
     \u0275\u0275textInterpolate1(" ", ctx_r0.checkoutError);
   }
 }
-function ShopComponent_div_22_form_30_Template(rf, ctx) {
+function ShopComponent_div_25_div_30_ng_container_1_Template(rf, ctx) {
   if (rf & 1) {
-    const _r12 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "form", 82);
-    \u0275\u0275listener("ngSubmit", function ShopComponent_div_22_form_30_Template_form_ngSubmit_0_listener() {
-      \u0275\u0275restoreView(_r12);
-      const ctx_r0 = \u0275\u0275nextContext(2);
+    const _r13 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementContainerStart(0);
+    \u0275\u0275elementStart(1, "p", 91);
+    \u0275\u0275element(2, "i", 92);
+    \u0275\u0275text(3, " Memesan sebagai ");
+    \u0275\u0275elementStart(4, "strong");
+    \u0275\u0275text(5);
+    \u0275\u0275elementEnd()();
+    \u0275\u0275template(6, ShopComponent_div_25_div_30_ng_container_1_div_6_Template, 3, 1, "div", 49);
+    \u0275\u0275elementStart(7, "button", 93);
+    \u0275\u0275listener("click", function ShopComponent_div_25_div_30_ng_container_1_Template_button_click_7_listener() {
+      \u0275\u0275restoreView(_r13);
+      const ctx_r0 = \u0275\u0275nextContext(3);
       return \u0275\u0275resetView(ctx_r0.placeOrder());
     });
-    \u0275\u0275elementStart(1, "label");
-    \u0275\u0275text(2, "Nama pemesan ");
-    \u0275\u0275element(3, "input", 83);
-    \u0275\u0275template(4, ShopComponent_div_22_form_30_small_4_Template, 2, 0, "small", 84);
+    \u0275\u0275element(8, "i", 94);
+    \u0275\u0275text(9);
     \u0275\u0275elementEnd();
-    \u0275\u0275template(5, ShopComponent_div_22_form_30_div_5_Template, 3, 1, "div", 43);
-    \u0275\u0275elementStart(6, "button", 85);
-    \u0275\u0275element(7, "i", 86);
-    \u0275\u0275text(8);
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(9, "button", 87);
-    \u0275\u0275listener("click", function ShopComponent_div_22_form_30_Template_button_click_9_listener() {
-      \u0275\u0275restoreView(_r12);
-      const ctx_r0 = \u0275\u0275nextContext(2);
-      return \u0275\u0275resetView(ctx_r0.clearCart());
-    });
-    \u0275\u0275text(10, "Kosongkan keranjang");
-    \u0275\u0275elementEnd()();
+    \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
-    const ctx_r0 = \u0275\u0275nextContext(2);
-    \u0275\u0275property("formGroup", ctx_r0.checkoutForm);
-    \u0275\u0275advance(4);
-    \u0275\u0275property("ngIf", ctx_r0.checkoutForm.controls.customerName.invalid && ctx_r0.checkoutForm.controls.customerName.touched);
+    const ctx_r0 = \u0275\u0275nextContext(3);
+    \u0275\u0275advance(5);
+    \u0275\u0275textInterpolate(ctx_r0.customer.name);
     \u0275\u0275advance();
     \u0275\u0275property("ngIf", ctx_r0.checkoutError);
     \u0275\u0275advance();
@@ -45644,51 +45766,84 @@ function ShopComponent_div_22_form_30_Template(rf, ctx) {
     \u0275\u0275classProp("bi-bag-check", !ctx_r0.isCheckingOut)("bi-arrow-repeat", ctx_r0.isCheckingOut)("spin", ctx_r0.isCheckingOut);
     \u0275\u0275advance();
     \u0275\u0275textInterpolate1(" ", ctx_r0.isCheckingOut ? "Memproses..." : "Buat pesanan", " ");
+  }
+}
+function ShopComponent_div_25_div_30_ng_template_2_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 95);
+    \u0275\u0275element(1, "i", 96);
+    \u0275\u0275elementStart(2, "p");
+    \u0275\u0275text(3, "Masuk atau daftar akun terlebih dahulu untuk membuat pesanan.");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(4, "a", 97);
+    \u0275\u0275text(5, "Ke Akun Saya");
+    \u0275\u0275elementEnd()();
+  }
+}
+function ShopComponent_div_25_div_30_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r12 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "div", 88);
+    \u0275\u0275template(1, ShopComponent_div_25_div_30_ng_container_1_Template, 10, 10, "ng-container", 89)(2, ShopComponent_div_25_div_30_ng_template_2_Template, 6, 0, "ng-template", null, 0, \u0275\u0275templateRefExtractor);
+    \u0275\u0275elementStart(4, "button", 90);
+    \u0275\u0275listener("click", function ShopComponent_div_25_div_30_Template_button_click_4_listener() {
+      \u0275\u0275restoreView(_r12);
+      const ctx_r0 = \u0275\u0275nextContext(2);
+      return \u0275\u0275resetView(ctx_r0.clearCart());
+    });
+    \u0275\u0275text(5, "Kosongkan keranjang");
+    \u0275\u0275elementEnd()();
+  }
+  if (rf & 2) {
+    const loginPrompt_r14 = \u0275\u0275reference(3);
+    const ctx_r0 = \u0275\u0275nextContext(2);
     \u0275\u0275advance();
+    \u0275\u0275property("ngIf", ctx_r0.customer)("ngIfElse", loginPrompt_r14);
+    \u0275\u0275advance(3);
     \u0275\u0275property("disabled", ctx_r0.isCheckingOut);
   }
 }
-function ShopComponent_div_22_Template(rf, ctx) {
+function ShopComponent_div_25_Template(rf, ctx) {
   if (rf & 1) {
     const _r5 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "div", 34)(1, "section", 35)(2, "div", 36)(3, "div")(4, "h2");
+    \u0275\u0275elementStart(0, "div", 40)(1, "section", 41)(2, "div", 42)(3, "div")(4, "h2");
     \u0275\u0275text(5, "Katalog produk");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(6, "p");
     \u0275\u0275text(7);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(8, "label", 37);
-    \u0275\u0275element(9, "i", 38);
-    \u0275\u0275elementStart(10, "input", 39);
-    \u0275\u0275twoWayListener("ngModelChange", function ShopComponent_div_22_Template_input_ngModelChange_10_listener($event) {
+    \u0275\u0275elementStart(8, "label", 43);
+    \u0275\u0275element(9, "i", 44);
+    \u0275\u0275elementStart(10, "input", 45);
+    \u0275\u0275twoWayListener("ngModelChange", function ShopComponent_div_25_Template_input_ngModelChange_10_listener($event) {
       \u0275\u0275restoreView(_r5);
       const ctx_r0 = \u0275\u0275nextContext();
       \u0275\u0275twoWayBindingSet(ctx_r0.searchTerm, $event) || (ctx_r0.searchTerm = $event);
       return \u0275\u0275resetView($event);
     });
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(11, "div", 40)(12, "button", 41);
-    \u0275\u0275listener("click", function ShopComponent_div_22_Template_button_click_12_listener() {
+    \u0275\u0275elementStart(11, "div", 46)(12, "button", 47);
+    \u0275\u0275listener("click", function ShopComponent_div_25_Template_button_click_12_listener() {
       \u0275\u0275restoreView(_r5);
       const ctx_r0 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r0.selectedCategory = "");
     });
     \u0275\u0275text(13, "Semua");
     \u0275\u0275elementEnd();
-    \u0275\u0275template(14, ShopComponent_div_22_button_14_Template, 2, 3, "button", 42);
+    \u0275\u0275template(14, ShopComponent_div_25_button_14_Template, 2, 3, "button", 48);
     \u0275\u0275elementEnd();
-    \u0275\u0275template(15, ShopComponent_div_22_div_15_Template, 3, 1, "div", 43)(16, ShopComponent_div_22_div_16_Template, 3, 0, "div", 44)(17, ShopComponent_div_22_div_17_Template, 3, 0, "div", 44);
-    \u0275\u0275elementStart(18, "div", 45);
-    \u0275\u0275template(19, ShopComponent_div_22_article_19_Template, 20, 14, "article", 46);
+    \u0275\u0275template(15, ShopComponent_div_25_div_15_Template, 3, 1, "div", 49)(16, ShopComponent_div_25_div_16_Template, 3, 0, "div", 50)(17, ShopComponent_div_25_div_17_Template, 3, 0, "div", 50);
+    \u0275\u0275elementStart(18, "div", 51);
+    \u0275\u0275template(19, ShopComponent_div_25_article_19_Template, 20, 14, "article", 52);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(20, "aside", 47)(21, "div", 48)(22, "h2");
-    \u0275\u0275element(23, "i", 9);
+    \u0275\u0275elementStart(20, "aside", 53)(21, "div", 54)(22, "h2");
+    \u0275\u0275element(23, "i", 12);
     \u0275\u0275text(24, " Keranjang");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(25, "span");
     \u0275\u0275text(26);
     \u0275\u0275elementEnd()();
-    \u0275\u0275template(27, ShopComponent_div_22_div_27_Template, 3, 0, "div", 49)(28, ShopComponent_div_22_ul_28_Template, 2, 1, "ul", 50)(29, ShopComponent_div_22_div_29_Template, 19, 19, "div", 51)(30, ShopComponent_div_22_form_30_Template, 11, 12, "form", 52);
+    \u0275\u0275template(27, ShopComponent_div_25_div_27_Template, 3, 0, "div", 55)(28, ShopComponent_div_25_ul_28_Template, 2, 1, "ul", 56)(29, ShopComponent_div_25_div_29_Template, 19, 19, "div", 57)(30, ShopComponent_div_25_div_30_Template, 6, 3, "div", 58);
     \u0275\u0275elementEnd()();
   }
   if (rf & 2) {
@@ -45721,6 +45876,324 @@ function ShopComponent_div_22_Template(rf, ctx) {
     \u0275\u0275property("ngIf", ctx_r0.cart.length > 0);
   }
 }
+function ShopComponent_section_26_div_6_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 103);
+    \u0275\u0275element(1, "i", 104);
+    \u0275\u0275text(2);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext(2);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate1(" ", ctx_r0.accountMessage);
+  }
+}
+function ShopComponent_section_26_div_7_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 59);
+    \u0275\u0275element(1, "i", 60);
+    \u0275\u0275text(2);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext(2);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate1(" ", ctx_r0.accountError);
+  }
+}
+function ShopComponent_section_26_div_8_small_9_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "small");
+    \u0275\u0275text(1, "Nama wajib diisi.");
+    \u0275\u0275elementEnd();
+  }
+}
+function ShopComponent_section_26_div_8_small_13_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "small");
+    \u0275\u0275text(1, "Masukkan email yang valid.");
+    \u0275\u0275elementEnd();
+  }
+}
+function ShopComponent_section_26_div_8_small_27_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "small");
+    \u0275\u0275text(1, "Masukkan email yang valid.");
+    \u0275\u0275elementEnd();
+  }
+}
+function ShopComponent_section_26_div_8_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r15 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "div", 105)(1, "article", 106)(2, "h3");
+    \u0275\u0275element(3, "i", 107);
+    \u0275\u0275text(4, " Daftar akun baru");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(5, "form", 108);
+    \u0275\u0275listener("ngSubmit", function ShopComponent_section_26_div_8_Template_form_ngSubmit_5_listener() {
+      \u0275\u0275restoreView(_r15);
+      const ctx_r0 = \u0275\u0275nextContext(2);
+      return \u0275\u0275resetView(ctx_r0.register());
+    });
+    \u0275\u0275elementStart(6, "label");
+    \u0275\u0275text(7, "Nama lengkap ");
+    \u0275\u0275element(8, "input", 109);
+    \u0275\u0275template(9, ShopComponent_section_26_div_8_small_9_Template, 2, 0, "small", 102);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(10, "label");
+    \u0275\u0275text(11, "Email ");
+    \u0275\u0275element(12, "input", 110);
+    \u0275\u0275template(13, ShopComponent_section_26_div_8_small_13_Template, 2, 0, "small", 102);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(14, "label");
+    \u0275\u0275text(15, "Nomor telepon (opsional) ");
+    \u0275\u0275element(16, "input", 111);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(17, "button", 112);
+    \u0275\u0275text(18);
+    \u0275\u0275elementEnd()()();
+    \u0275\u0275elementStart(19, "article", 106)(20, "h3");
+    \u0275\u0275element(21, "i", 113);
+    \u0275\u0275text(22, " Sudah punya akun?");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(23, "form", 108);
+    \u0275\u0275listener("ngSubmit", function ShopComponent_section_26_div_8_Template_form_ngSubmit_23_listener() {
+      \u0275\u0275restoreView(_r15);
+      const ctx_r0 = \u0275\u0275nextContext(2);
+      return \u0275\u0275resetView(ctx_r0.login());
+    });
+    \u0275\u0275elementStart(24, "label");
+    \u0275\u0275text(25, "Email terdaftar ");
+    \u0275\u0275element(26, "input", 110);
+    \u0275\u0275template(27, ShopComponent_section_26_div_8_small_27_Template, 2, 0, "small", 102);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(28, "button", 112);
+    \u0275\u0275text(29);
+    \u0275\u0275elementEnd()();
+    \u0275\u0275elementStart(30, "p", 114);
+    \u0275\u0275text(31, "Akun demo: andi.rahman@example.com");
+    \u0275\u0275elementEnd()()();
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext(2);
+    \u0275\u0275advance(5);
+    \u0275\u0275property("formGroup", ctx_r0.registerForm);
+    \u0275\u0275advance(4);
+    \u0275\u0275property("ngIf", ctx_r0.registerForm.controls.name.invalid && ctx_r0.registerForm.controls.name.touched);
+    \u0275\u0275advance(4);
+    \u0275\u0275property("ngIf", ctx_r0.registerForm.controls.email.invalid && ctx_r0.registerForm.controls.email.touched);
+    \u0275\u0275advance(4);
+    \u0275\u0275property("disabled", ctx_r0.isAccountBusy);
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate1(" ", ctx_r0.isAccountBusy ? "Memproses..." : "Daftar", " ");
+    \u0275\u0275advance(5);
+    \u0275\u0275property("formGroup", ctx_r0.loginForm);
+    \u0275\u0275advance(4);
+    \u0275\u0275property("ngIf", ctx_r0.loginForm.controls.email.invalid && ctx_r0.loginForm.controls.email.touched);
+    \u0275\u0275advance();
+    \u0275\u0275property("disabled", ctx_r0.isAccountBusy);
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate1(" ", ctx_r0.isAccountBusy ? "Memeriksa..." : "Masuk", " ");
+  }
+}
+function ShopComponent_section_26_div_9_span_10_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "span");
+    \u0275\u0275element(1, "i", 125);
+    \u0275\u0275text(2);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext(3);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate1(" ", ctx_r0.customer.phone);
+  }
+}
+function ShopComponent_section_26_div_9_span_19_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "span");
+    \u0275\u0275text(1);
+    \u0275\u0275pipe(2, "currency");
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext(3);
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate2("", ctx_r0.orders.length, " transaksi \xB7 Total ", \u0275\u0275pipeBind4(2, 2, ctx_r0.orderTotal, "USD", "symbol", "1.2-2"));
+  }
+}
+function ShopComponent_section_26_div_9_div_20_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 74);
+    \u0275\u0275element(1, "i", 62);
+    \u0275\u0275text(2, " Memuat riwayat...");
+    \u0275\u0275elementEnd();
+  }
+}
+function ShopComponent_section_26_div_9_div_21_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 74);
+    \u0275\u0275element(1, "i", 63);
+    \u0275\u0275text(2, " Belum ada pesanan. Yuk, pilih perlengkapan di katalog.");
+    \u0275\u0275elementEnd();
+  }
+}
+function ShopComponent_section_26_div_9_div_22_tr_19_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "tr")(1, "td")(2, "strong");
+    \u0275\u0275text(3);
+    \u0275\u0275elementEnd()();
+    \u0275\u0275elementStart(4, "td");
+    \u0275\u0275text(5);
+    \u0275\u0275pipe(6, "date");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(7, "td");
+    \u0275\u0275text(8);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(9, "td");
+    \u0275\u0275text(10);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(11, "td", 33);
+    \u0275\u0275text(12);
+    \u0275\u0275pipe(13, "currency");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(14, "td", 33);
+    \u0275\u0275text(15);
+    \u0275\u0275pipe(16, "currency");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(17, "td", 33)(18, "strong");
+    \u0275\u0275text(19);
+    \u0275\u0275pipe(20, "currency");
+    \u0275\u0275elementEnd()()();
+  }
+  if (rf & 2) {
+    const order_r17 = ctx.$implicit;
+    \u0275\u0275advance(3);
+    \u0275\u0275textInterpolate(order_r17.transactionCode);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind2(6, 7, order_r17.transactionDate, "dd MMM yyyy"));
+    \u0275\u0275advance(3);
+    \u0275\u0275textInterpolate(order_r17.toolName);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate(order_r17.quantity);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind4(13, 10, order_r17.subtotal, "USD", "symbol", "1.2-2"));
+    \u0275\u0275advance(3);
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind4(16, 15, order_r17.ppnAmount, "USD", "symbol", "1.2-2"));
+    \u0275\u0275advance(4);
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind4(20, 20, order_r17.grandTotal, "USD", "symbol", "1.2-2"));
+  }
+}
+function ShopComponent_section_26_div_9_div_22_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 126)(1, "table", 32)(2, "thead")(3, "tr")(4, "th");
+    \u0275\u0275text(5, "KODE");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(6, "th");
+    \u0275\u0275text(7, "TANGGAL");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(8, "th");
+    \u0275\u0275text(9, "PRODUK");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(10, "th");
+    \u0275\u0275text(11, "QTY");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(12, "th", 33);
+    \u0275\u0275text(13, "SUBTOTAL");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(14, "th", 33);
+    \u0275\u0275text(15, "PPN");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(16, "th", 33);
+    \u0275\u0275text(17, "TOTAL");
+    \u0275\u0275elementEnd()()();
+    \u0275\u0275elementStart(18, "tbody");
+    \u0275\u0275template(19, ShopComponent_section_26_div_9_div_22_tr_19_Template, 21, 25, "tr", 34);
+    \u0275\u0275elementEnd()()();
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext(3);
+    \u0275\u0275advance(19);
+    \u0275\u0275property("ngForOf", ctx_r0.orders);
+  }
+}
+function ShopComponent_section_26_div_9_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r16 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "div")(1, "article", 115)(2, "div", 116);
+    \u0275\u0275text(3);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(4, "div", 117)(5, "strong");
+    \u0275\u0275text(6);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(7, "span");
+    \u0275\u0275element(8, "i", 118);
+    \u0275\u0275text(9);
+    \u0275\u0275elementEnd();
+    \u0275\u0275template(10, ShopComponent_section_26_div_9_span_10_Template, 3, 1, "span", 102);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(11, "button", 119);
+    \u0275\u0275listener("click", function ShopComponent_section_26_div_9_Template_button_click_11_listener() {
+      \u0275\u0275restoreView(_r16);
+      const ctx_r0 = \u0275\u0275nextContext(2);
+      return \u0275\u0275resetView(ctx_r0.logout());
+    });
+    \u0275\u0275element(12, "i", 120);
+    \u0275\u0275text(13, " Keluar");
+    \u0275\u0275elementEnd()();
+    \u0275\u0275elementStart(14, "article", 121)(15, "div", 122)(16, "h3");
+    \u0275\u0275element(17, "i", 123);
+    \u0275\u0275text(18, " Riwayat pesanan");
+    \u0275\u0275elementEnd();
+    \u0275\u0275template(19, ShopComponent_section_26_div_9_span_19_Template, 3, 7, "span", 102);
+    \u0275\u0275elementEnd();
+    \u0275\u0275template(20, ShopComponent_section_26_div_9_div_20_Template, 3, 0, "div", 55)(21, ShopComponent_section_26_div_9_div_21_Template, 3, 0, "div", 55)(22, ShopComponent_section_26_div_9_div_22_Template, 20, 1, "div", 124);
+    \u0275\u0275elementEnd()();
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext(2);
+    \u0275\u0275advance(3);
+    \u0275\u0275textInterpolate(ctx_r0.customer.name.charAt(0));
+    \u0275\u0275advance(3);
+    \u0275\u0275textInterpolate(ctx_r0.customer.name);
+    \u0275\u0275advance(3);
+    \u0275\u0275textInterpolate1(" ", ctx_r0.customer.email);
+    \u0275\u0275advance();
+    \u0275\u0275property("ngIf", ctx_r0.customer.phone);
+    \u0275\u0275advance(9);
+    \u0275\u0275property("ngIf", ctx_r0.orders.length > 0);
+    \u0275\u0275advance();
+    \u0275\u0275property("ngIf", ctx_r0.isOrdersLoading);
+    \u0275\u0275advance();
+    \u0275\u0275property("ngIf", !ctx_r0.isOrdersLoading && ctx_r0.orders.length === 0);
+    \u0275\u0275advance();
+    \u0275\u0275property("ngIf", ctx_r0.orders.length > 0);
+  }
+}
+function ShopComponent_section_26_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "section", 98)(1, "div", 99)(2, "h2");
+    \u0275\u0275text(3, "Akun Saya");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(4, "p");
+    \u0275\u0275text(5, "Daftar atau masuk untuk memesan dan melihat riwayat pesanan.");
+    \u0275\u0275elementEnd()();
+    \u0275\u0275template(6, ShopComponent_section_26_div_6_Template, 3, 1, "div", 100)(7, ShopComponent_section_26_div_7_Template, 3, 1, "div", 49)(8, ShopComponent_section_26_div_8_Template, 32, 9, "div", 101)(9, ShopComponent_section_26_div_9_Template, 23, 8, "div", 102);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext();
+    \u0275\u0275advance(6);
+    \u0275\u0275property("ngIf", ctx_r0.accountMessage);
+    \u0275\u0275advance();
+    \u0275\u0275property("ngIf", ctx_r0.accountError);
+    \u0275\u0275advance();
+    \u0275\u0275property("ngIf", !ctx_r0.customer);
+    \u0275\u0275advance();
+    \u0275\u0275property("ngIf", ctx_r0.customer);
+  }
+}
 var CART_STORAGE_KEY = "lautkita-cart";
 function roundMoney2(value) {
   return Math.round(value * 100) / 100;
@@ -45729,6 +46202,7 @@ var ShopComponent = class _ShopComponent {
   constructor() {
     this.toolService = inject2(FishingToolService);
     this.transactionService = inject2(SalesTransactionService);
+    this.customerService = inject2(CustomerService);
     this.formBuilder = inject2(FormBuilder);
     this.ppnPercent = PPN_RATE * 100;
     this.categories = ["Fishing Rod", "Fishing Reel", "Fishing Line", "Accessories", "Safety Gear"];
@@ -45741,13 +46215,30 @@ var ShopComponent = class _ShopComponent {
     this.isCheckingOut = false;
     this.checkoutError = "";
     this.placedOrders = null;
-    this.checkoutForm = this.formBuilder.nonNullable.group({
-      customerName: ["", [Validators.required, Validators.maxLength(120)]]
+    this.isAccountBusy = false;
+    this.accountError = "";
+    this.accountMessage = "";
+    this.orders = [];
+    this.isOrdersLoading = false;
+    this.registerForm = this.formBuilder.nonNullable.group({
+      name: ["", [Validators.required, Validators.maxLength(120)]],
+      email: ["", [Validators.required, Validators.email, Validators.maxLength(120)]],
+      phone: ["", [Validators.maxLength(30)]]
     });
+    this.loginForm = this.formBuilder.nonNullable.group({
+      email: ["", [Validators.required, Validators.email]]
+    });
+  }
+  get customer() {
+    return this.customerService.currentCustomer;
   }
   ngOnInit() {
     this.loadProducts();
+    if (this.customer) {
+      this.loadOrders();
+    }
   }
+  // ---------- Katalog ----------
   loadProducts() {
     this.isLoading = true;
     this.loadError = "";
@@ -45813,19 +46304,16 @@ var ShopComponent = class _ShopComponent {
     this.cart = [];
     this.saveCart();
   }
-  // ---------- Checkout ----------
+  // ---------- Checkout (wajib login) ----------
   placeOrder() {
-    if (this.cart.length === 0 || this.isCheckingOut) {
+    const customer = this.customer;
+    if (!customer || this.cart.length === 0 || this.isCheckingOut) {
       return;
     }
-    if (this.checkoutForm.invalid) {
-      this.checkoutForm.markAllAsTouched();
-      return;
-    }
-    const customerName = this.checkoutForm.getRawValue().customerName.trim();
     const requests = this.cart.map((line) => {
       const payload = {
-        customerName,
+        customerId: customer.id,
+        customerName: customer.name,
         category: line.category,
         toolId: line.toolId,
         toolName: line.name,
@@ -45841,9 +46329,9 @@ var ShopComponent = class _ShopComponent {
         this.placedOrders = orders;
         this.cart = [];
         this.saveCart();
-        this.checkoutForm.reset({ customerName: "" });
+        this.loadOrders();
       },
-      error: () => this.checkoutError = "Pesanan belum dapat diproses. Sebagian item mungkin sudah tercatat, silakan periksa kembali sebelum memesan ulang."
+      error: () => this.checkoutError = "Pesanan belum dapat diproses. Sebagian item mungkin sudah tercatat, silakan periksa Riwayat Pesanan sebelum memesan ulang."
     });
   }
   get placedTotal() {
@@ -45854,7 +46342,65 @@ var ShopComponent = class _ShopComponent {
     this.checkoutError = "";
     this.loadProducts();
   }
-  // ---------- Penyimpanan lokal ----------
+  // ---------- Akun pelanggan ----------
+  register() {
+    if (this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
+      return;
+    }
+    const raw = this.registerForm.getRawValue();
+    this.isAccountBusy = true;
+    this.accountError = "";
+    this.accountMessage = "";
+    this.customerService.register({ name: raw.name.trim(), email: raw.email.trim(), phone: raw.phone.trim() }).pipe(finalize(() => this.isAccountBusy = false)).subscribe({
+      next: (customer) => {
+        this.registerForm.reset({ name: "", email: "", phone: "" });
+        this.accountMessage = `Akun berhasil dibuat. Selamat datang, ${customer.name}!`;
+        this.loadOrders();
+      },
+      error: (error) => this.accountError = error.status === 409 ? "Email sudah terdaftar. Silakan masuk dengan email tersebut." : "Akun belum dapat dibuat. Silakan coba lagi."
+    });
+  }
+  login() {
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
+    this.isAccountBusy = true;
+    this.accountError = "";
+    this.accountMessage = "";
+    this.customerService.login(this.loginForm.getRawValue().email.trim()).pipe(finalize(() => this.isAccountBusy = false)).subscribe({
+      next: (customer) => {
+        this.loginForm.reset({ email: "" });
+        this.accountMessage = `Selamat datang kembali, ${customer.name}!`;
+        this.loadOrders();
+      },
+      error: (error) => this.accountError = error.status === 404 ? "Email belum terdaftar. Silakan daftar akun baru terlebih dahulu." : "Masuk belum dapat diproses. Silakan coba lagi."
+    });
+  }
+  logout() {
+    this.customerService.logout();
+    this.orders = [];
+    this.accountMessage = "Kamu sudah keluar dari akun.";
+    this.accountError = "";
+  }
+  /** Riwayat pesanan: transaksi yang tercatat atas nama pelanggan yang sedang masuk. */
+  loadOrders() {
+    const customer = this.customer;
+    if (!customer) {
+      this.orders = [];
+      return;
+    }
+    this.isOrdersLoading = true;
+    this.transactionService.getAll().pipe(finalize(() => this.isOrdersLoading = false)).subscribe({
+      next: (rows) => this.orders = rows.filter((row) => row.customerId === customer.id),
+      error: () => this.accountError = "Riwayat pesanan belum dapat dimuat."
+    });
+  }
+  get orderTotal() {
+    return roundMoney2(this.orders.reduce((total, order) => total + order.grandTotal, 0));
+  }
+  // ---------- Penyimpanan lokal (keranjang) ----------
   readCart() {
     try {
       const raw = localStorage.getItem(CART_STORAGE_KEY);
@@ -45886,39 +46432,45 @@ var ShopComponent = class _ShopComponent {
     };
   }
   static {
-    this.\u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _ShopComponent, selectors: [["app-shop"]], decls: 28, vars: 5, consts: [[1, "shop"], [1, "shop-header"], [1, "shop-container", "header-inner"], ["href", "/", 1, "shop-brand"], [1, "brand-badge"], [1, "bi", "bi-water"], [1, "shop-nav"], ["href", "#catalog"], ["href", "#cart", 1, "cart-link"], [1, "bi", "bi-bag"], ["class", "cart-count", 4, "ngIf"], ["routerLink", "/admin", 1, "admin-link"], [1, "bi", "bi-speedometer2"], ["class", "hero", 4, "ngIf"], ["class", "shop-container confirmation", 4, "ngIf"], ["class", "shop-container shop-layout", 4, "ngIf"], [1, "shop-footer"], [1, "cart-count"], [1, "hero"], [1, "shop-container"], [1, "eyebrow"], [1, "hero-sub"], ["href", "#catalog", 1, "hero-button"], [1, "bi", "bi-arrow-down-circle"], [1, "shop-container", "confirmation"], [1, "confirm-panel"], [1, "success-icon"], [1, "bi", "bi-check2-circle"], [1, "order-table"], [1, "num"], [4, "ngFor", "ngForOf"], [1, "confirm-total"], ["type", "button", 1, "cta-button", 3, "click"], [1, "bi", "bi-cart-plus"], [1, "shop-container", "shop-layout"], ["id", "catalog", 1, "catalog"], [1, "catalog-toolbar"], [1, "search"], [1, "bi", "bi-search"], ["type", "search", "placeholder", "Cari produk...", "aria-label", "Cari produk", 3, "ngModelChange", "ngModel"], [1, "chips"], ["type", "button", 3, "click"], ["type", "button", 3, "active", "click", 4, "ngFor", "ngForOf"], ["class", "alert", 4, "ngIf"], ["class", "empty", 4, "ngIf"], [1, "product-grid"], ["class", "product-card", 4, "ngFor", "ngForOf"], ["id", "cart", 1, "cart"], [1, "cart-heading"], ["class", "empty small", 4, "ngIf"], ["class", "cart-lines", 4, "ngIf"], ["class", "totals", 4, "ngIf"], ["class", "checkout", 3, "formGroup", "ngSubmit", 4, "ngIf"], [1, "alert"], [1, "bi", "bi-exclamation-circle"], [1, "empty"], [1, "bi", "bi-arrow-repeat", "spin"], [1, "bi", "bi-inbox"], [1, "product-card"], [1, "product-visual"], [1, "product-body"], [1, "product-category"], [1, "supplier"], [1, "bi", "bi-shop"], [1, "product-foot"], [1, "price"], [1, "stock"], ["type", "button", 1, "add-button", 3, "click", "disabled"], [1, "empty", "small"], [1, "bi", "bi-cart"], [1, "cart-lines"], [1, "line-info"], [1, "qty"], ["type", "button", "aria-label", "Kurangi", 3, "click", "disabled"], [1, "bi", "bi-dash"], ["type", "button", "aria-label", "Tambah", 3, "click", "disabled"], [1, "bi", "bi-plus"], [1, "line-total"], ["type", "button", "aria-label", "Hapus dari keranjang", 1, "remove", 3, "click"], [1, "bi", "bi-x-lg"], [1, "totals"], [1, "grand"], [1, "checkout", 3, "ngSubmit", "formGroup"], ["formControlName", "customerName", "placeholder", "Nama lengkap"], [4, "ngIf"], ["type", "submit", 1, "cta-button", 3, "disabled"], [1, "bi"], ["type", "button", 1, "link-button", 3, "click", "disabled"]], template: function ShopComponent_Template(rf, ctx) {
+    this.\u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _ShopComponent, selectors: [["app-shop"]], decls: 32, vars: 7, consts: [["loginPrompt", ""], [1, "shop"], [1, "shop-header"], [1, "shop-container", "header-inner"], ["href", "/", 1, "shop-brand"], [1, "brand-badge"], [1, "bi", "bi-water"], [1, "shop-nav"], ["href", "#catalog"], ["href", "#akun", 1, "account-link"], [1, "bi", "bi-person-circle"], ["href", "#cart", 1, "cart-link"], [1, "bi", "bi-bag"], ["class", "cart-count", 4, "ngIf"], ["routerLink", "/admin", 1, "admin-link"], [1, "bi", "bi-speedometer2"], ["class", "hero", 4, "ngIf"], ["class", "shop-container confirmation", 4, "ngIf"], ["class", "shop-container shop-layout", 4, "ngIf"], ["class", "account shop-container", "id", "akun", 4, "ngIf"], [1, "shop-footer"], [1, "cart-count"], [1, "hero"], [1, "shop-container"], [1, "eyebrow"], [1, "hero-sub"], ["href", "#catalog", 1, "hero-button"], [1, "bi", "bi-arrow-down-circle"], [1, "shop-container", "confirmation"], [1, "confirm-panel"], [1, "success-icon"], [1, "bi", "bi-check2-circle"], [1, "order-table"], [1, "num"], [4, "ngFor", "ngForOf"], [1, "confirm-total"], [1, "confirm-actions"], ["type", "button", 1, "cta-button", 3, "click"], [1, "bi", "bi-cart-plus"], ["href", "#akun", 1, "secondary-link"], [1, "shop-container", "shop-layout"], ["id", "catalog", 1, "catalog"], [1, "catalog-toolbar"], [1, "search"], [1, "bi", "bi-search"], ["type", "search", "placeholder", "Cari produk...", "aria-label", "Cari produk", 3, "ngModelChange", "ngModel"], [1, "chips"], ["type", "button", 3, "click"], ["type", "button", 3, "active", "click", 4, "ngFor", "ngForOf"], ["class", "alert", 4, "ngIf"], ["class", "empty", 4, "ngIf"], [1, "product-grid"], ["class", "product-card", 4, "ngFor", "ngForOf"], ["id", "cart", 1, "cart"], [1, "cart-heading"], ["class", "empty small", 4, "ngIf"], ["class", "cart-lines", 4, "ngIf"], ["class", "totals", 4, "ngIf"], ["class", "checkout", 4, "ngIf"], [1, "alert"], [1, "bi", "bi-exclamation-circle"], [1, "empty"], [1, "bi", "bi-arrow-repeat", "spin"], [1, "bi", "bi-inbox"], [1, "product-card"], [1, "product-visual"], [1, "product-body"], [1, "product-category"], [1, "supplier"], [1, "bi", "bi-shop"], [1, "product-foot"], [1, "price"], [1, "stock"], ["type", "button", 1, "add-button", 3, "click", "disabled"], [1, "empty", "small"], [1, "bi", "bi-cart"], [1, "cart-lines"], [1, "line-info"], [1, "qty"], ["type", "button", "aria-label", "Kurangi", 3, "click", "disabled"], [1, "bi", "bi-dash"], ["type", "button", "aria-label", "Tambah", 3, "click", "disabled"], [1, "bi", "bi-plus"], [1, "line-total"], ["type", "button", "aria-label", "Hapus dari keranjang", 1, "remove", 3, "click"], [1, "bi", "bi-x-lg"], [1, "totals"], [1, "grand"], [1, "checkout"], [4, "ngIf", "ngIfElse"], ["type", "button", 1, "link-button", 3, "click", "disabled"], [1, "ordering-as"], [1, "bi", "bi-person-check"], ["type", "button", 1, "cta-button", 3, "click", "disabled"], [1, "bi"], [1, "login-prompt"], [1, "bi", "bi-lock"], ["href", "#akun", 1, "cta-button", "as-link"], ["id", "akun", 1, "account", "shop-container"], [1, "section-title"], ["class", "alert success", 4, "ngIf"], ["class", "account-grid", 4, "ngIf"], [4, "ngIf"], [1, "alert", "success"], [1, "bi", "bi-check-circle"], [1, "account-grid"], [1, "auth-card"], [1, "bi", "bi-person-plus"], [1, "form-stack", 3, "ngSubmit", "formGroup"], ["formControlName", "name", "placeholder", "Nama lengkap"], ["type", "email", "formControlName", "email", "placeholder", "nama@email.com"], ["formControlName", "phone", "placeholder", "08xxxxxxxxxx"], ["type", "submit", 1, "cta-button", 3, "disabled"], [1, "bi", "bi-box-arrow-in-right"], [1, "auth-note"], [1, "auth-card", "profile-card"], [1, "profile-avatar"], [1, "profile-info"], [1, "bi", "bi-envelope"], ["type", "button", 1, "secondary-button", 3, "click"], [1, "bi", "bi-box-arrow-right"], [1, "auth-card", "history"], [1, "history-heading"], [1, "bi", "bi-receipt"], ["class", "table-scroll", 4, "ngIf"], [1, "bi", "bi-telephone"], [1, "table-scroll"]], template: function ShopComponent_Template(rf, ctx) {
       if (rf & 1) {
-        \u0275\u0275elementStart(0, "div", 0)(1, "header", 1)(2, "div", 2)(3, "a", 3)(4, "span", 4);
-        \u0275\u0275element(5, "i", 5);
+        \u0275\u0275elementStart(0, "div", 1)(1, "header", 2)(2, "div", 3)(3, "a", 4)(4, "span", 5);
+        \u0275\u0275element(5, "i", 6);
         \u0275\u0275elementEnd();
         \u0275\u0275elementStart(6, "span");
         \u0275\u0275text(7, "LautKita");
         \u0275\u0275elementStart(8, "small");
         \u0275\u0275text(9, "Rental & Shop");
         \u0275\u0275elementEnd()()();
-        \u0275\u0275elementStart(10, "nav", 6)(11, "a", 7);
+        \u0275\u0275elementStart(10, "nav", 7)(11, "a", 8);
         \u0275\u0275text(12, "Katalog");
         \u0275\u0275elementEnd();
-        \u0275\u0275elementStart(13, "a", 8);
-        \u0275\u0275element(14, "i", 9);
-        \u0275\u0275text(15, " Keranjang ");
-        \u0275\u0275template(16, ShopComponent_span_16_Template, 2, 1, "span", 10);
+        \u0275\u0275elementStart(13, "a", 9);
+        \u0275\u0275element(14, "i", 10);
+        \u0275\u0275text(15);
         \u0275\u0275elementEnd();
-        \u0275\u0275elementStart(17, "a", 11);
-        \u0275\u0275element(18, "i", 12);
-        \u0275\u0275text(19, " Admin");
+        \u0275\u0275elementStart(16, "a", 11);
+        \u0275\u0275element(17, "i", 12);
+        \u0275\u0275text(18, " Keranjang ");
+        \u0275\u0275template(19, ShopComponent_span_19_Template, 2, 1, "span", 13);
+        \u0275\u0275elementEnd();
+        \u0275\u0275elementStart(20, "a", 14);
+        \u0275\u0275element(21, "i", 15);
+        \u0275\u0275text(22, " Admin");
         \u0275\u0275elementEnd()()()();
-        \u0275\u0275template(20, ShopComponent_section_20_Template, 11, 0, "section", 13)(21, ShopComponent_section_21_Template, 29, 8, "section", 14)(22, ShopComponent_div_22_Template, 31, 14, "div", 15);
-        \u0275\u0275elementStart(23, "footer", 16);
-        \u0275\u0275text(24, "\xA9 LautKita Rental & Shop ");
-        \u0275\u0275elementStart(25, "span");
-        \u0275\u0275text(26, "\u2022");
+        \u0275\u0275template(23, ShopComponent_section_23_Template, 11, 0, "section", 16)(24, ShopComponent_section_24_Template, 32, 8, "section", 17)(25, ShopComponent_div_25_Template, 31, 14, "div", 18)(26, ShopComponent_section_26_Template, 10, 4, "section", 19);
+        \u0275\u0275elementStart(27, "footer", 20);
+        \u0275\u0275text(28, "\xA9 LautKita Rental & Shop ");
+        \u0275\u0275elementStart(29, "span");
+        \u0275\u0275text(30, "\u2022");
         \u0275\u0275elementEnd();
-        \u0275\u0275text(27);
+        \u0275\u0275text(31);
         \u0275\u0275elementEnd()();
       }
       if (rf & 2) {
-        \u0275\u0275advance(16);
+        \u0275\u0275advance(15);
+        \u0275\u0275textInterpolate1(" ", ctx.customer ? ctx.customer.name : "Masuk / Daftar");
+        \u0275\u0275advance(4);
         \u0275\u0275property("ngIf", ctx.cartCount > 0);
         \u0275\u0275advance(4);
         \u0275\u0275property("ngIf", !ctx.placedOrders);
@@ -45926,10 +46478,12 @@ var ShopComponent = class _ShopComponent {
         \u0275\u0275property("ngIf", ctx.placedOrders);
         \u0275\u0275advance();
         \u0275\u0275property("ngIf", !ctx.placedOrders);
+        \u0275\u0275advance();
+        \u0275\u0275property("ngIf", !ctx.placedOrders);
         \u0275\u0275advance(5);
         \u0275\u0275textInterpolate1(" Harga sudah termasuk PPN ", ctx.ppnPercent, "% pada setiap transaksi.");
       }
-    }, dependencies: [CommonModule, NgForOf, NgIf, FormsModule, \u0275NgNoValidate, DefaultValueAccessor, NgControlStatus, NgControlStatusGroup, NgModel, ReactiveFormsModule, FormGroupDirective, FormControlName, RouterLink, CurrencyPipe], styles: ['\n[_nghost-%COMP%] {\n  display: block;\n}\n.shop[_ngcontent-%COMP%] {\n  min-height: 100vh;\n  background: #f4f8fc;\n  color: #17243b;\n  font-family: "Inter", sans-serif;\n}\n.shop-container[_ngcontent-%COMP%] {\n  max-width: 1200px;\n  margin: 0 auto;\n  padding: 0 24px;\n}\na[_ngcontent-%COMP%] {\n  color: inherit;\n  text-decoration: none;\n}\n.eyebrow[_ngcontent-%COMP%] {\n  color: #2a7fd6;\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 1.4px;\n  margin: 0 0 12px;\n}\n.spin[_ngcontent-%COMP%] {\n  animation: _ngcontent-%COMP%_spin 1s linear infinite;\n  display: inline-block;\n}\n@keyframes _ngcontent-%COMP%_spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n.shop-header[_ngcontent-%COMP%] {\n  background: #0c3b63;\n  color: #fff;\n  position: sticky;\n  top: 0;\n  z-index: 10;\n  box-shadow: 0 2px 12px #0c3b6333;\n}\n.header-inner[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  height: 68px;\n}\n.shop-brand[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 11px;\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 19px;\n  font-weight: 700;\n}\n.shop-brand[_ngcontent-%COMP%]   small[_ngcontent-%COMP%] {\n  display: block;\n  font-family: "Inter", sans-serif;\n  font-size: 9px;\n  font-weight: 500;\n  letter-spacing: 1.4px;\n  color: #9cc8f0;\n  margin-top: 2px;\n}\n.brand-badge[_ngcontent-%COMP%] {\n  width: 38px;\n  height: 38px;\n  border-radius: 10px;\n  background: #3da0ff;\n  display: grid;\n  place-items: center;\n  font-size: 20px;\n}\n.shop-nav[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 22px;\n  font-size: 13px;\n}\n.shop-nav[_ngcontent-%COMP%]   a[_ngcontent-%COMP%] {\n  color: #d4e7fb;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n.shop-nav[_ngcontent-%COMP%]   a[_ngcontent-%COMP%]:hover {\n  color: #fff;\n}\n.cart-count[_ngcontent-%COMP%] {\n  background: #3da0ff;\n  color: #fff;\n  border-radius: 10px;\n  padding: 1px 7px;\n  font-size: 11px;\n  font-weight: 700;\n}\n.admin-link[_ngcontent-%COMP%] {\n  border: 1px solid #3f6a92;\n  border-radius: 6px;\n  padding: 7px 12px;\n}\n.hero[_ngcontent-%COMP%] {\n  background:\n    linear-gradient(\n      120deg,\n      #0c3b63 0%,\n      #1f6fb5 60%,\n      #3da0ff 100%);\n  color: #fff;\n  padding: 64px 0 72px;\n}\n.hero[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 38px;\n  line-height: 1.15;\n  letter-spacing: -.8px;\n  margin: 0 0 14px;\n  max-width: 680px;\n}\n.hero[_ngcontent-%COMP%]   .eyebrow[_ngcontent-%COMP%] {\n  color: #bfe0ff;\n}\n.hero-sub[_ngcontent-%COMP%] {\n  color: #d7ebff;\n  font-size: 15px;\n  max-width: 620px;\n  line-height: 1.6;\n  margin: 0 0 26px;\n}\n.hero-button[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  background: #fff;\n  color: #0c3b63;\n  border-radius: 8px;\n  padding: 12px 18px;\n  font-weight: 700;\n  font-size: 13px;\n}\n.shop-layout[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 360px;\n  gap: 28px;\n  padding-top: 32px;\n  padding-bottom: 32px;\n  align-items: start;\n}\n.catalog-toolbar[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  align-items: flex-end;\n  gap: 16px;\n  margin-bottom: 16px;\n}\n.catalog-toolbar[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 22px;\n  margin: 0 0 4px;\n}\n.catalog-toolbar[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  margin: 0;\n  color: #7b879a;\n  font-size: 12px;\n}\n.search[_ngcontent-%COMP%] {\n  width: 260px;\n  height: 40px;\n  border: 1px solid #d8e3f0;\n  border-radius: 8px;\n  background: #fff;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 0 12px;\n  color: #8fa0b6;\n}\n.search[_ngcontent-%COMP%]   input[_ngcontent-%COMP%] {\n  border: 0;\n  outline: 0;\n  width: 100%;\n  font-size: 13px;\n  color: #17243b;\n  background: transparent;\n}\n.chips[_ngcontent-%COMP%] {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-bottom: 22px;\n}\n.chips[_ngcontent-%COMP%]   button[_ngcontent-%COMP%] {\n  border: 1px solid #d8e3f0;\n  background: #fff;\n  color: #4f6280;\n  border-radius: 20px;\n  padding: 7px 14px;\n  font-size: 12px;\n  font-weight: 500;\n}\n.chips[_ngcontent-%COMP%]   button.active[_ngcontent-%COMP%] {\n  background: #1f6fb5;\n  border-color: #1f6fb5;\n  color: #fff;\n}\n.product-grid[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));\n  gap: 18px;\n}\n.product-card[_ngcontent-%COMP%] {\n  background: #fff;\n  border: 1px solid #e3ebf5;\n  border-radius: 12px;\n  overflow: hidden;\n  display: flex;\n  flex-direction: column;\n  transition: box-shadow .15s, transform .15s;\n}\n.product-card[_ngcontent-%COMP%]:hover {\n  box-shadow: 0 10px 24px #0c3b6318;\n  transform: translateY(-2px);\n}\n.product-visual[_ngcontent-%COMP%] {\n  height: 120px;\n  display: grid;\n  place-items: center;\n  background:\n    linear-gradient(\n      135deg,\n      #e6f2ff,\n      #cfe6fb);\n  color: #1f6fb5;\n  font-size: 44px;\n}\n.product-body[_ngcontent-%COMP%] {\n  padding: 16px;\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n}\n.product-category[_ngcontent-%COMP%] {\n  color: #2a7fd6;\n  font-size: 10px;\n  font-weight: 700;\n  letter-spacing: .8px;\n  text-transform: uppercase;\n}\n.product-body[_ngcontent-%COMP%]   h3[_ngcontent-%COMP%] {\n  font-size: 15px;\n  font-weight: 600;\n  margin: 6px 0 6px;\n  line-height: 1.35;\n}\n.supplier[_ngcontent-%COMP%] {\n  color: #7b879a;\n  font-size: 11px;\n  margin: 0 0 12px;\n}\n.supplier[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  margin-right: 4px;\n}\n.product-foot[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 14px;\n}\n.price[_ngcontent-%COMP%] {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 18px;\n  color: #0c3b63;\n}\n.stock[_ngcontent-%COMP%] {\n  font-size: 11px;\n  color: #2fa876;\n  background: #e9f9f2;\n  border-radius: 10px;\n  padding: 3px 9px;\n}\n.stock.low[_ngcontent-%COMP%] {\n  color: #b87420;\n  background: #fff5e7;\n}\n.add-button[_ngcontent-%COMP%] {\n  margin-top: auto;\n  border: 0;\n  border-radius: 8px;\n  background: #1f6fb5;\n  color: #fff;\n  padding: 10px;\n  font-size: 12px;\n  font-weight: 600;\n}\n.add-button[_ngcontent-%COMP%]:hover:not(:disabled) {\n  background: #0c3b63;\n}\n.add-button[_ngcontent-%COMP%]:disabled {\n  background: #b8c7d9;\n  cursor: not-allowed;\n}\n.add-button[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  margin-right: 6px;\n}\n.empty[_ngcontent-%COMP%] {\n  text-align: center;\n  padding: 40px;\n  color: #7b879a;\n  background: #fff;\n  border: 1px dashed #d8e3f0;\n  border-radius: 12px;\n}\n.empty[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  margin-right: 6px;\n  font-size: 16px;\n}\n.empty.small[_ngcontent-%COMP%] {\n  padding: 22px;\n  font-size: 13px;\n}\n.alert[_ngcontent-%COMP%] {\n  background: #fff0f1;\n  border: 1px solid #ffd1d5;\n  color: #bc3d4a;\n  border-radius: 8px;\n  padding: 10px 14px;\n  font-size: 12px;\n  margin-bottom: 14px;\n}\n.alert[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  margin-right: 6px;\n}\n.cart[_ngcontent-%COMP%] {\n  background: #fff;\n  border: 1px solid #e3ebf5;\n  border-radius: 12px;\n  padding: 20px;\n  position: sticky;\n  top: 92px;\n}\n.cart-heading[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 14px;\n}\n.cart-heading[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 18px;\n  margin: 0;\n}\n.cart-heading[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  color: #2a7fd6;\n  margin-right: 6px;\n}\n.cart-heading[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  color: #7b879a;\n  font-size: 12px;\n}\n.cart-lines[_ngcontent-%COMP%] {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n}\n.cart-lines[_ngcontent-%COMP%]   li[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: 1fr auto;\n  grid-template-rows: auto auto;\n  gap: 8px 10px;\n  align-items: center;\n  padding: 12px 0;\n  border-top: 1px solid #edf2f8;\n}\n.line-info[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  display: block;\n  font-size: 13px;\n  font-weight: 600;\n}\n.line-info[_ngcontent-%COMP%]   small[_ngcontent-%COMP%] {\n  color: #7b879a;\n  font-size: 11px;\n}\n.qty[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  border: 1px solid #d8e3f0;\n  border-radius: 6px;\n  overflow: hidden;\n}\n.qty[_ngcontent-%COMP%]   button[_ngcontent-%COMP%] {\n  border: 0;\n  background: #f4f8fc;\n  width: 28px;\n  height: 28px;\n  color: #1f6fb5;\n}\n.qty[_ngcontent-%COMP%]   button[_ngcontent-%COMP%]:disabled {\n  color: #b8c7d9;\n  cursor: not-allowed;\n}\n.qty[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  min-width: 30px;\n  text-align: center;\n  font-size: 13px;\n  font-weight: 600;\n}\n.line-total[_ngcontent-%COMP%] {\n  text-align: right;\n  font-weight: 600;\n  font-size: 13px;\n}\n.remove[_ngcontent-%COMP%] {\n  border: 0;\n  background: transparent;\n  color: #98a2b1;\n  justify-self: end;\n}\n.remove[_ngcontent-%COMP%]:hover {\n  color: #c74a56;\n}\n.cart-lines[_ngcontent-%COMP%]   li[_ngcontent-%COMP%] {\n  grid-template-columns: 1fr auto auto;\n}\n.cart-lines[_ngcontent-%COMP%]   li[_ngcontent-%COMP%]   .remove[_ngcontent-%COMP%] {\n  grid-column: 3;\n  grid-row: 1;\n}\n.cart-lines[_ngcontent-%COMP%]   li[_ngcontent-%COMP%]   .line-info[_ngcontent-%COMP%] {\n  grid-column: 1;\n  grid-row: 1;\n}\n.cart-lines[_ngcontent-%COMP%]   li[_ngcontent-%COMP%]   .qty[_ngcontent-%COMP%] {\n  grid-column: 1;\n  grid-row: 2;\n  justify-self: start;\n}\n.cart-lines[_ngcontent-%COMP%]   li[_ngcontent-%COMP%]   .line-total[_ngcontent-%COMP%] {\n  grid-column: 2;\n  grid-row: 2;\n}\n.totals[_ngcontent-%COMP%] {\n  border-top: 1px solid #edf2f8;\n  padding-top: 12px;\n  margin-top: 4px;\n}\n.totals[_ngcontent-%COMP%]   div[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  font-size: 13px;\n  color: #5a6b84;\n  padding: 4px 0;\n}\n.totals[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  color: #17243b;\n}\n.totals[_ngcontent-%COMP%]   .grand[_ngcontent-%COMP%] {\n  border-top: 1px dashed #d8e3f0;\n  margin-top: 6px;\n  padding-top: 10px;\n  font-size: 15px;\n}\n.totals[_ngcontent-%COMP%]   .grand[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  color: #0c3b63;\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 18px;\n}\n.checkout[_ngcontent-%COMP%] {\n  margin-top: 16px;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n.checkout[_ngcontent-%COMP%]   label[_ngcontent-%COMP%] {\n  font-size: 12px;\n  font-weight: 600;\n  color: #4f6280;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.checkout[_ngcontent-%COMP%]   input[_ngcontent-%COMP%] {\n  border: 1px solid #d8e3f0;\n  border-radius: 7px;\n  padding: 10px 12px;\n  font-size: 13px;\n  outline: 0;\n}\n.checkout[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]:focus {\n  border-color: #2a7fd6;\n  box-shadow: 0 0 0 3px #2a7fd626;\n}\n.checkout[_ngcontent-%COMP%]   small[_ngcontent-%COMP%] {\n  color: #df5c66;\n  font-size: 11px;\n  font-weight: 400;\n}\n.cta-button[_ngcontent-%COMP%] {\n  border: 0;\n  border-radius: 8px;\n  background: #1f6fb5;\n  color: #fff;\n  padding: 13px;\n  font-size: 14px;\n  font-weight: 700;\n  box-shadow: 0 6px 14px #1f6fb538;\n}\n.cta-button[_ngcontent-%COMP%]:hover:not(:disabled) {\n  background: #0c3b63;\n}\n.cta-button[_ngcontent-%COMP%]:disabled {\n  opacity: .7;\n  cursor: wait;\n}\n.cta-button[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  margin-right: 6px;\n}\n.link-button[_ngcontent-%COMP%] {\n  border: 0;\n  background: transparent;\n  color: #7b879a;\n  font-size: 12px;\n  text-decoration: underline;\n}\n.confirmation[_ngcontent-%COMP%] {\n  padding-top: 40px;\n  padding-bottom: 40px;\n}\n.confirm-panel[_ngcontent-%COMP%] {\n  background: #fff;\n  border: 1px solid #e3ebf5;\n  border-radius: 14px;\n  padding: 36px;\n  max-width: 760px;\n  margin: 0 auto;\n  text-align: center;\n}\n.success-icon[_ngcontent-%COMP%] {\n  width: 64px;\n  height: 64px;\n  margin: 0 auto 14px;\n  border-radius: 50%;\n  background: #e7faf3;\n  color: #2fa876;\n  display: grid;\n  place-items: center;\n  font-size: 32px;\n}\n.confirm-panel[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  font-family: "Space Grotesk", sans-serif;\n  margin: 0 0 8px;\n  font-size: 24px;\n}\n.confirm-panel[_ngcontent-%COMP%]    > p[_ngcontent-%COMP%] {\n  color: #7b879a;\n  margin: 0 0 22px;\n}\n.order-table[_ngcontent-%COMP%] {\n  width: 100%;\n  border-collapse: collapse;\n  text-align: left;\n  font-size: 13px;\n  margin-bottom: 18px;\n}\n.order-table[_ngcontent-%COMP%]   th[_ngcontent-%COMP%] {\n  font-size: 10px;\n  letter-spacing: .6px;\n  color: #9ca5b4;\n  border-bottom: 1px solid #e3ebf5;\n  padding: 10px;\n}\n.order-table[_ngcontent-%COMP%]   td[_ngcontent-%COMP%] {\n  border-bottom: 1px solid #f0f4f9;\n  padding: 12px 10px;\n  color: #4f6280;\n}\n.order-table[_ngcontent-%COMP%]   .num[_ngcontent-%COMP%], \n.order-table[_ngcontent-%COMP%]   th.num[_ngcontent-%COMP%] {\n  text-align: right;\n}\n.confirm-total[_ngcontent-%COMP%] {\n  margin-bottom: 22px;\n  color: #4f6280;\n}\n.confirm-total[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  font-family: "Space Grotesk", sans-serif;\n  color: #0c3b63;\n  font-size: 18px;\n}\n.confirm-panel[_ngcontent-%COMP%]   .cta-button[_ngcontent-%COMP%] {\n  display: inline-block;\n  padding: 13px 26px;\n}\n.shop-footer[_ngcontent-%COMP%] {\n  text-align: center;\n  color: #98a6ba;\n  font-size: 12px;\n  padding: 24px;\n  border-top: 1px solid #e3ebf5;\n  background: #fff;\n}\n.shop-footer[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  padding: 0 8px;\n}\n@media (max-width: 960px) {\n  .shop-layout[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n  }\n  .cart[_ngcontent-%COMP%] {\n    position: static;\n  }\n  .search[_ngcontent-%COMP%] {\n    width: 100%;\n  }\n  .catalog-toolbar[_ngcontent-%COMP%] {\n    flex-direction: column;\n    align-items: stretch;\n  }\n}\n@media (max-width: 600px) {\n  .hero[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n    font-size: 26px;\n  }\n  .shop-nav[_ngcontent-%COMP%]   a[_ngcontent-%COMP%]:not(.admin-link)   span[_ngcontent-%COMP%]:not(.cart-count) {\n    display: none;\n  }\n  .shop-container[_ngcontent-%COMP%] {\n    padding: 0 16px;\n  }\n}\n/*# sourceMappingURL=shop.component.css.map */'] });
+    }, dependencies: [CommonModule, NgForOf, NgIf, FormsModule, \u0275NgNoValidate, DefaultValueAccessor, NgControlStatus, NgControlStatusGroup, NgModel, ReactiveFormsModule, FormGroupDirective, FormControlName, RouterLink, CurrencyPipe, DatePipe], styles: ['\n[_nghost-%COMP%] {\n  display: block;\n}\n.shop[_ngcontent-%COMP%] {\n  min-height: 100vh;\n  background: #f4f8fc;\n  color: #17243b;\n  font-family: "Inter", sans-serif;\n}\n.shop-container[_ngcontent-%COMP%] {\n  max-width: 1200px;\n  margin: 0 auto;\n  padding: 0 24px;\n}\na[_ngcontent-%COMP%] {\n  color: inherit;\n  text-decoration: none;\n}\n.eyebrow[_ngcontent-%COMP%] {\n  color: #2a7fd6;\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 1.4px;\n  margin: 0 0 12px;\n}\n.spin[_ngcontent-%COMP%] {\n  animation: _ngcontent-%COMP%_spin 1s linear infinite;\n  display: inline-block;\n}\n@keyframes _ngcontent-%COMP%_spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n.shop-header[_ngcontent-%COMP%] {\n  background: #0c3b63;\n  color: #fff;\n  position: sticky;\n  top: 0;\n  z-index: 10;\n  box-shadow: 0 2px 12px #0c3b6333;\n}\n.header-inner[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  height: 68px;\n}\n.shop-brand[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 11px;\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 19px;\n  font-weight: 700;\n}\n.shop-brand[_ngcontent-%COMP%]   small[_ngcontent-%COMP%] {\n  display: block;\n  font-family: "Inter", sans-serif;\n  font-size: 9px;\n  font-weight: 500;\n  letter-spacing: 1.4px;\n  color: #9cc8f0;\n  margin-top: 2px;\n}\n.brand-badge[_ngcontent-%COMP%] {\n  width: 38px;\n  height: 38px;\n  border-radius: 10px;\n  background: #3da0ff;\n  display: grid;\n  place-items: center;\n  font-size: 20px;\n}\n.shop-nav[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 22px;\n  font-size: 13px;\n}\n.shop-nav[_ngcontent-%COMP%]   a[_ngcontent-%COMP%] {\n  color: #d4e7fb;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n.shop-nav[_ngcontent-%COMP%]   a[_ngcontent-%COMP%]:hover {\n  color: #fff;\n}\n.cart-count[_ngcontent-%COMP%] {\n  background: #3da0ff;\n  color: #fff;\n  border-radius: 10px;\n  padding: 1px 7px;\n  font-size: 11px;\n  font-weight: 700;\n}\n.admin-link[_ngcontent-%COMP%] {\n  border: 1px solid #3f6a92;\n  border-radius: 6px;\n  padding: 7px 12px;\n}\n.hero[_ngcontent-%COMP%] {\n  background:\n    linear-gradient(\n      120deg,\n      #0c3b63 0%,\n      #1f6fb5 60%,\n      #3da0ff 100%);\n  color: #fff;\n  padding: 64px 0 72px;\n}\n.hero[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 38px;\n  line-height: 1.15;\n  letter-spacing: -.8px;\n  margin: 0 0 14px;\n  max-width: 680px;\n}\n.hero[_ngcontent-%COMP%]   .eyebrow[_ngcontent-%COMP%] {\n  color: #bfe0ff;\n}\n.hero-sub[_ngcontent-%COMP%] {\n  color: #d7ebff;\n  font-size: 15px;\n  max-width: 620px;\n  line-height: 1.6;\n  margin: 0 0 26px;\n}\n.hero-button[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  background: #fff;\n  color: #0c3b63;\n  border-radius: 8px;\n  padding: 12px 18px;\n  font-weight: 700;\n  font-size: 13px;\n}\n.shop-layout[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 360px;\n  gap: 28px;\n  padding-top: 32px;\n  padding-bottom: 32px;\n  align-items: start;\n}\n.catalog-toolbar[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  align-items: flex-end;\n  gap: 16px;\n  margin-bottom: 16px;\n}\n.catalog-toolbar[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 22px;\n  margin: 0 0 4px;\n}\n.catalog-toolbar[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  margin: 0;\n  color: #7b879a;\n  font-size: 12px;\n}\n.search[_ngcontent-%COMP%] {\n  width: 260px;\n  height: 40px;\n  border: 1px solid #d8e3f0;\n  border-radius: 8px;\n  background: #fff;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 0 12px;\n  color: #8fa0b6;\n}\n.search[_ngcontent-%COMP%]   input[_ngcontent-%COMP%] {\n  border: 0;\n  outline: 0;\n  width: 100%;\n  font-size: 13px;\n  color: #17243b;\n  background: transparent;\n}\n.chips[_ngcontent-%COMP%] {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-bottom: 22px;\n}\n.chips[_ngcontent-%COMP%]   button[_ngcontent-%COMP%] {\n  border: 1px solid #d8e3f0;\n  background: #fff;\n  color: #4f6280;\n  border-radius: 20px;\n  padding: 7px 14px;\n  font-size: 12px;\n  font-weight: 500;\n}\n.chips[_ngcontent-%COMP%]   button.active[_ngcontent-%COMP%] {\n  background: #1f6fb5;\n  border-color: #1f6fb5;\n  color: #fff;\n}\n.product-grid[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));\n  gap: 18px;\n}\n.product-card[_ngcontent-%COMP%] {\n  background: #fff;\n  border: 1px solid #e3ebf5;\n  border-radius: 12px;\n  overflow: hidden;\n  display: flex;\n  flex-direction: column;\n  transition: box-shadow .15s, transform .15s;\n}\n.product-card[_ngcontent-%COMP%]:hover {\n  box-shadow: 0 10px 24px #0c3b6318;\n  transform: translateY(-2px);\n}\n.product-visual[_ngcontent-%COMP%] {\n  height: 120px;\n  display: grid;\n  place-items: center;\n  background:\n    linear-gradient(\n      135deg,\n      #e6f2ff,\n      #cfe6fb);\n  color: #1f6fb5;\n  font-size: 44px;\n}\n.product-body[_ngcontent-%COMP%] {\n  padding: 16px;\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n}\n.product-category[_ngcontent-%COMP%] {\n  color: #2a7fd6;\n  font-size: 10px;\n  font-weight: 700;\n  letter-spacing: .8px;\n  text-transform: uppercase;\n}\n.product-body[_ngcontent-%COMP%]   h3[_ngcontent-%COMP%] {\n  font-size: 15px;\n  font-weight: 600;\n  margin: 6px 0 6px;\n  line-height: 1.35;\n}\n.supplier[_ngcontent-%COMP%] {\n  color: #7b879a;\n  font-size: 11px;\n  margin: 0 0 12px;\n}\n.supplier[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  margin-right: 4px;\n}\n.product-foot[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 14px;\n}\n.price[_ngcontent-%COMP%] {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 18px;\n  color: #0c3b63;\n}\n.stock[_ngcontent-%COMP%] {\n  font-size: 11px;\n  color: #2fa876;\n  background: #e9f9f2;\n  border-radius: 10px;\n  padding: 3px 9px;\n}\n.stock.low[_ngcontent-%COMP%] {\n  color: #b87420;\n  background: #fff5e7;\n}\n.add-button[_ngcontent-%COMP%] {\n  margin-top: auto;\n  border: 0;\n  border-radius: 8px;\n  background: #1f6fb5;\n  color: #fff;\n  padding: 10px;\n  font-size: 12px;\n  font-weight: 600;\n}\n.add-button[_ngcontent-%COMP%]:hover:not(:disabled) {\n  background: #0c3b63;\n}\n.add-button[_ngcontent-%COMP%]:disabled {\n  background: #b8c7d9;\n  cursor: not-allowed;\n}\n.add-button[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  margin-right: 6px;\n}\n.empty[_ngcontent-%COMP%] {\n  text-align: center;\n  padding: 40px;\n  color: #7b879a;\n  background: #fff;\n  border: 1px dashed #d8e3f0;\n  border-radius: 12px;\n}\n.empty[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  margin-right: 6px;\n  font-size: 16px;\n}\n.empty.small[_ngcontent-%COMP%] {\n  padding: 22px;\n  font-size: 13px;\n}\n.alert[_ngcontent-%COMP%] {\n  background: #fff0f1;\n  border: 1px solid #ffd1d5;\n  color: #bc3d4a;\n  border-radius: 8px;\n  padding: 10px 14px;\n  font-size: 12px;\n  margin-bottom: 14px;\n}\n.alert[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  margin-right: 6px;\n}\n.cart[_ngcontent-%COMP%] {\n  background: #fff;\n  border: 1px solid #e3ebf5;\n  border-radius: 12px;\n  padding: 20px;\n  position: sticky;\n  top: 92px;\n}\n.cart-heading[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 14px;\n}\n.cart-heading[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 18px;\n  margin: 0;\n}\n.cart-heading[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  color: #2a7fd6;\n  margin-right: 6px;\n}\n.cart-heading[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  color: #7b879a;\n  font-size: 12px;\n}\n.cart-lines[_ngcontent-%COMP%] {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n}\n.cart-lines[_ngcontent-%COMP%]   li[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: 1fr auto;\n  grid-template-rows: auto auto;\n  gap: 8px 10px;\n  align-items: center;\n  padding: 12px 0;\n  border-top: 1px solid #edf2f8;\n}\n.line-info[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  display: block;\n  font-size: 13px;\n  font-weight: 600;\n}\n.line-info[_ngcontent-%COMP%]   small[_ngcontent-%COMP%] {\n  color: #7b879a;\n  font-size: 11px;\n}\n.qty[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  border: 1px solid #d8e3f0;\n  border-radius: 6px;\n  overflow: hidden;\n}\n.qty[_ngcontent-%COMP%]   button[_ngcontent-%COMP%] {\n  border: 0;\n  background: #f4f8fc;\n  width: 28px;\n  height: 28px;\n  color: #1f6fb5;\n}\n.qty[_ngcontent-%COMP%]   button[_ngcontent-%COMP%]:disabled {\n  color: #b8c7d9;\n  cursor: not-allowed;\n}\n.qty[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  min-width: 30px;\n  text-align: center;\n  font-size: 13px;\n  font-weight: 600;\n}\n.line-total[_ngcontent-%COMP%] {\n  text-align: right;\n  font-weight: 600;\n  font-size: 13px;\n}\n.remove[_ngcontent-%COMP%] {\n  border: 0;\n  background: transparent;\n  color: #98a2b1;\n  justify-self: end;\n}\n.remove[_ngcontent-%COMP%]:hover {\n  color: #c74a56;\n}\n.cart-lines[_ngcontent-%COMP%]   li[_ngcontent-%COMP%] {\n  grid-template-columns: 1fr auto auto;\n}\n.cart-lines[_ngcontent-%COMP%]   li[_ngcontent-%COMP%]   .remove[_ngcontent-%COMP%] {\n  grid-column: 3;\n  grid-row: 1;\n}\n.cart-lines[_ngcontent-%COMP%]   li[_ngcontent-%COMP%]   .line-info[_ngcontent-%COMP%] {\n  grid-column: 1;\n  grid-row: 1;\n}\n.cart-lines[_ngcontent-%COMP%]   li[_ngcontent-%COMP%]   .qty[_ngcontent-%COMP%] {\n  grid-column: 1;\n  grid-row: 2;\n  justify-self: start;\n}\n.cart-lines[_ngcontent-%COMP%]   li[_ngcontent-%COMP%]   .line-total[_ngcontent-%COMP%] {\n  grid-column: 2;\n  grid-row: 2;\n}\n.totals[_ngcontent-%COMP%] {\n  border-top: 1px solid #edf2f8;\n  padding-top: 12px;\n  margin-top: 4px;\n}\n.totals[_ngcontent-%COMP%]   div[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  font-size: 13px;\n  color: #5a6b84;\n  padding: 4px 0;\n}\n.totals[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  color: #17243b;\n}\n.totals[_ngcontent-%COMP%]   .grand[_ngcontent-%COMP%] {\n  border-top: 1px dashed #d8e3f0;\n  margin-top: 6px;\n  padding-top: 10px;\n  font-size: 15px;\n}\n.totals[_ngcontent-%COMP%]   .grand[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  color: #0c3b63;\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 18px;\n}\n.checkout[_ngcontent-%COMP%] {\n  margin-top: 16px;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n.checkout[_ngcontent-%COMP%]   label[_ngcontent-%COMP%] {\n  font-size: 12px;\n  font-weight: 600;\n  color: #4f6280;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.checkout[_ngcontent-%COMP%]   input[_ngcontent-%COMP%] {\n  border: 1px solid #d8e3f0;\n  border-radius: 7px;\n  padding: 10px 12px;\n  font-size: 13px;\n  outline: 0;\n}\n.checkout[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]:focus {\n  border-color: #2a7fd6;\n  box-shadow: 0 0 0 3px #2a7fd626;\n}\n.checkout[_ngcontent-%COMP%]   small[_ngcontent-%COMP%] {\n  color: #df5c66;\n  font-size: 11px;\n  font-weight: 400;\n}\n.cta-button[_ngcontent-%COMP%] {\n  border: 0;\n  border-radius: 8px;\n  background: #1f6fb5;\n  color: #fff;\n  padding: 13px;\n  font-size: 14px;\n  font-weight: 700;\n  box-shadow: 0 6px 14px #1f6fb538;\n}\n.cta-button[_ngcontent-%COMP%]:hover:not(:disabled) {\n  background: #0c3b63;\n}\n.cta-button[_ngcontent-%COMP%]:disabled {\n  opacity: .7;\n  cursor: wait;\n}\n.cta-button[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  margin-right: 6px;\n}\n.link-button[_ngcontent-%COMP%] {\n  border: 0;\n  background: transparent;\n  color: #7b879a;\n  font-size: 12px;\n  text-decoration: underline;\n}\n.confirmation[_ngcontent-%COMP%] {\n  padding-top: 40px;\n  padding-bottom: 40px;\n}\n.confirm-panel[_ngcontent-%COMP%] {\n  background: #fff;\n  border: 1px solid #e3ebf5;\n  border-radius: 14px;\n  padding: 36px;\n  max-width: 760px;\n  margin: 0 auto;\n  text-align: center;\n}\n.success-icon[_ngcontent-%COMP%] {\n  width: 64px;\n  height: 64px;\n  margin: 0 auto 14px;\n  border-radius: 50%;\n  background: #e7faf3;\n  color: #2fa876;\n  display: grid;\n  place-items: center;\n  font-size: 32px;\n}\n.confirm-panel[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  font-family: "Space Grotesk", sans-serif;\n  margin: 0 0 8px;\n  font-size: 24px;\n}\n.confirm-panel[_ngcontent-%COMP%]    > p[_ngcontent-%COMP%] {\n  color: #7b879a;\n  margin: 0 0 22px;\n}\n.order-table[_ngcontent-%COMP%] {\n  width: 100%;\n  border-collapse: collapse;\n  text-align: left;\n  font-size: 13px;\n  margin-bottom: 18px;\n}\n.order-table[_ngcontent-%COMP%]   th[_ngcontent-%COMP%] {\n  font-size: 10px;\n  letter-spacing: .6px;\n  color: #9ca5b4;\n  border-bottom: 1px solid #e3ebf5;\n  padding: 10px;\n}\n.order-table[_ngcontent-%COMP%]   td[_ngcontent-%COMP%] {\n  border-bottom: 1px solid #f0f4f9;\n  padding: 12px 10px;\n  color: #4f6280;\n}\n.order-table[_ngcontent-%COMP%]   .num[_ngcontent-%COMP%], \n.order-table[_ngcontent-%COMP%]   th.num[_ngcontent-%COMP%] {\n  text-align: right;\n}\n.confirm-total[_ngcontent-%COMP%] {\n  margin-bottom: 22px;\n  color: #4f6280;\n}\n.confirm-total[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  font-family: "Space Grotesk", sans-serif;\n  color: #0c3b63;\n  font-size: 18px;\n}\n.confirm-panel[_ngcontent-%COMP%]   .cta-button[_ngcontent-%COMP%] {\n  display: inline-block;\n  padding: 13px 26px;\n}\n.shop-footer[_ngcontent-%COMP%] {\n  text-align: center;\n  color: #98a6ba;\n  font-size: 12px;\n  padding: 24px;\n  border-top: 1px solid #e3ebf5;\n  background: #fff;\n}\n.shop-footer[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  padding: 0 8px;\n}\n@media (max-width: 960px) {\n  .shop-layout[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n  }\n  .cart[_ngcontent-%COMP%] {\n    position: static;\n  }\n  .search[_ngcontent-%COMP%] {\n    width: 100%;\n  }\n  .catalog-toolbar[_ngcontent-%COMP%] {\n    flex-direction: column;\n    align-items: stretch;\n  }\n}\n@media (max-width: 600px) {\n  .hero[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n    font-size: 26px;\n  }\n  .shop-nav[_ngcontent-%COMP%]   a[_ngcontent-%COMP%]:not(.admin-link)   span[_ngcontent-%COMP%]:not(.cart-count) {\n    display: none;\n  }\n  .shop-container[_ngcontent-%COMP%] {\n    padding: 0 16px;\n  }\n}\n.account-link[_ngcontent-%COMP%] {\n  color: #d4e7fb;\n}\n.section-title[_ngcontent-%COMP%] {\n  margin: 0 0 20px;\n}\n.section-title[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 22px;\n  margin: 0 0 4px;\n}\n.section-title[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  margin: 0;\n  color: #7b879a;\n  font-size: 13px;\n}\n.account[_ngcontent-%COMP%] {\n  padding-top: 40px;\n  padding-bottom: 40px;\n}\n.account-grid[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 20px;\n}\n.auth-card[_ngcontent-%COMP%] {\n  background: #fff;\n  border: 1px solid #e3ebf5;\n  border-radius: 12px;\n  padding: 24px;\n  margin-bottom: 20px;\n}\n.auth-card[_ngcontent-%COMP%]   h3[_ngcontent-%COMP%] {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 17px;\n  margin: 0 0 16px;\n}\n.auth-card[_ngcontent-%COMP%]   h3[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  color: #2a7fd6;\n  margin-right: 6px;\n}\n.auth-note[_ngcontent-%COMP%] {\n  margin: 14px 0 0;\n  font-size: 12px;\n  color: #7b879a;\n}\n.form-stack[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n.form-stack[_ngcontent-%COMP%]   label[_ngcontent-%COMP%] {\n  font-size: 12px;\n  font-weight: 600;\n  color: #4f6280;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.form-stack[_ngcontent-%COMP%]   input[_ngcontent-%COMP%] {\n  border: 1px solid #d8e3f0;\n  border-radius: 7px;\n  padding: 10px 12px;\n  font-size: 13px;\n  outline: 0;\n}\n.form-stack[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]:focus {\n  border-color: #2a7fd6;\n  box-shadow: 0 0 0 3px #2a7fd626;\n}\n.form-stack[_ngcontent-%COMP%]   small[_ngcontent-%COMP%] {\n  color: #df5c66;\n  font-size: 11px;\n  font-weight: 400;\n}\n.alert.success[_ngcontent-%COMP%] {\n  background: #e9f9f2;\n  border-color: #bfeed9;\n  color: #22825a;\n}\n.profile-card[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 16px;\n}\n.profile-avatar[_ngcontent-%COMP%] {\n  width: 52px;\n  height: 52px;\n  border-radius: 50%;\n  background: #1f6fb5;\n  color: #fff;\n  display: grid;\n  place-items: center;\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 22px;\n  font-weight: 700;\n  flex-shrink: 0;\n}\n.profile-info[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  flex: 1;\n  font-size: 13px;\n  color: #4f6280;\n}\n.profile-info[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  font-size: 16px;\n  color: #17243b;\n}\n.profile-info[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  margin-right: 6px;\n  color: #8fa0b6;\n}\n.secondary-button[_ngcontent-%COMP%] {\n  border: 1px solid #d8e3f0;\n  background: #fff;\n  color: #4f6280;\n  border-radius: 8px;\n  padding: 10px 14px;\n  font-size: 13px;\n  font-weight: 600;\n}\n.secondary-button[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  margin-right: 6px;\n}\n.secondary-link[_ngcontent-%COMP%] {\n  color: #1f6fb5;\n  font-size: 13px;\n  font-weight: 600;\n}\n.confirm-actions[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 18px;\n  flex-wrap: wrap;\n}\n.history[_ngcontent-%COMP%] {\n  margin-bottom: 0;\n}\n.history-heading[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 14px;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.history-heading[_ngcontent-%COMP%]   h3[_ngcontent-%COMP%] {\n  margin: 0;\n}\n.history-heading[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  font-size: 12px;\n  color: #7b879a;\n}\n.table-scroll[_ngcontent-%COMP%] {\n  overflow-x: auto;\n}\n.table-scroll[_ngcontent-%COMP%]   .order-table[_ngcontent-%COMP%] {\n  min-width: 640px;\n}\n.order-table[_ngcontent-%COMP%]   td[_ngcontent-%COMP%] {\n  white-space: nowrap;\n}\n.ordering-as[_ngcontent-%COMP%] {\n  font-size: 13px;\n  color: #4f6280;\n  margin: 0;\n}\n.ordering-as[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  color: #2fa876;\n  margin-right: 4px;\n}\n.login-prompt[_ngcontent-%COMP%] {\n  text-align: center;\n  background: #f4f8fc;\n  border: 1px dashed #c9d8ea;\n  border-radius: 10px;\n  padding: 16px;\n  color: #4f6280;\n  font-size: 13px;\n}\n.login-prompt[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  font-size: 22px;\n  color: #8fa0b6;\n}\n.login-prompt[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  margin: 8px 0 12px;\n}\n.as-link[_ngcontent-%COMP%] {\n  display: block;\n  text-align: center;\n  text-decoration: none;\n}\n@media (max-width: 960px) {\n  .account-grid[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n  }\n}\n/*# sourceMappingURL=shop.component.css.map */'] });
   }
 };
 (() => {
@@ -45941,6 +46495,7 @@ var ShopComponent = class _ShopComponent {
       <a class="shop-brand" href="/"><span class="brand-badge"><i class="bi bi-water"></i></span><span>LautKita<small>Rental &amp; Shop</small></span></a>
       <nav class="shop-nav">
         <a href="#catalog">Katalog</a>
+        <a href="#akun" class="account-link"><i class="bi bi-person-circle"></i> {{ customer ? customer.name : 'Masuk / Daftar' }}</a>
         <a href="#cart" class="cart-link"><i class="bi bi-bag"></i> Keranjang <span class="cart-count" *ngIf="cartCount > 0">{{ cartCount }}</span></a>
         <a routerLink="/admin" class="admin-link"><i class="bi bi-speedometer2"></i> Admin</a>
       </nav>
@@ -45951,7 +46506,7 @@ var ShopComponent = class _ShopComponent {
     <div class="shop-container">
       <p class="eyebrow">PERLENGKAPAN MEMANCING TERPERCAYA</p>
       <h1>Siap melaut? Pesan perlengkapan pancing pilihanmu.</h1>
-      <p class="hero-sub">Joran, reel, senar, dan aksesori berkualitas dari supplier terpercaya. Pesan sekarang, ambil sesuai jadwal.</p>
+      <p class="hero-sub">Joran, reel, senar, dan aksesori berkualitas dari supplier terpercaya. Daftar akun, lalu pesan sekarang.</p>
       <a class="hero-button" href="#catalog"><i class="bi bi-arrow-down-circle"></i> Lihat katalog</a>
     </div>
   </section>
@@ -45961,7 +46516,7 @@ var ShopComponent = class _ShopComponent {
     <div class="confirm-panel">
       <div class="success-icon"><i class="bi bi-check2-circle"></i></div>
       <h2>Pesanan kamu berhasil dibuat</h2>
-      <p>Terima kasih! Simpan kode pesanan berikut untuk referensi.</p>
+      <p>Terima kasih! Pesanan juga tersimpan di Riwayat Pesanan pada Akun Saya.</p>
       <table class="order-table">
         <thead><tr><th>KODE</th><th>PRODUK</th><th>QTY</th><th class="num">TOTAL</th></tr></thead>
         <tbody>
@@ -45974,7 +46529,10 @@ var ShopComponent = class _ShopComponent {
         </tbody>
       </table>
       <div class="confirm-total">Total dibayar (termasuk PPN {{ ppnPercent }}%): <strong>{{ placedTotal | currency:'USD':'symbol':'1.2-2' }}</strong></div>
-      <button type="button" class="cta-button" (click)="startNewOrder()"><i class="bi bi-cart-plus"></i> Pesan lagi</button>
+      <div class="confirm-actions">
+        <button type="button" class="cta-button" (click)="startNewOrder()"><i class="bi bi-cart-plus"></i> Pesan lagi</button>
+        <a class="secondary-link" href="#akun">Lihat riwayat pesanan</a>
+      </div>
     </div>
   </section>
 
@@ -46050,28 +46608,120 @@ var ShopComponent = class _ShopComponent {
         <div class="grand"><span>Total</span><strong>{{ grandTotal | currency:'USD':'symbol':'1.2-2' }}</strong></div>
       </div>
 
-      <form class="checkout" *ngIf="cart.length > 0" [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
-        <label>Nama pemesan
-          <input formControlName="customerName" placeholder="Nama lengkap">
-          <small *ngIf="checkoutForm.controls.customerName.invalid && checkoutForm.controls.customerName.touched">Nama pemesan wajib diisi.</small>
-        </label>
-        <div class="alert" *ngIf="checkoutError"><i class="bi bi-exclamation-circle"></i> {{ checkoutError }}</div>
-        <button type="submit" class="cta-button" [disabled]="isCheckingOut">
-          <i class="bi" [class.bi-bag-check]="!isCheckingOut" [class.bi-arrow-repeat]="isCheckingOut" [class.spin]="isCheckingOut"></i>
-          {{ isCheckingOut ? 'Memproses...' : 'Buat pesanan' }}
-        </button>
+      <div class="checkout" *ngIf="cart.length > 0">
+        <ng-container *ngIf="customer; else loginPrompt">
+          <p class="ordering-as"><i class="bi bi-person-check"></i> Memesan sebagai <strong>{{ customer.name }}</strong></p>
+          <div class="alert" *ngIf="checkoutError"><i class="bi bi-exclamation-circle"></i> {{ checkoutError }}</div>
+          <button type="button" class="cta-button" (click)="placeOrder()" [disabled]="isCheckingOut">
+            <i class="bi" [class.bi-bag-check]="!isCheckingOut" [class.bi-arrow-repeat]="isCheckingOut" [class.spin]="isCheckingOut"></i>
+            {{ isCheckingOut ? 'Memproses...' : 'Buat pesanan' }}
+          </button>
+        </ng-container>
+        <ng-template #loginPrompt>
+          <div class="login-prompt">
+            <i class="bi bi-lock"></i>
+            <p>Masuk atau daftar akun terlebih dahulu untuk membuat pesanan.</p>
+            <a class="cta-button as-link" href="#akun">Ke Akun Saya</a>
+          </div>
+        </ng-template>
         <button type="button" class="link-button" (click)="clearCart()" [disabled]="isCheckingOut">Kosongkan keranjang</button>
-      </form>
+      </div>
     </aside>
   </div>
 
+  <!-- Akun Saya -->
+  <section class="account shop-container" id="akun" *ngIf="!placedOrders">
+    <div class="section-title">
+      <h2>Akun Saya</h2>
+      <p>Daftar atau masuk untuk memesan dan melihat riwayat pesanan.</p>
+    </div>
+
+    <div class="alert success" *ngIf="accountMessage"><i class="bi bi-check-circle"></i> {{ accountMessage }}</div>
+    <div class="alert" *ngIf="accountError"><i class="bi bi-exclamation-circle"></i> {{ accountError }}</div>
+
+    <!-- Belum login -->
+    <div class="account-grid" *ngIf="!customer">
+      <article class="auth-card">
+        <h3><i class="bi bi-person-plus"></i> Daftar akun baru</h3>
+        <form [formGroup]="registerForm" (ngSubmit)="register()" class="form-stack">
+          <label>Nama lengkap
+            <input formControlName="name" placeholder="Nama lengkap">
+            <small *ngIf="registerForm.controls.name.invalid && registerForm.controls.name.touched">Nama wajib diisi.</small>
+          </label>
+          <label>Email
+            <input type="email" formControlName="email" placeholder="nama@email.com">
+            <small *ngIf="registerForm.controls.email.invalid && registerForm.controls.email.touched">Masukkan email yang valid.</small>
+          </label>
+          <label>Nomor telepon (opsional)
+            <input formControlName="phone" placeholder="08xxxxxxxxxx">
+          </label>
+          <button type="submit" class="cta-button" [disabled]="isAccountBusy">
+            {{ isAccountBusy ? 'Memproses...' : 'Daftar' }}
+          </button>
+        </form>
+      </article>
+
+      <article class="auth-card">
+        <h3><i class="bi bi-box-arrow-in-right"></i> Sudah punya akun?</h3>
+        <form [formGroup]="loginForm" (ngSubmit)="login()" class="form-stack">
+          <label>Email terdaftar
+            <input type="email" formControlName="email" placeholder="nama@email.com">
+            <small *ngIf="loginForm.controls.email.invalid && loginForm.controls.email.touched">Masukkan email yang valid.</small>
+          </label>
+          <button type="submit" class="cta-button" [disabled]="isAccountBusy">
+            {{ isAccountBusy ? 'Memeriksa...' : 'Masuk' }}
+          </button>
+        </form>
+        <p class="auth-note">Akun demo: andi.rahman@example.com</p>
+      </article>
+    </div>
+
+    <!-- Sudah login -->
+    <div *ngIf="customer">
+      <article class="auth-card profile-card">
+        <div class="profile-avatar">{{ customer.name.charAt(0) }}</div>
+        <div class="profile-info">
+          <strong>{{ customer.name }}</strong>
+          <span><i class="bi bi-envelope"></i> {{ customer.email }}</span>
+          <span *ngIf="customer.phone"><i class="bi bi-telephone"></i> {{ customer.phone }}</span>
+        </div>
+        <button type="button" class="secondary-button" (click)="logout()"><i class="bi bi-box-arrow-right"></i> Keluar</button>
+      </article>
+
+      <article class="auth-card history">
+        <div class="history-heading">
+          <h3><i class="bi bi-receipt"></i> Riwayat pesanan</h3>
+          <span *ngIf="orders.length > 0">{{ orders.length }} transaksi \xB7 Total {{ orderTotal | currency:'USD':'symbol':'1.2-2' }}</span>
+        </div>
+        <div class="empty small" *ngIf="isOrdersLoading"><i class="bi bi-arrow-repeat spin"></i> Memuat riwayat...</div>
+        <div class="empty small" *ngIf="!isOrdersLoading && orders.length === 0"><i class="bi bi-inbox"></i> Belum ada pesanan. Yuk, pilih perlengkapan di katalog.</div>
+        <div class="table-scroll" *ngIf="orders.length > 0">
+          <table class="order-table">
+            <thead><tr><th>KODE</th><th>TANGGAL</th><th>PRODUK</th><th>QTY</th><th class="num">SUBTOTAL</th><th class="num">PPN</th><th class="num">TOTAL</th></tr></thead>
+            <tbody>
+              <tr *ngFor="let order of orders">
+                <td><strong>{{ order.transactionCode }}</strong></td>
+                <td>{{ order.transactionDate | date:'dd MMM yyyy' }}</td>
+                <td>{{ order.toolName }}</td>
+                <td>{{ order.quantity }}</td>
+                <td class="num">{{ order.subtotal | currency:'USD':'symbol':'1.2-2' }}</td>
+                <td class="num">{{ order.ppnAmount | currency:'USD':'symbol':'1.2-2' }}</td>
+                <td class="num"><strong>{{ order.grandTotal | currency:'USD':'symbol':'1.2-2' }}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <footer class="shop-footer">\xA9 LautKita Rental &amp; Shop <span>\u2022</span> Harga sudah termasuk PPN {{ ppnPercent }}% pada setiap transaksi.</footer>
 </div>
-`, styles: ['/* src/app/shop/shop.component.css */\n:host {\n  display: block;\n}\n.shop {\n  min-height: 100vh;\n  background: #f4f8fc;\n  color: #17243b;\n  font-family: "Inter", sans-serif;\n}\n.shop-container {\n  max-width: 1200px;\n  margin: 0 auto;\n  padding: 0 24px;\n}\na {\n  color: inherit;\n  text-decoration: none;\n}\n.eyebrow {\n  color: #2a7fd6;\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 1.4px;\n  margin: 0 0 12px;\n}\n.spin {\n  animation: spin 1s linear infinite;\n  display: inline-block;\n}\n@keyframes spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n.shop-header {\n  background: #0c3b63;\n  color: #fff;\n  position: sticky;\n  top: 0;\n  z-index: 10;\n  box-shadow: 0 2px 12px #0c3b6333;\n}\n.header-inner {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  height: 68px;\n}\n.shop-brand {\n  display: flex;\n  align-items: center;\n  gap: 11px;\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 19px;\n  font-weight: 700;\n}\n.shop-brand small {\n  display: block;\n  font-family: "Inter", sans-serif;\n  font-size: 9px;\n  font-weight: 500;\n  letter-spacing: 1.4px;\n  color: #9cc8f0;\n  margin-top: 2px;\n}\n.brand-badge {\n  width: 38px;\n  height: 38px;\n  border-radius: 10px;\n  background: #3da0ff;\n  display: grid;\n  place-items: center;\n  font-size: 20px;\n}\n.shop-nav {\n  display: flex;\n  align-items: center;\n  gap: 22px;\n  font-size: 13px;\n}\n.shop-nav a {\n  color: #d4e7fb;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n.shop-nav a:hover {\n  color: #fff;\n}\n.cart-count {\n  background: #3da0ff;\n  color: #fff;\n  border-radius: 10px;\n  padding: 1px 7px;\n  font-size: 11px;\n  font-weight: 700;\n}\n.admin-link {\n  border: 1px solid #3f6a92;\n  border-radius: 6px;\n  padding: 7px 12px;\n}\n.hero {\n  background:\n    linear-gradient(\n      120deg,\n      #0c3b63 0%,\n      #1f6fb5 60%,\n      #3da0ff 100%);\n  color: #fff;\n  padding: 64px 0 72px;\n}\n.hero h1 {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 38px;\n  line-height: 1.15;\n  letter-spacing: -.8px;\n  margin: 0 0 14px;\n  max-width: 680px;\n}\n.hero .eyebrow {\n  color: #bfe0ff;\n}\n.hero-sub {\n  color: #d7ebff;\n  font-size: 15px;\n  max-width: 620px;\n  line-height: 1.6;\n  margin: 0 0 26px;\n}\n.hero-button {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  background: #fff;\n  color: #0c3b63;\n  border-radius: 8px;\n  padding: 12px 18px;\n  font-weight: 700;\n  font-size: 13px;\n}\n.shop-layout {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 360px;\n  gap: 28px;\n  padding-top: 32px;\n  padding-bottom: 32px;\n  align-items: start;\n}\n.catalog-toolbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: flex-end;\n  gap: 16px;\n  margin-bottom: 16px;\n}\n.catalog-toolbar h2 {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 22px;\n  margin: 0 0 4px;\n}\n.catalog-toolbar p {\n  margin: 0;\n  color: #7b879a;\n  font-size: 12px;\n}\n.search {\n  width: 260px;\n  height: 40px;\n  border: 1px solid #d8e3f0;\n  border-radius: 8px;\n  background: #fff;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 0 12px;\n  color: #8fa0b6;\n}\n.search input {\n  border: 0;\n  outline: 0;\n  width: 100%;\n  font-size: 13px;\n  color: #17243b;\n  background: transparent;\n}\n.chips {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-bottom: 22px;\n}\n.chips button {\n  border: 1px solid #d8e3f0;\n  background: #fff;\n  color: #4f6280;\n  border-radius: 20px;\n  padding: 7px 14px;\n  font-size: 12px;\n  font-weight: 500;\n}\n.chips button.active {\n  background: #1f6fb5;\n  border-color: #1f6fb5;\n  color: #fff;\n}\n.product-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));\n  gap: 18px;\n}\n.product-card {\n  background: #fff;\n  border: 1px solid #e3ebf5;\n  border-radius: 12px;\n  overflow: hidden;\n  display: flex;\n  flex-direction: column;\n  transition: box-shadow .15s, transform .15s;\n}\n.product-card:hover {\n  box-shadow: 0 10px 24px #0c3b6318;\n  transform: translateY(-2px);\n}\n.product-visual {\n  height: 120px;\n  display: grid;\n  place-items: center;\n  background:\n    linear-gradient(\n      135deg,\n      #e6f2ff,\n      #cfe6fb);\n  color: #1f6fb5;\n  font-size: 44px;\n}\n.product-body {\n  padding: 16px;\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n}\n.product-category {\n  color: #2a7fd6;\n  font-size: 10px;\n  font-weight: 700;\n  letter-spacing: .8px;\n  text-transform: uppercase;\n}\n.product-body h3 {\n  font-size: 15px;\n  font-weight: 600;\n  margin: 6px 0 6px;\n  line-height: 1.35;\n}\n.supplier {\n  color: #7b879a;\n  font-size: 11px;\n  margin: 0 0 12px;\n}\n.supplier i {\n  margin-right: 4px;\n}\n.product-foot {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 14px;\n}\n.price {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 18px;\n  color: #0c3b63;\n}\n.stock {\n  font-size: 11px;\n  color: #2fa876;\n  background: #e9f9f2;\n  border-radius: 10px;\n  padding: 3px 9px;\n}\n.stock.low {\n  color: #b87420;\n  background: #fff5e7;\n}\n.add-button {\n  margin-top: auto;\n  border: 0;\n  border-radius: 8px;\n  background: #1f6fb5;\n  color: #fff;\n  padding: 10px;\n  font-size: 12px;\n  font-weight: 600;\n}\n.add-button:hover:not(:disabled) {\n  background: #0c3b63;\n}\n.add-button:disabled {\n  background: #b8c7d9;\n  cursor: not-allowed;\n}\n.add-button i {\n  margin-right: 6px;\n}\n.empty {\n  text-align: center;\n  padding: 40px;\n  color: #7b879a;\n  background: #fff;\n  border: 1px dashed #d8e3f0;\n  border-radius: 12px;\n}\n.empty i {\n  margin-right: 6px;\n  font-size: 16px;\n}\n.empty.small {\n  padding: 22px;\n  font-size: 13px;\n}\n.alert {\n  background: #fff0f1;\n  border: 1px solid #ffd1d5;\n  color: #bc3d4a;\n  border-radius: 8px;\n  padding: 10px 14px;\n  font-size: 12px;\n  margin-bottom: 14px;\n}\n.alert i {\n  margin-right: 6px;\n}\n.cart {\n  background: #fff;\n  border: 1px solid #e3ebf5;\n  border-radius: 12px;\n  padding: 20px;\n  position: sticky;\n  top: 92px;\n}\n.cart-heading {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 14px;\n}\n.cart-heading h2 {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 18px;\n  margin: 0;\n}\n.cart-heading h2 i {\n  color: #2a7fd6;\n  margin-right: 6px;\n}\n.cart-heading span {\n  color: #7b879a;\n  font-size: 12px;\n}\n.cart-lines {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n}\n.cart-lines li {\n  display: grid;\n  grid-template-columns: 1fr auto;\n  grid-template-rows: auto auto;\n  gap: 8px 10px;\n  align-items: center;\n  padding: 12px 0;\n  border-top: 1px solid #edf2f8;\n}\n.line-info strong {\n  display: block;\n  font-size: 13px;\n  font-weight: 600;\n}\n.line-info small {\n  color: #7b879a;\n  font-size: 11px;\n}\n.qty {\n  display: flex;\n  align-items: center;\n  border: 1px solid #d8e3f0;\n  border-radius: 6px;\n  overflow: hidden;\n}\n.qty button {\n  border: 0;\n  background: #f4f8fc;\n  width: 28px;\n  height: 28px;\n  color: #1f6fb5;\n}\n.qty button:disabled {\n  color: #b8c7d9;\n  cursor: not-allowed;\n}\n.qty span {\n  min-width: 30px;\n  text-align: center;\n  font-size: 13px;\n  font-weight: 600;\n}\n.line-total {\n  text-align: right;\n  font-weight: 600;\n  font-size: 13px;\n}\n.remove {\n  border: 0;\n  background: transparent;\n  color: #98a2b1;\n  justify-self: end;\n}\n.remove:hover {\n  color: #c74a56;\n}\n.cart-lines li {\n  grid-template-columns: 1fr auto auto;\n}\n.cart-lines li .remove {\n  grid-column: 3;\n  grid-row: 1;\n}\n.cart-lines li .line-info {\n  grid-column: 1;\n  grid-row: 1;\n}\n.cart-lines li .qty {\n  grid-column: 1;\n  grid-row: 2;\n  justify-self: start;\n}\n.cart-lines li .line-total {\n  grid-column: 2;\n  grid-row: 2;\n}\n.totals {\n  border-top: 1px solid #edf2f8;\n  padding-top: 12px;\n  margin-top: 4px;\n}\n.totals div {\n  display: flex;\n  justify-content: space-between;\n  font-size: 13px;\n  color: #5a6b84;\n  padding: 4px 0;\n}\n.totals strong {\n  color: #17243b;\n}\n.totals .grand {\n  border-top: 1px dashed #d8e3f0;\n  margin-top: 6px;\n  padding-top: 10px;\n  font-size: 15px;\n}\n.totals .grand strong {\n  color: #0c3b63;\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 18px;\n}\n.checkout {\n  margin-top: 16px;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n.checkout label {\n  font-size: 12px;\n  font-weight: 600;\n  color: #4f6280;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.checkout input {\n  border: 1px solid #d8e3f0;\n  border-radius: 7px;\n  padding: 10px 12px;\n  font-size: 13px;\n  outline: 0;\n}\n.checkout input:focus {\n  border-color: #2a7fd6;\n  box-shadow: 0 0 0 3px #2a7fd626;\n}\n.checkout small {\n  color: #df5c66;\n  font-size: 11px;\n  font-weight: 400;\n}\n.cta-button {\n  border: 0;\n  border-radius: 8px;\n  background: #1f6fb5;\n  color: #fff;\n  padding: 13px;\n  font-size: 14px;\n  font-weight: 700;\n  box-shadow: 0 6px 14px #1f6fb538;\n}\n.cta-button:hover:not(:disabled) {\n  background: #0c3b63;\n}\n.cta-button:disabled {\n  opacity: .7;\n  cursor: wait;\n}\n.cta-button i {\n  margin-right: 6px;\n}\n.link-button {\n  border: 0;\n  background: transparent;\n  color: #7b879a;\n  font-size: 12px;\n  text-decoration: underline;\n}\n.confirmation {\n  padding-top: 40px;\n  padding-bottom: 40px;\n}\n.confirm-panel {\n  background: #fff;\n  border: 1px solid #e3ebf5;\n  border-radius: 14px;\n  padding: 36px;\n  max-width: 760px;\n  margin: 0 auto;\n  text-align: center;\n}\n.success-icon {\n  width: 64px;\n  height: 64px;\n  margin: 0 auto 14px;\n  border-radius: 50%;\n  background: #e7faf3;\n  color: #2fa876;\n  display: grid;\n  place-items: center;\n  font-size: 32px;\n}\n.confirm-panel h2 {\n  font-family: "Space Grotesk", sans-serif;\n  margin: 0 0 8px;\n  font-size: 24px;\n}\n.confirm-panel > p {\n  color: #7b879a;\n  margin: 0 0 22px;\n}\n.order-table {\n  width: 100%;\n  border-collapse: collapse;\n  text-align: left;\n  font-size: 13px;\n  margin-bottom: 18px;\n}\n.order-table th {\n  font-size: 10px;\n  letter-spacing: .6px;\n  color: #9ca5b4;\n  border-bottom: 1px solid #e3ebf5;\n  padding: 10px;\n}\n.order-table td {\n  border-bottom: 1px solid #f0f4f9;\n  padding: 12px 10px;\n  color: #4f6280;\n}\n.order-table .num,\n.order-table th.num {\n  text-align: right;\n}\n.confirm-total {\n  margin-bottom: 22px;\n  color: #4f6280;\n}\n.confirm-total strong {\n  font-family: "Space Grotesk", sans-serif;\n  color: #0c3b63;\n  font-size: 18px;\n}\n.confirm-panel .cta-button {\n  display: inline-block;\n  padding: 13px 26px;\n}\n.shop-footer {\n  text-align: center;\n  color: #98a6ba;\n  font-size: 12px;\n  padding: 24px;\n  border-top: 1px solid #e3ebf5;\n  background: #fff;\n}\n.shop-footer span {\n  padding: 0 8px;\n}\n@media (max-width: 960px) {\n  .shop-layout {\n    grid-template-columns: 1fr;\n  }\n  .cart {\n    position: static;\n  }\n  .search {\n    width: 100%;\n  }\n  .catalog-toolbar {\n    flex-direction: column;\n    align-items: stretch;\n  }\n}\n@media (max-width: 600px) {\n  .hero h1 {\n    font-size: 26px;\n  }\n  .shop-nav a:not(.admin-link) span:not(.cart-count) {\n    display: none;\n  }\n  .shop-container {\n    padding: 0 16px;\n  }\n}\n/*# sourceMappingURL=shop.component.css.map */\n'] }]
+`, styles: ['/* src/app/shop/shop.component.css */\n:host {\n  display: block;\n}\n.shop {\n  min-height: 100vh;\n  background: #f4f8fc;\n  color: #17243b;\n  font-family: "Inter", sans-serif;\n}\n.shop-container {\n  max-width: 1200px;\n  margin: 0 auto;\n  padding: 0 24px;\n}\na {\n  color: inherit;\n  text-decoration: none;\n}\n.eyebrow {\n  color: #2a7fd6;\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 1.4px;\n  margin: 0 0 12px;\n}\n.spin {\n  animation: spin 1s linear infinite;\n  display: inline-block;\n}\n@keyframes spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n.shop-header {\n  background: #0c3b63;\n  color: #fff;\n  position: sticky;\n  top: 0;\n  z-index: 10;\n  box-shadow: 0 2px 12px #0c3b6333;\n}\n.header-inner {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  height: 68px;\n}\n.shop-brand {\n  display: flex;\n  align-items: center;\n  gap: 11px;\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 19px;\n  font-weight: 700;\n}\n.shop-brand small {\n  display: block;\n  font-family: "Inter", sans-serif;\n  font-size: 9px;\n  font-weight: 500;\n  letter-spacing: 1.4px;\n  color: #9cc8f0;\n  margin-top: 2px;\n}\n.brand-badge {\n  width: 38px;\n  height: 38px;\n  border-radius: 10px;\n  background: #3da0ff;\n  display: grid;\n  place-items: center;\n  font-size: 20px;\n}\n.shop-nav {\n  display: flex;\n  align-items: center;\n  gap: 22px;\n  font-size: 13px;\n}\n.shop-nav a {\n  color: #d4e7fb;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n.shop-nav a:hover {\n  color: #fff;\n}\n.cart-count {\n  background: #3da0ff;\n  color: #fff;\n  border-radius: 10px;\n  padding: 1px 7px;\n  font-size: 11px;\n  font-weight: 700;\n}\n.admin-link {\n  border: 1px solid #3f6a92;\n  border-radius: 6px;\n  padding: 7px 12px;\n}\n.hero {\n  background:\n    linear-gradient(\n      120deg,\n      #0c3b63 0%,\n      #1f6fb5 60%,\n      #3da0ff 100%);\n  color: #fff;\n  padding: 64px 0 72px;\n}\n.hero h1 {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 38px;\n  line-height: 1.15;\n  letter-spacing: -.8px;\n  margin: 0 0 14px;\n  max-width: 680px;\n}\n.hero .eyebrow {\n  color: #bfe0ff;\n}\n.hero-sub {\n  color: #d7ebff;\n  font-size: 15px;\n  max-width: 620px;\n  line-height: 1.6;\n  margin: 0 0 26px;\n}\n.hero-button {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  background: #fff;\n  color: #0c3b63;\n  border-radius: 8px;\n  padding: 12px 18px;\n  font-weight: 700;\n  font-size: 13px;\n}\n.shop-layout {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 360px;\n  gap: 28px;\n  padding-top: 32px;\n  padding-bottom: 32px;\n  align-items: start;\n}\n.catalog-toolbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: flex-end;\n  gap: 16px;\n  margin-bottom: 16px;\n}\n.catalog-toolbar h2 {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 22px;\n  margin: 0 0 4px;\n}\n.catalog-toolbar p {\n  margin: 0;\n  color: #7b879a;\n  font-size: 12px;\n}\n.search {\n  width: 260px;\n  height: 40px;\n  border: 1px solid #d8e3f0;\n  border-radius: 8px;\n  background: #fff;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 0 12px;\n  color: #8fa0b6;\n}\n.search input {\n  border: 0;\n  outline: 0;\n  width: 100%;\n  font-size: 13px;\n  color: #17243b;\n  background: transparent;\n}\n.chips {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-bottom: 22px;\n}\n.chips button {\n  border: 1px solid #d8e3f0;\n  background: #fff;\n  color: #4f6280;\n  border-radius: 20px;\n  padding: 7px 14px;\n  font-size: 12px;\n  font-weight: 500;\n}\n.chips button.active {\n  background: #1f6fb5;\n  border-color: #1f6fb5;\n  color: #fff;\n}\n.product-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));\n  gap: 18px;\n}\n.product-card {\n  background: #fff;\n  border: 1px solid #e3ebf5;\n  border-radius: 12px;\n  overflow: hidden;\n  display: flex;\n  flex-direction: column;\n  transition: box-shadow .15s, transform .15s;\n}\n.product-card:hover {\n  box-shadow: 0 10px 24px #0c3b6318;\n  transform: translateY(-2px);\n}\n.product-visual {\n  height: 120px;\n  display: grid;\n  place-items: center;\n  background:\n    linear-gradient(\n      135deg,\n      #e6f2ff,\n      #cfe6fb);\n  color: #1f6fb5;\n  font-size: 44px;\n}\n.product-body {\n  padding: 16px;\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n}\n.product-category {\n  color: #2a7fd6;\n  font-size: 10px;\n  font-weight: 700;\n  letter-spacing: .8px;\n  text-transform: uppercase;\n}\n.product-body h3 {\n  font-size: 15px;\n  font-weight: 600;\n  margin: 6px 0 6px;\n  line-height: 1.35;\n}\n.supplier {\n  color: #7b879a;\n  font-size: 11px;\n  margin: 0 0 12px;\n}\n.supplier i {\n  margin-right: 4px;\n}\n.product-foot {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 14px;\n}\n.price {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 18px;\n  color: #0c3b63;\n}\n.stock {\n  font-size: 11px;\n  color: #2fa876;\n  background: #e9f9f2;\n  border-radius: 10px;\n  padding: 3px 9px;\n}\n.stock.low {\n  color: #b87420;\n  background: #fff5e7;\n}\n.add-button {\n  margin-top: auto;\n  border: 0;\n  border-radius: 8px;\n  background: #1f6fb5;\n  color: #fff;\n  padding: 10px;\n  font-size: 12px;\n  font-weight: 600;\n}\n.add-button:hover:not(:disabled) {\n  background: #0c3b63;\n}\n.add-button:disabled {\n  background: #b8c7d9;\n  cursor: not-allowed;\n}\n.add-button i {\n  margin-right: 6px;\n}\n.empty {\n  text-align: center;\n  padding: 40px;\n  color: #7b879a;\n  background: #fff;\n  border: 1px dashed #d8e3f0;\n  border-radius: 12px;\n}\n.empty i {\n  margin-right: 6px;\n  font-size: 16px;\n}\n.empty.small {\n  padding: 22px;\n  font-size: 13px;\n}\n.alert {\n  background: #fff0f1;\n  border: 1px solid #ffd1d5;\n  color: #bc3d4a;\n  border-radius: 8px;\n  padding: 10px 14px;\n  font-size: 12px;\n  margin-bottom: 14px;\n}\n.alert i {\n  margin-right: 6px;\n}\n.cart {\n  background: #fff;\n  border: 1px solid #e3ebf5;\n  border-radius: 12px;\n  padding: 20px;\n  position: sticky;\n  top: 92px;\n}\n.cart-heading {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 14px;\n}\n.cart-heading h2 {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 18px;\n  margin: 0;\n}\n.cart-heading h2 i {\n  color: #2a7fd6;\n  margin-right: 6px;\n}\n.cart-heading span {\n  color: #7b879a;\n  font-size: 12px;\n}\n.cart-lines {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n}\n.cart-lines li {\n  display: grid;\n  grid-template-columns: 1fr auto;\n  grid-template-rows: auto auto;\n  gap: 8px 10px;\n  align-items: center;\n  padding: 12px 0;\n  border-top: 1px solid #edf2f8;\n}\n.line-info strong {\n  display: block;\n  font-size: 13px;\n  font-weight: 600;\n}\n.line-info small {\n  color: #7b879a;\n  font-size: 11px;\n}\n.qty {\n  display: flex;\n  align-items: center;\n  border: 1px solid #d8e3f0;\n  border-radius: 6px;\n  overflow: hidden;\n}\n.qty button {\n  border: 0;\n  background: #f4f8fc;\n  width: 28px;\n  height: 28px;\n  color: #1f6fb5;\n}\n.qty button:disabled {\n  color: #b8c7d9;\n  cursor: not-allowed;\n}\n.qty span {\n  min-width: 30px;\n  text-align: center;\n  font-size: 13px;\n  font-weight: 600;\n}\n.line-total {\n  text-align: right;\n  font-weight: 600;\n  font-size: 13px;\n}\n.remove {\n  border: 0;\n  background: transparent;\n  color: #98a2b1;\n  justify-self: end;\n}\n.remove:hover {\n  color: #c74a56;\n}\n.cart-lines li {\n  grid-template-columns: 1fr auto auto;\n}\n.cart-lines li .remove {\n  grid-column: 3;\n  grid-row: 1;\n}\n.cart-lines li .line-info {\n  grid-column: 1;\n  grid-row: 1;\n}\n.cart-lines li .qty {\n  grid-column: 1;\n  grid-row: 2;\n  justify-self: start;\n}\n.cart-lines li .line-total {\n  grid-column: 2;\n  grid-row: 2;\n}\n.totals {\n  border-top: 1px solid #edf2f8;\n  padding-top: 12px;\n  margin-top: 4px;\n}\n.totals div {\n  display: flex;\n  justify-content: space-between;\n  font-size: 13px;\n  color: #5a6b84;\n  padding: 4px 0;\n}\n.totals strong {\n  color: #17243b;\n}\n.totals .grand {\n  border-top: 1px dashed #d8e3f0;\n  margin-top: 6px;\n  padding-top: 10px;\n  font-size: 15px;\n}\n.totals .grand strong {\n  color: #0c3b63;\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 18px;\n}\n.checkout {\n  margin-top: 16px;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n.checkout label {\n  font-size: 12px;\n  font-weight: 600;\n  color: #4f6280;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.checkout input {\n  border: 1px solid #d8e3f0;\n  border-radius: 7px;\n  padding: 10px 12px;\n  font-size: 13px;\n  outline: 0;\n}\n.checkout input:focus {\n  border-color: #2a7fd6;\n  box-shadow: 0 0 0 3px #2a7fd626;\n}\n.checkout small {\n  color: #df5c66;\n  font-size: 11px;\n  font-weight: 400;\n}\n.cta-button {\n  border: 0;\n  border-radius: 8px;\n  background: #1f6fb5;\n  color: #fff;\n  padding: 13px;\n  font-size: 14px;\n  font-weight: 700;\n  box-shadow: 0 6px 14px #1f6fb538;\n}\n.cta-button:hover:not(:disabled) {\n  background: #0c3b63;\n}\n.cta-button:disabled {\n  opacity: .7;\n  cursor: wait;\n}\n.cta-button i {\n  margin-right: 6px;\n}\n.link-button {\n  border: 0;\n  background: transparent;\n  color: #7b879a;\n  font-size: 12px;\n  text-decoration: underline;\n}\n.confirmation {\n  padding-top: 40px;\n  padding-bottom: 40px;\n}\n.confirm-panel {\n  background: #fff;\n  border: 1px solid #e3ebf5;\n  border-radius: 14px;\n  padding: 36px;\n  max-width: 760px;\n  margin: 0 auto;\n  text-align: center;\n}\n.success-icon {\n  width: 64px;\n  height: 64px;\n  margin: 0 auto 14px;\n  border-radius: 50%;\n  background: #e7faf3;\n  color: #2fa876;\n  display: grid;\n  place-items: center;\n  font-size: 32px;\n}\n.confirm-panel h2 {\n  font-family: "Space Grotesk", sans-serif;\n  margin: 0 0 8px;\n  font-size: 24px;\n}\n.confirm-panel > p {\n  color: #7b879a;\n  margin: 0 0 22px;\n}\n.order-table {\n  width: 100%;\n  border-collapse: collapse;\n  text-align: left;\n  font-size: 13px;\n  margin-bottom: 18px;\n}\n.order-table th {\n  font-size: 10px;\n  letter-spacing: .6px;\n  color: #9ca5b4;\n  border-bottom: 1px solid #e3ebf5;\n  padding: 10px;\n}\n.order-table td {\n  border-bottom: 1px solid #f0f4f9;\n  padding: 12px 10px;\n  color: #4f6280;\n}\n.order-table .num,\n.order-table th.num {\n  text-align: right;\n}\n.confirm-total {\n  margin-bottom: 22px;\n  color: #4f6280;\n}\n.confirm-total strong {\n  font-family: "Space Grotesk", sans-serif;\n  color: #0c3b63;\n  font-size: 18px;\n}\n.confirm-panel .cta-button {\n  display: inline-block;\n  padding: 13px 26px;\n}\n.shop-footer {\n  text-align: center;\n  color: #98a6ba;\n  font-size: 12px;\n  padding: 24px;\n  border-top: 1px solid #e3ebf5;\n  background: #fff;\n}\n.shop-footer span {\n  padding: 0 8px;\n}\n@media (max-width: 960px) {\n  .shop-layout {\n    grid-template-columns: 1fr;\n  }\n  .cart {\n    position: static;\n  }\n  .search {\n    width: 100%;\n  }\n  .catalog-toolbar {\n    flex-direction: column;\n    align-items: stretch;\n  }\n}\n@media (max-width: 600px) {\n  .hero h1 {\n    font-size: 26px;\n  }\n  .shop-nav a:not(.admin-link) span:not(.cart-count) {\n    display: none;\n  }\n  .shop-container {\n    padding: 0 16px;\n  }\n}\n.account-link {\n  color: #d4e7fb;\n}\n.section-title {\n  margin: 0 0 20px;\n}\n.section-title h2 {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 22px;\n  margin: 0 0 4px;\n}\n.section-title p {\n  margin: 0;\n  color: #7b879a;\n  font-size: 13px;\n}\n.account {\n  padding-top: 40px;\n  padding-bottom: 40px;\n}\n.account-grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 20px;\n}\n.auth-card {\n  background: #fff;\n  border: 1px solid #e3ebf5;\n  border-radius: 12px;\n  padding: 24px;\n  margin-bottom: 20px;\n}\n.auth-card h3 {\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 17px;\n  margin: 0 0 16px;\n}\n.auth-card h3 i {\n  color: #2a7fd6;\n  margin-right: 6px;\n}\n.auth-note {\n  margin: 14px 0 0;\n  font-size: 12px;\n  color: #7b879a;\n}\n.form-stack {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n.form-stack label {\n  font-size: 12px;\n  font-weight: 600;\n  color: #4f6280;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.form-stack input {\n  border: 1px solid #d8e3f0;\n  border-radius: 7px;\n  padding: 10px 12px;\n  font-size: 13px;\n  outline: 0;\n}\n.form-stack input:focus {\n  border-color: #2a7fd6;\n  box-shadow: 0 0 0 3px #2a7fd626;\n}\n.form-stack small {\n  color: #df5c66;\n  font-size: 11px;\n  font-weight: 400;\n}\n.alert.success {\n  background: #e9f9f2;\n  border-color: #bfeed9;\n  color: #22825a;\n}\n.profile-card {\n  display: flex;\n  align-items: center;\n  gap: 16px;\n}\n.profile-avatar {\n  width: 52px;\n  height: 52px;\n  border-radius: 50%;\n  background: #1f6fb5;\n  color: #fff;\n  display: grid;\n  place-items: center;\n  font-family: "Space Grotesk", sans-serif;\n  font-size: 22px;\n  font-weight: 700;\n  flex-shrink: 0;\n}\n.profile-info {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  flex: 1;\n  font-size: 13px;\n  color: #4f6280;\n}\n.profile-info strong {\n  font-size: 16px;\n  color: #17243b;\n}\n.profile-info i {\n  margin-right: 6px;\n  color: #8fa0b6;\n}\n.secondary-button {\n  border: 1px solid #d8e3f0;\n  background: #fff;\n  color: #4f6280;\n  border-radius: 8px;\n  padding: 10px 14px;\n  font-size: 13px;\n  font-weight: 600;\n}\n.secondary-button i {\n  margin-right: 6px;\n}\n.secondary-link {\n  color: #1f6fb5;\n  font-size: 13px;\n  font-weight: 600;\n}\n.confirm-actions {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 18px;\n  flex-wrap: wrap;\n}\n.history {\n  margin-bottom: 0;\n}\n.history-heading {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 14px;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.history-heading h3 {\n  margin: 0;\n}\n.history-heading span {\n  font-size: 12px;\n  color: #7b879a;\n}\n.table-scroll {\n  overflow-x: auto;\n}\n.table-scroll .order-table {\n  min-width: 640px;\n}\n.order-table td {\n  white-space: nowrap;\n}\n.ordering-as {\n  font-size: 13px;\n  color: #4f6280;\n  margin: 0;\n}\n.ordering-as i {\n  color: #2fa876;\n  margin-right: 4px;\n}\n.login-prompt {\n  text-align: center;\n  background: #f4f8fc;\n  border: 1px dashed #c9d8ea;\n  border-radius: 10px;\n  padding: 16px;\n  color: #4f6280;\n  font-size: 13px;\n}\n.login-prompt i {\n  font-size: 22px;\n  color: #8fa0b6;\n}\n.login-prompt p {\n  margin: 8px 0 12px;\n}\n.as-link {\n  display: block;\n  text-align: center;\n  text-decoration: none;\n}\n@media (max-width: 960px) {\n  .account-grid {\n    grid-template-columns: 1fr;\n  }\n}\n/*# sourceMappingURL=shop.component.css.map */\n'] }]
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(ShopComponent, { className: "ShopComponent", filePath: "src/app/shop/shop.component.ts", lineNumber: 31 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(ShopComponent, { className: "ShopComponent", filePath: "src/app/shop/shop.component.ts", lineNumber: 38 });
 })();
 
 // src/app/app.routes.ts

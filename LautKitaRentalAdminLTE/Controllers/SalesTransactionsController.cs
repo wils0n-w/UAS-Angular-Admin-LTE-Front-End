@@ -65,6 +65,7 @@ public sealed class SalesTransactionsController : ControllerBase
                 return NotFound();
             }
 
+            transaction.CustomerId = request.CustomerId;
             transaction.CustomerName = request.CustomerName;
             transaction.Category = request.Category;
             transaction.ToolId = request.ToolId;
@@ -112,9 +113,9 @@ public sealed class SalesTransactionsController : ControllerBase
     {
         var samples = new List<SalesTransaction>
         {
-            new() { Id = 1, CustomerName = "Andi Rahman", Category = "Fishing Rod", ToolId = 1, ToolName = "Carbon Pro Spinning Rod", UnitPrice = 129.99m, Quantity = 2, TransactionDate = DateTime.UtcNow.AddDays(-3) },
-            new() { Id = 2, CustomerName = "Sari Putri", Category = "Fishing Reel", ToolId = 2, ToolName = "Saltwater 4000 Reel", UnitPrice = 89.50m, Quantity = 1, TransactionDate = DateTime.UtcNow.AddDays(-2) },
-            new() { Id = 3, CustomerName = "Budi Wijaya", Category = "Accessories", ToolId = 3, ToolName = "Tackle Box Explorer 360", UnitPrice = 54.75m, Quantity = 3, TransactionDate = DateTime.UtcNow.AddDays(-1) }
+            new() { Id = 1, CustomerId = 1, CustomerName = "Andi Rahman", Category = "Fishing Rod", ToolId = 1, ToolName = "Carbon Pro Spinning Rod", UnitPrice = 129.99m, Quantity = 2, TransactionDate = DateTime.UtcNow.AddDays(-3) },
+            new() { Id = 2, CustomerId = 2, CustomerName = "Sari Putri", Category = "Fishing Reel", ToolId = 2, ToolName = "Saltwater 4000 Reel", UnitPrice = 89.50m, Quantity = 1, TransactionDate = DateTime.UtcNow.AddDays(-2) },
+            new() { Id = 3, CustomerId = 3, CustomerName = "Budi Wijaya", Category = "Accessories", ToolId = 3, ToolName = "Tackle Box Explorer 360", UnitPrice = 54.75m, Quantity = 3, TransactionDate = DateTime.UtcNow.AddDays(-1) }
         };
 
         foreach (var sample in samples)

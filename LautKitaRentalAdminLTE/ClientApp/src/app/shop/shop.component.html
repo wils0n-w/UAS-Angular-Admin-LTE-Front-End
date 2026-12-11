@@ -4,6 +4,7 @@
       <a class="shop-brand" href="/"><span class="brand-badge"><i class="bi bi-water"></i></span><span>LautKita<small>Rental &amp; Shop</small></span></a>
       <nav class="shop-nav">
         <a href="#catalog">Katalog</a>
+        <a href="#akun" class="account-link"><i class="bi bi-person-circle"></i> {{ customer ? customer.name : 'Masuk / Daftar' }}</a>
         <a href="#cart" class="cart-link"><i class="bi bi-bag"></i> Keranjang <span class="cart-count" *ngIf="cartCount > 0">{{ cartCount }}</span></a>
         <a routerLink="/admin" class="admin-link"><i class="bi bi-speedometer2"></i> Admin</a>
       </nav>
@@ -14,7 +15,7 @@
     <div class="shop-container">
       <p class="eyebrow">PERLENGKAPAN MEMANCING TERPERCAYA</p>
       <h1>Siap melaut? Pesan perlengkapan pancing pilihanmu.</h1>
-      <p class="hero-sub">Joran, reel, senar, dan aksesori berkualitas dari supplier terpercaya. Pesan sekarang, ambil sesuai jadwal.</p>
+      <p class="hero-sub">Joran, reel, senar, dan aksesori berkualitas dari supplier terpercaya. Daftar akun, lalu pesan sekarang.</p>
       <a class="hero-button" href="#catalog"><i class="bi bi-arrow-down-circle"></i> Lihat katalog</a>
     </div>
   </section>
@@ -24,7 +25,7 @@
     <div class="confirm-panel">
       <div class="success-icon"><i class="bi bi-check2-circle"></i></div>
       <h2>Pesanan kamu berhasil dibuat</h2>
-      <p>Terima kasih! Simpan kode pesanan berikut untuk referensi.</p>
+      <p>Terima kasih! Pesanan juga tersimpan di Riwayat Pesanan pada Akun Saya.</p>
       <table class="order-table">
         <thead><tr><th>KODE</th><th>PRODUK</th><th>QTY</th><th class="num">TOTAL</th></tr></thead>
         <tbody>
@@ -37,7 +38,10 @@
         </tbody>
       </table>
       <div class="confirm-total">Total dibayar (termasuk PPN {{ ppnPercent }}%): <strong>{{ placedTotal | currency:'USD':'symbol':'1.2-2' }}</strong></div>
-      <button type="button" class="cta-button" (click)="startNewOrder()"><i class="bi bi-cart-plus"></i> Pesan lagi</button>
+      <div class="confirm-actions">
+        <button type="button" class="cta-button" (click)="startNewOrder()"><i class="bi bi-cart-plus"></i> Pesan lagi</button>
+        <a class="secondary-link" href="#akun">Lihat riwayat pesanan</a>
+      </div>
     </div>
   </section>
 
@@ -113,20 +117,112 @@
         <div class="grand"><span>Total</span><strong>{{ grandTotal | currency:'USD':'symbol':'1.2-2' }}</strong></div>
       </div>
 
-      <form class="checkout" *ngIf="cart.length > 0" [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
-        <label>Nama pemesan
-          <input formControlName="customerName" placeholder="Nama lengkap">
-          <small *ngIf="checkoutForm.controls.customerName.invalid && checkoutForm.controls.customerName.touched">Nama pemesan wajib diisi.</small>
-        </label>
-        <div class="alert" *ngIf="checkoutError"><i class="bi bi-exclamation-circle"></i> {{ checkoutError }}</div>
-        <button type="submit" class="cta-button" [disabled]="isCheckingOut">
-          <i class="bi" [class.bi-bag-check]="!isCheckingOut" [class.bi-arrow-repeat]="isCheckingOut" [class.spin]="isCheckingOut"></i>
-          {{ isCheckingOut ? 'Memproses...' : 'Buat pesanan' }}
-        </button>
+      <div class="checkout" *ngIf="cart.length > 0">
+        <ng-container *ngIf="customer; else loginPrompt">
+          <p class="ordering-as"><i class="bi bi-person-check"></i> Memesan sebagai <strong>{{ customer.name }}</strong></p>
+          <div class="alert" *ngIf="checkoutError"><i class="bi bi-exclamation-circle"></i> {{ checkoutError }}</div>
+          <button type="button" class="cta-button" (click)="placeOrder()" [disabled]="isCheckingOut">
+            <i class="bi" [class.bi-bag-check]="!isCheckingOut" [class.bi-arrow-repeat]="isCheckingOut" [class.spin]="isCheckingOut"></i>
+            {{ isCheckingOut ? 'Memproses...' : 'Buat pesanan' }}
+          </button>
+        </ng-container>
+        <ng-template #loginPrompt>
+          <div class="login-prompt">
+            <i class="bi bi-lock"></i>
+            <p>Masuk atau daftar akun terlebih dahulu untuk membuat pesanan.</p>
+            <a class="cta-button as-link" href="#akun">Ke Akun Saya</a>
+          </div>
+        </ng-template>
         <button type="button" class="link-button" (click)="clearCart()" [disabled]="isCheckingOut">Kosongkan keranjang</button>
-      </form>
+      </div>
     </aside>
   </div>
+
+  <!-- Akun Saya -->
+  <section class="account shop-container" id="akun" *ngIf="!placedOrders">
+    <div class="section-title">
+      <h2>Akun Saya</h2>
+      <p>Daftar atau masuk untuk memesan dan melihat riwayat pesanan.</p>
+    </div>
+
+    <div class="alert success" *ngIf="accountMessage"><i class="bi bi-check-circle"></i> {{ accountMessage }}</div>
+    <div class="alert" *ngIf="accountError"><i class="bi bi-exclamation-circle"></i> {{ accountError }}</div>
+
+    <!-- Belum login -->
+    <div class="account-grid" *ngIf="!customer">
+      <article class="auth-card">
+        <h3><i class="bi bi-person-plus"></i> Daftar akun baru</h3>
+        <form [formGroup]="registerForm" (ngSubmit)="register()" class="form-stack">
+          <label>Nama lengkap
+            <input formControlName="name" placeholder="Nama lengkap">
+            <small *ngIf="registerForm.controls.name.invalid && registerForm.controls.name.touched">Nama wajib diisi.</small>
+          </label>
+          <label>Email
+            <input type="email" formControlName="email" placeholder="nama@email.com">
+            <small *ngIf="registerForm.controls.email.invalid && registerForm.controls.email.touched">Masukkan email yang valid.</small>
+          </label>
+          <label>Nomor telepon (opsional)
+            <input formControlName="phone" placeholder="08xxxxxxxxxx">
+          </label>
+          <button type="submit" class="cta-button" [disabled]="isAccountBusy">
+            {{ isAccountBusy ? 'Memproses...' : 'Daftar' }}
+          </button>
+        </form>
+      </article>
+
+      <article class="auth-card">
+        <h3><i class="bi bi-box-arrow-in-right"></i> Sudah punya akun?</h3>
+        <form [formGroup]="loginForm" (ngSubmit)="login()" class="form-stack">
+          <label>Email terdaftar
+            <input type="email" formControlName="email" placeholder="nama@email.com">
+            <small *ngIf="loginForm.controls.email.invalid && loginForm.controls.email.touched">Masukkan email yang valid.</small>
+          </label>
+          <button type="submit" class="cta-button" [disabled]="isAccountBusy">
+            {{ isAccountBusy ? 'Memeriksa...' : 'Masuk' }}
+          </button>
+        </form>
+        <p class="auth-note">Akun demo: andi.rahman@example.com</p>
+      </article>
+    </div>
+
+    <!-- Sudah login -->
+    <div *ngIf="customer">
+      <article class="auth-card profile-card">
+        <div class="profile-avatar">{{ customer.name.charAt(0) }}</div>
+        <div class="profile-info">
+          <strong>{{ customer.name }}</strong>
+          <span><i class="bi bi-envelope"></i> {{ customer.email }}</span>
+          <span *ngIf="customer.phone"><i class="bi bi-telephone"></i> {{ customer.phone }}</span>
+        </div>
+        <button type="button" class="secondary-button" (click)="logout()"><i class="bi bi-box-arrow-right"></i> Keluar</button>
+      </article>
+
+      <article class="auth-card history">
+        <div class="history-heading">
+          <h3><i class="bi bi-receipt"></i> Riwayat pesanan</h3>
+          <span *ngIf="orders.length > 0">{{ orders.length }} transaksi · Total {{ orderTotal | currency:'USD':'symbol':'1.2-2' }}</span>
+        </div>
+        <div class="empty small" *ngIf="isOrdersLoading"><i class="bi bi-arrow-repeat spin"></i> Memuat riwayat...</div>
+        <div class="empty small" *ngIf="!isOrdersLoading && orders.length === 0"><i class="bi bi-inbox"></i> Belum ada pesanan. Yuk, pilih perlengkapan di katalog.</div>
+        <div class="table-scroll" *ngIf="orders.length > 0">
+          <table class="order-table">
+            <thead><tr><th>KODE</th><th>TANGGAL</th><th>PRODUK</th><th>QTY</th><th class="num">SUBTOTAL</th><th class="num">PPN</th><th class="num">TOTAL</th></tr></thead>
+            <tbody>
+              <tr *ngFor="let order of orders">
+                <td><strong>{{ order.transactionCode }}</strong></td>
+                <td>{{ order.transactionDate | date:'dd MMM yyyy' }}</td>
+                <td>{{ order.toolName }}</td>
+                <td>{{ order.quantity }}</td>
+                <td class="num">{{ order.subtotal | currency:'USD':'symbol':'1.2-2' }}</td>
+                <td class="num">{{ order.ppnAmount | currency:'USD':'symbol':'1.2-2' }}</td>
+                <td class="num"><strong>{{ order.grandTotal | currency:'USD':'symbol':'1.2-2' }}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
 
   <footer class="shop-footer">© LautKita Rental &amp; Shop <span>•</span> Harga sudah termasuk PPN {{ ppnPercent }}% pada setiap transaksi.</footer>
 </div>

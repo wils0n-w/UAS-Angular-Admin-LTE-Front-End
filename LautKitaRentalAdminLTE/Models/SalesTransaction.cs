@@ -11,6 +11,9 @@ public sealed class SalesTransaction
 
     public string TransactionCode { get; set; } = string.Empty;
 
+    /// <summary>Pelanggan terdaftar (null untuk transaksi walk-in / tanpa akun).</summary>
+    public int? CustomerId { get; set; }
+
     [Required, StringLength(120)]
     public string CustomerName { get; set; } = string.Empty;
 

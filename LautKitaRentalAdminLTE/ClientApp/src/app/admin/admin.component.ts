@@ -4,6 +4,7 @@ import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angu
 import { Router } from '@angular/router';
 import { finalize, map } from 'rxjs';
 import { AuthService } from '../auth.service';
+import { Customer, CustomerService } from '../customer.service';
 import { ADMIN_MENU, PageKey } from './admin-menu';
 import { FishingTool, FishingToolPayload, FishingToolService } from '../fishing-tool.service';
 import {
@@ -64,6 +65,11 @@ export class AdminComponent implements OnInit {
   private readonly transactionService = inject(SalesTransactionService);
   private readonly formBuilder = inject(FormBuilder);
   private readonly auth = inject(AuthService);
+  private readonly customerService = inject(CustomerService);
+
+  customers: Customer[] = [];
+  isCustomersLoading = true;
+  customersError = '';
   private readonly router = inject(Router);
 
   readonly menuGroups = ADMIN_MENU;
@@ -127,10 +133,34 @@ export class AdminComponent implements OnInit {
     this.loadTools();
     this.loadTransactions();
 
+    this.loadCustomers();
+
     // Saat kategori berubah, pilihan produk harus direset agar sesuai kategori baru.
     this.transactionForm.controls.category.valueChanges.subscribe(() => {
       this.transactionForm.controls.toolId.setValue(0);
     });
+  }
+
+  loadCustomers(): void {
+    this.isCustomersLoading = true;
+    this.customersError = '';
+    this.customerService.getAll()
+      .pipe(finalize(() => this.isCustomersLoading = false))
+      .subscribe({
+        next: customers => this.customers = customers,
+        error: () => this.customersError = 'Data pelanggan belum dapat dimuat.'
+      });
+  }
+
+  /** Jumlah transaksi per pelanggan (dihitung dari data transaksi yang sudah dimuat). */
+  orderCountFor(customerId: number): number {
+    return this.transactions.filter(item => item.customerId === customerId).length;
+  }
+
+  /** Transaksi yang nama pelanggannya cocok dengan akun terdaftar ikut tercatat di riwayat pelanggan. */
+  customerIdByName(name: string): number | null {
+    const match = this.customers.find(item => item.name.toLowerCase() === name.trim().toLowerCase());
+    return match ? match.id : null;
   }
 
   get currentUser() {
@@ -513,6 +543,7 @@ export class AdminComponent implements OnInit {
     }
 
     const payload: SalesTransactionPayload = {
+      customerId: this.customerIdByName(raw.customerName),
       customerName: raw.customerName.trim(),
       category: product.category,
       toolId: product.id,

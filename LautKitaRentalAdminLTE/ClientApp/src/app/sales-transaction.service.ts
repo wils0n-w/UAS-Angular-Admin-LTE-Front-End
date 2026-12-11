@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 export interface SalesTransaction {
   id: number;
   transactionCode: string;
+  customerId: number | null;
   customerName: string;
   category: string;
   toolId: number;
@@ -18,6 +19,7 @@ export interface SalesTransaction {
 }
 
 export interface SalesTransactionPayload {
+  customerId: number | null;
   customerName: string;
   category: string;
   toolId: number;

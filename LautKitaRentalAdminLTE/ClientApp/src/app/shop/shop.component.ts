@@ -1,10 +1,17 @@
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { finalize, forkJoin } from 'rxjs';
+import { Customer, CustomerService } from '../customer.service';
 import { FishingTool, FishingToolService } from '../fishing-tool.service';
-import { PPN_RATE, SalesTransaction, SalesTransactionPayload, SalesTransactionService } from '../sales-transaction.service';
+import {
+  PPN_RATE,
+  SalesTransaction,
+  SalesTransactionPayload,
+  SalesTransactionService
+} from '../sales-transaction.service';
 
 interface CartLine {
   toolId: number;
@@ -31,29 +38,54 @@ function roundMoney(value: number): number {
 export class ShopComponent implements OnInit {
   private readonly toolService = inject(FishingToolService);
   private readonly transactionService = inject(SalesTransactionService);
+  private readonly customerService = inject(CustomerService);
   private readonly formBuilder = inject(FormBuilder);
 
   readonly ppnPercent = PPN_RATE * 100;
   readonly categories = ['Fishing Rod', 'Fishing Reel', 'Fishing Line', 'Accessories', 'Safety Gear'];
 
+  // ---- Katalog ----
   products: FishingTool[] = [];
   isLoading = true;
   loadError = '';
   searchTerm = '';
   selectedCategory = '';
 
+  // ---- Keranjang & checkout ----
   cart: CartLine[] = this.readCart();
   isCheckingOut = false;
   checkoutError = '';
   placedOrders: SalesTransaction[] | null = null;
 
-  readonly checkoutForm = this.formBuilder.nonNullable.group({
-    customerName: ['', [Validators.required, Validators.maxLength(120)]]
+  // ---- Akun pelanggan ----
+  isAccountBusy = false;
+  accountError = '';
+  accountMessage = '';
+  orders: SalesTransaction[] = [];
+  isOrdersLoading = false;
+
+  readonly registerForm = this.formBuilder.nonNullable.group({
+    name: ['', [Validators.required, Validators.maxLength(120)]],
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(120)]],
+    phone: ['', [Validators.maxLength(30)]]
   });
+
+  readonly loginForm = this.formBuilder.nonNullable.group({
+    email: ['', [Validators.required, Validators.email]]
+  });
+
+  get customer(): Customer | null {
+    return this.customerService.currentCustomer;
+  }
 
   ngOnInit(): void {
     this.loadProducts();
+    if (this.customer) {
+      this.loadOrders();
+    }
   }
+
+  // ---------- Katalog ----------
 
   loadProducts(): void {
     this.isLoading = true;
@@ -136,22 +168,18 @@ export class ShopComponent implements OnInit {
     this.saveCart();
   }
 
-  // ---------- Checkout ----------
+  // ---------- Checkout (wajib login) ----------
 
   placeOrder(): void {
-    if (this.cart.length === 0 || this.isCheckingOut) {
+    const customer = this.customer;
+    if (!customer || this.cart.length === 0 || this.isCheckingOut) {
       return;
     }
 
-    if (this.checkoutForm.invalid) {
-      this.checkoutForm.markAllAsTouched();
-      return;
-    }
-
-    const customerName = this.checkoutForm.getRawValue().customerName.trim();
     const requests = this.cart.map(line => {
       const payload: SalesTransactionPayload = {
-        customerName,
+        customerId: customer.id,
+        customerName: customer.name,
         category: line.category,
         toolId: line.toolId,
         toolName: line.name,
@@ -170,9 +198,9 @@ export class ShopComponent implements OnInit {
           this.placedOrders = orders;
           this.cart = [];
           this.saveCart();
-          this.checkoutForm.reset({ customerName: '' });
+          this.loadOrders();
         },
-        error: () => this.checkoutError = 'Pesanan belum dapat diproses. Sebagian item mungkin sudah tercatat, silakan periksa kembali sebelum memesan ulang.'
+        error: () => this.checkoutError = 'Pesanan belum dapat diproses. Sebagian item mungkin sudah tercatat, silakan periksa Riwayat Pesanan sebelum memesan ulang.'
       });
   }
 
@@ -186,7 +214,84 @@ export class ShopComponent implements OnInit {
     this.loadProducts();
   }
 
-  // ---------- Penyimpanan lokal ----------
+  // ---------- Akun pelanggan ----------
+
+  register(): void {
+    if (this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
+      return;
+    }
+
+    const raw = this.registerForm.getRawValue();
+    this.isAccountBusy = true;
+    this.accountError = '';
+    this.accountMessage = '';
+    this.customerService.register({ name: raw.name.trim(), email: raw.email.trim(), phone: raw.phone.trim() })
+      .pipe(finalize(() => this.isAccountBusy = false))
+      .subscribe({
+        next: customer => {
+          this.registerForm.reset({ name: '', email: '', phone: '' });
+          this.accountMessage = `Akun berhasil dibuat. Selamat datang, ${customer.name}!`;
+          this.loadOrders();
+        },
+        error: (error: HttpErrorResponse) => this.accountError = error.status === 409
+          ? 'Email sudah terdaftar. Silakan masuk dengan email tersebut.'
+          : 'Akun belum dapat dibuat. Silakan coba lagi.'
+      });
+  }
+
+  login(): void {
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
+
+    this.isAccountBusy = true;
+    this.accountError = '';
+    this.accountMessage = '';
+    this.customerService.login(this.loginForm.getRawValue().email.trim())
+      .pipe(finalize(() => this.isAccountBusy = false))
+      .subscribe({
+        next: customer => {
+          this.loginForm.reset({ email: '' });
+          this.accountMessage = `Selamat datang kembali, ${customer.name}!`;
+          this.loadOrders();
+        },
+        error: (error: HttpErrorResponse) => this.accountError = error.status === 404
+          ? 'Email belum terdaftar. Silakan daftar akun baru terlebih dahulu.'
+          : 'Masuk belum dapat diproses. Silakan coba lagi.'
+      });
+  }
+
+  logout(): void {
+    this.customerService.logout();
+    this.orders = [];
+    this.accountMessage = 'Kamu sudah keluar dari akun.';
+    this.accountError = '';
+  }
+
+  /** Riwayat pesanan: transaksi yang tercatat atas nama pelanggan yang sedang masuk. */
+  loadOrders(): void {
+    const customer = this.customer;
+    if (!customer) {
+      this.orders = [];
+      return;
+    }
+
+    this.isOrdersLoading = true;
+    this.transactionService.getAll()
+      .pipe(finalize(() => this.isOrdersLoading = false))
+      .subscribe({
+        next: rows => this.orders = rows.filter(row => row.customerId === customer.id),
+        error: () => this.accountError = 'Riwayat pesanan belum dapat dimuat.'
+      });
+  }
+
+  get orderTotal(): number {
+    return roundMoney(this.orders.reduce((total, order) => total + order.grandTotal, 0));
+  }
+
+  // ---------- Penyimpanan lokal (keranjang) ----------
 
   private readCart(): CartLine[] {
     try {
